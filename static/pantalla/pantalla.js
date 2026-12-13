@@ -240,6 +240,22 @@
     var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
     return { g: g, w: w, h: h };
   }
+  // pronostico AR2 (mismo metodo que Nightscout): dos escenarios, alto y bajo, a 30 min
+  function pronosticoAr2() {
+    var n = datos.length, i, u, pv = null, y0, y1, k, y, out = [], CONO = [0.020, 0.041, 0.061, 0.081, 0.099, 0.116];
+    if (n < 2) return null;
+    u = datos[n - 1];
+    if (new Date().getTime() - u.t > 10 * 60000) return null;
+    for (i = n - 2; i >= 0; i--) { if (u.t - datos[i].t >= 4 * 60000) { pv = datos[i]; break; } }
+    if (!pv || u.t - pv.t > 9 * 60000) return null;
+    y0 = Math.log(pv.v / 140); y1 = Math.log(u.v / 140);
+    for (k = 0; k < 6; k++) {
+      y = -0.723 * y0 + 1.716 * y1; y0 = y1; y1 = y;
+      out.push({ t: u.t + (k + 1) * 300000, m: Math.min(400, Math.max(36, 140 * Math.exp(y))),
+        lo: Math.min(400, Math.max(36, 140 * Math.exp(y - 2 * CONO[k]))), hi: Math.min(400, Math.max(36, 140 * Math.exp(y + 2 * CONO[k]))) });
+    }
+    return { u: u, p: out };
+  }
   var geo = null, etTimer = 0;
   function ocultarEt() { $('etiqueta').style.display = 'none'; $('etpunto').style.display = 'none'; }
   function mostrarEt(clientX) {
@@ -278,13 +294,15 @@
     if (!P) return;
     var g = P.g, w = P.w, h = P.h, i;
     var ahora = new Date().getTime(), ventana = rango * 3600 * 1000, t0 = ahora - ventana;
+    var fc = rango <= 6 ? pronosticoAr2() : null, vt = ventana + (fc ? 30 * 60000 : 0);
     var fs = Math.max(11, Math.round(Math.min(w, h) * 0.055));
     var mL = fs * 2.7, mB = fs * 1.7, mT = fs * 2.4, mR = fs * 0.9;
     if (w > h * 1.6) mT = fs * 1.3;
     var pw = w - mL - mR, ph = h - mT - mB;
     var vmax = 300, vmin = 40, pts = [];
     for (i = 0; i < datos.length; i++) if (datos[i].t >= t0) { pts.push(datos[i]); if (datos[i].v > vmax) vmax = datos[i].v; if (datos[i].v < vmin + 5) vmin = datos[i].v - 5; }
-    function X(t) { return mL + (t - t0) / ventana * pw; }
+    if (fc) { for (i = 0; i < fc.p.length; i++) { if (fc.p[i].hi > vmax) vmax = fc.p[i].hi; if (fc.p[i].lo < vmin + 5) vmin = fc.p[i].lo - 5; } }
+    function X(t) { return mL + (t - t0) / vt * pw; }
     function Y(v) { v = Math.min(vmax, Math.max(vmin, v)); return mT + (vmax - v) / (vmax - vmin) * ph; }
     var cabina = tema === 'cabina' || eva, estudio = tema === 'estudio';
 
@@ -308,7 +326,7 @@
     if (g.setLineDash) g.setLineDash([]);
     // eje X segun el rango
     var pasos = [0.5, 1, 2, 3, 4, 6], paso = 6, pi2;
-    for (pi2 = 0; pi2 < pasos.length; pi2++) { if (pw * pasos[pi2] * 3600000 / ventana >= fs * 4.4) { paso = pasos[pi2]; break; } }
+    for (pi2 = 0; pi2 < pasos.length; pi2++) { if (pw * pasos[pi2] * 3600000 / vt >= fs * 4.4) { paso = pasos[pi2]; break; } }
     var pm = paso * 3600 * 1000, d0 = new Date(t0);
     var primera = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate(), d0.getHours(), 0, 0, 0).getTime();
     while (primera < t0) primera += 3600 * 1000;
@@ -325,9 +343,9 @@
         g.fillText(dd.getHours() + ':30', X(tt + 1800000), mT + ph + fs * 0.45);
       }
     }
-    g.textAlign = 'right'; g.fillText('ahora', mL + pw + fs * 0.4, mT + ph + fs * 0.45);
+    g.textAlign = 'center'; g.fillText('ahora', Math.min(X(ahora), mL + pw - fs * 1.2), mT + ph + fs * 0.45);
 
-    geo = pts.length ? { pts: pts, t0: t0, ventana: ventana, mL: mL, pw: pw, mT: mT, ph: ph, vmax: vmax, vmin: vmin } : null;
+    geo = pts.length ? { pts: pts, t0: t0, ventana: vt, mL: mL, pw: pw, mT: mT, ph: ph, vmax: vmax, vmin: vmin } : null;
     if (!pts.length) { $('pulso').style.display = 'none'; ocultarEt(); return; }
     // gradiente vertical por rango de valor
     var gl = g.createLinearGradient(0, mT, 0, mT + ph);
@@ -371,6 +389,23 @@
       for (i = 0; i < pts.length; i++) {
         g.fillStyle = colorDe(pts[i].v); g.beginPath(); g.arc(X(pts[i].t), Y(pts[i].v), lw * 0.9, 0, Math.PI * 2); g.fill();
       }
+    }
+    // pronostico AR2: dos escenarios punteados y sutiles
+    if (fc && g.setLineDash) {
+      var fk, ptsF = fc.p, ux = X(fc.u.t), uy = Y(fc.u.v);
+      g.save();
+      g.globalAlpha = 0.10; g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(ux, uy);
+      for (fk = 0; fk < ptsF.length; fk++) g.lineTo(X(ptsF[fk].t), Y(ptsF[fk].hi));
+      for (fk = ptsF.length - 1; fk >= 0; fk--) g.lineTo(X(ptsF[fk].t), Y(ptsF[fk].lo));
+      g.closePath(); g.fill();
+      g.globalAlpha = 0.75; g.strokeStyle = '#f2f2f7'; g.lineWidth = Math.max(1.5, fs * 0.13); g.lineCap = 'round'; g.setLineDash([fs * 0.25, fs * 0.5]);
+      var sc, key = ['hi', 'lo'];
+      for (sc = 0; sc < 2; sc++) {
+        g.beginPath(); g.moveTo(ux, uy);
+        for (fk = 0; fk < ptsF.length; fk++) g.lineTo(X(ptsF[fk].t), Y(ptsF[fk][key[sc]]));
+        g.stroke();
+      }
+      g.restore();
     }
     // ultima lectura con halo
     var u = pts[pts.length - 1], cx = X(u.t), cy = Y(u.v), c = colorDe(u.v);
