@@ -380,15 +380,25 @@
   fraseDia();
   // modo noche: baja el brillo de lo accesorio; nunca si hay urgencia o datos viejos
   var HORA_N = (qs('noche') || '23-6.5').split('-'), nocheOn = qs('noche') !== 'no', forzarNoche = qs('forzarnoche') === '1';
+  var pref = guardado('pantalla.noche') || 'auto';
+  if (pref !== 'auto' && pref !== 'on' && pref !== 'off') pref = 'auto';
+  var LUNA = { auto: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="#98989f" stroke-width="2" stroke-linejoin="round"/><text x="14" y="21" font-size="9" font-weight="700" fill="#98989f">A</text></svg>',
+    on: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#f5f5f7"/></svg>',
+    off: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="#98989f" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2" stroke="#98989f" stroke-width="2" stroke-linecap="round"/></svg>' };
+  function pintarLuna() { $('luna').innerHTML = LUNA[pref]; $('luna').title = 'Modo noche: ' + pref; }
+  $('luna').onclick = function () {
+    pref = pref === 'auto' ? 'on' : (pref === 'on' ? 'off' : 'auto');
+    guardar('pantalla.noche', pref); pintarLuna(); modoNoche();
+  };
   function modoNoche() {
     var d = new Date(), t = d.getHours() + d.getMinutes() / 60;
-    var dentro = forzarNoche || (t >= parseFloat(HORA_N[0]) || t < parseFloat(HORA_N[1]));
+    var dentro = forzarNoche || pref === 'on' || (pref === 'auto' && (t >= parseFloat(HORA_N[0]) || t < parseFloat(HORA_N[1])));
     var urg = /est-rojo/.test($('app').className), viejo = $('edad').className.indexOf('vieja') >= 0 || $('aviso').style.display === 'block';
-    var on = nocheOn && dentro && !urg && !viejo;
+    var on = nocheOn && pref !== 'off' && dentro && !urg && !viejo;
     var b = document.body, tiene = / noche/.test(b.className);
     if (on && !tiene) b.className += ' noche'; else if (!on && tiene) b.className = b.className.replace(/ noche/g, '');
   }
-  window.modoNoche = modoNoche;
+  window.modoNoche = modoNoche; pintarLuna();
   var diaPintado = -1;
   function reloj() {
     var d = new Date();
