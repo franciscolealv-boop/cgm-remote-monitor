@@ -333,12 +333,22 @@
   function ponerClima(temp, tipo, texto, dia) {
     $('temp').innerHTML = temp; $('cielo').innerHTML = texto; $('icono').innerHTML = icono(tipo, dia);
   }
-  function sinClima() { $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; }
+  function sinClima() { $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; $('pronostico').innerHTML = ''; }
+  var ciudad = qs('ciudad') || 'Santiago';
+  $('ciudad').innerHTML = ciudad;
+  function ponerPron(arr) {
+    var h = '', i;
+    for (i = 0; i < arr.length; i++) {
+      h += '<div class="p"><i>' + arr[i].d + '</i><span class="pi">' + icono(arr[i].tipo, true) + '</span><b>' + arr[i].max + '\u00B0</b><em>' + arr[i].min + '\u00B0</em></div>';
+    }
+    $('pronostico').innerHTML = h;
+  }
+  window.PANTALLA_PRON = ponerPron;
   var lat = qs('lat') || '-33.45', lon = qs('lon') || '-70.67';  // Santiago de Chile
   function clima() {
     try {
       var x = new XMLHttpRequest();
-      x.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&current=temperature_2m,weather_code,is_day&timezone=auto', true);
+      x.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=4&timezone=auto', true);
       x.timeout = 15000;
       x.onreadystatechange = function () {
         if (x.readyState !== 4) return;

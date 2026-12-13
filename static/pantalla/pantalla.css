@@ -165,3 +165,30 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 #fecha b{display:block;font-weight:500;font-size:6.4vmin;letter-spacing:0;text-transform:capitalize;color:#f5f5f7;line-height:1.1}
 .tema-estudio #fecha{text-transform:uppercase;letter-spacing:.14em;font-size:3.2vmin;margin-top:.4vmin}
 @media (orientation:landscape){#fecha b{font-size:6vmin}.tema-estudio #fecha{font-size:3vmin}}
+
+#ciudad{display:block;font-size:2.6vmin;letter-spacing:.16em;text-transform:uppercase;color:#98989f;margin-bottom:.4vmin}
+#clima{-webkit-order:1;order:1}
+#pronostico{-webkit-order:4;order:4;width:100%;display:-webkit-box;display:-webkit-flex;display:flex;margin-top:1.2vmin;border-top:1px solid #1f1f22;padding-top:1.2vmin}
+#pronostico .p{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;text-align:center}
+#pronostico i{display:block;font-style:normal;font-size:2.5vmin;letter-spacing:.1em;color:#98989f}
+#pronostico .pi{display:block;width:8vmin;height:8vmin;margin:.2vmin auto}
+#pronostico .pi svg{width:100%;height:100%;display:block}
+#pronostico b{font-size:3.8vmin;font-weight:500}
+#pronostico em{font-style:normal;font-size:3.2vmin;color:#636366;margin-left:1vmin}
+@media (orientation:landscape){
+  #clima{-webkit-order:0;order:0}
+  #pronostico{-webkit-order:0;order:0;width:30%;margin-top:0;border-top:0;padding-top:0}
+  #semana{width:26%!important}
+  #pronostico .pi{width:6vmin;height:6vmin}
+  #pronostico i{font-size:2.3vmin}
+  #pronostico b{font-size:3.2vmin}
+  #pronostico em{display:block;margin:0;font-size:2.8vmin}
+}
+@media (orientation:landscape){
+  #semana{width:32%!important}
+  #semana .d{margin:0 .2vmin!important;border-radius:2.4vmin!important}
+  #semana .d b{font-size:3.8vmin}
+  #semana .d i{font-size:2.2vmin}
+  #pronostico{width:27%}
+  #icono{width:10vmin;height:10vmin}
+}
