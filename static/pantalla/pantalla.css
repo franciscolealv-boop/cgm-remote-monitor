@@ -192,3 +192,10 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
   #pronostico{width:27%}
   #icono{width:10vmin;height:10vmin}
 }
+@media (orientation:landscape){
+  #pronostico{width:22%}
+  #pronostico i{font-size:2vmin}
+  #pronostico .pi{width:5vmin;height:5vmin;margin:0 auto}
+  #pronostico b{font-size:2.8vmin}
+  #pronostico em{display:inline;margin-left:.6vmin;font-size:2.4vmin}
+}
