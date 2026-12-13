@@ -347,3 +347,20 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 .tema-hibrido #rango span.on{background:none;color:#8cff2e;border-bottom:2px solid #8cff2e;border-radius:0}
 .tema-hibrido #edad,.tema-hibrido #delta{color:#9d93b8}
 .tema-hibrido #tinte .t-ok{background:radial-gradient(ellipse at 22% 55%,rgba(140,255,46,.06),rgba(140,255,46,0) 62%)}
+
+/* ===== versiones con esquinas redondeadas ===== */
+.tema-hibrido .tarjeta{border-radius:3.4vmin;background:#111017;border:1px solid #2a2438}
+.tema-hibrido .tarjeta:before,.tema-hibrido .tarjeta:after{display:none}
+.tema-hibrido #app:before{display:none}
+.tema-hibrido #arriba{background:#111017;border:1px solid #2a2438}
+.tema-hibrido #semana .d{border-radius:2.4vmin}
+.tema-hibrido #rango span{border-radius:3vmin;padding:.9vmin 1.6vmin}
+.tema-hibrido #rango span.on{background:#8cff2e;color:#0a0a0a;border-bottom:0;border-radius:3vmin}
+.tema-hibrido #aviso{border-radius:3vmin}
+.tema-redondo #app{background:#0a0a0a}
+.tema-redondo .tarjeta{border-radius:3.4vmin;background:#121214;border:1px solid #232327}
+.tema-redondo #arriba{background:#121214;border:1px solid #232327}
+.tema-redondo #stats .tarjeta{border-top:1px solid #232327}
+.tema-redondo #rango span.on{background:#f5f5f7;color:#000;border:0;border-radius:3vmin}
+.tema-redondo #rango span{border-radius:3vmin;padding:.9vmin 1.6vmin}
+.tema-redondo #semana .d{border-radius:2.4vmin}

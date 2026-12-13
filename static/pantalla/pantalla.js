@@ -19,7 +19,7 @@
   function guardado(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function guardar(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   var tema = qs('tema') || guardado('pantalla.tema') || 'estudio';
-  if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio' && tema !== 'eva' && tema !== 'hibrido') tema = 'estudio';
+  if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio' && tema !== 'eva' && tema !== 'hibrido' && tema !== 'redondo') tema = 'estudio';
   var eva = tema === 'eva' || tema === 'hibrido';
   if (eva) { C_OK = '#8cff2e'; C_AMBAR = '#ff8a00'; C_ROJO = '#ff2a4d'; }
   var estiloStats = qs('stats') || guardado('pantalla.stats') || 'anillo';
@@ -29,7 +29,7 @@
   var fuente = qs('fuente') || guardado('pantalla.fuente') || 'barlow';
   fuente = 'barlow';
   if (qs('fuente')) guardar('pantalla.fuente', fuente);
-  document.body.className = (tema === 'hibrido' ? 'tema-eva tema-hibrido' : 'tema-' + tema) + ' f-' + fuente;
+  document.body.className = (tema === 'hibrido' ? 'tema-eva tema-hibrido' : (tema === 'redondo' ? 'tema-estudio tema-redondo' : 'tema-' + tema)) + ' f-' + fuente;
   var rango = parseInt(qs('horas') || guardado('pantalla.horas') || '3', 10);
   if (RANGOS.indexOf(rango) < 0) rango = 3;
 
