@@ -107,7 +107,7 @@
     var n = datos.length, ahora = new Date().getTime();
     var num = $('numero'), av = $('aviso'), ed = $('edad');
     if (!n) {
-      num.innerHTML = '---'; num.style.color = '#98989f'; 
+      num.innerHTML = '---'; num.style.color = '#f2f2f7'; 
       $('app').className = ''; estadoMecha('nada');
       av.className = ''; av.style.display = 'block';
       av.innerHTML = 'SIN DATOS' + (errorRed ? ' (' + errorRed + ')' : '');
@@ -257,7 +257,7 @@
     g.fillStyle = gb; g.fillRect(mL, Y(ALTO), pw, Y(BAJO) - Y(ALTO));
     // lineas y etiquetas Y
     g.font = '500 ' + fs + 'px ' + (document.body.currentStyle ? 'Arial' : window.getComputedStyle(document.body).fontFamily); g.textBaseline = 'middle'; g.textAlign = 'right';
-    var marcas = [URG_BAJO, BAJO, ALTO, URG_ALTO], lc = eva ? '#a98bff' : (cabina ? '#5fb6cc' : '#98989f');
+    var marcas = [URG_BAJO, BAJO, ALTO, URG_ALTO], lc = eva ? '#a98bff' : (cabina ? '#5fb6cc' : '#f2f2f7');
     for (i = 0; i < marcas.length; i++) {
       var urg = (i === 0 || i === 3);
       g.strokeStyle = urg ? 'rgba(255,69,58,0.45)' : (eva ? 'rgba(140,255,46,0.4)' : 'rgba(48,209,88,0.42)');
@@ -382,9 +382,9 @@
   var HORA_N = (qs('noche') || '23-6.5').split('-'), nocheOn = qs('noche') !== 'no', forzarNoche = qs('forzarnoche') === '1';
   var pref = guardado('pantalla.noche') || 'auto';
   if (pref !== 'auto' && pref !== 'on' && pref !== 'off') pref = 'auto';
-  var LUNA = { auto: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="#98989f" stroke-width="2" stroke-linejoin="round"/><text x="14" y="21" font-size="9" font-weight="700" fill="#98989f">A</text></svg>',
+  var LUNA = { auto: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="#f2f2f7" stroke-width="2" stroke-linejoin="round"/><text x="14" y="21" font-size="9" font-weight="700" fill="#f2f2f7">A</text></svg>',
     on: '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#f5f5f7"/></svg>',
-    off: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="#98989f" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2" stroke="#98989f" stroke-width="2" stroke-linecap="round"/></svg>' };
+    off: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="#f2f2f7" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M5.6 18.4l2-2M16.4 7.6l2-2" stroke="#f2f2f7" stroke-width="2" stroke-linecap="round"/></svg>' };
   function pintarLuna() { $('luna').innerHTML = LUNA[pref]; $('luna').title = 'Modo noche: ' + pref; }
   $('luna').onclick = function () {
     pref = pref === 'auto' ? 'on' : (pref === 'on' ? 'off' : 'auto');
@@ -434,11 +434,11 @@
     var b = '';
     if (tipo === 'despejado') b = dia ? sol() : luna();
     else if (tipo === 'parcial') b = (dia ? '<g transform="translate(-8 -9) scale(.75)">' + sol() + '</g>' : '<g transform="translate(-6 -8) scale(.7)">' + luna() + '</g>') + '<g transform="translate(4 4)">' + nube('#e5e5ea') + '</g>';
-    else if (tipo === 'nublado') b = nube('#c7c7cc');
+    else if (tipo === 'nublado') b = nube('#f2f2f7');
     else if (tipo === 'lluvia') b = nube('#aeaeb2') + gotas(4);
-    else if (tipo === 'tormenta') b = nube('#8e8e93') + '<path class="w-rayo" d="M34 44l-6 10h6l-3 9 10-13h-6l4-6z" fill="#ffd60a"/>';
-    else if (tipo === 'nieve') b = nube('#d1d1d6') + '<circle class="w-gota" cx="24" cy="52" r="2.4" fill="#fff"/><circle class="w-gota" style="-webkit-animation-delay:.4s;animation-delay:.4s" cx="34" cy="52" r="2.4" fill="#fff"/><circle class="w-gota" style="-webkit-animation-delay:.8s;animation-delay:.8s" cx="44" cy="52" r="2.4" fill="#fff"/>';
-    else if (tipo === 'niebla') b = nube('#8e8e93') + '<line x1="14" y1="52" x2="50" y2="52" stroke="#c7c7cc" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="58" x2="56" y2="58" stroke="#c7c7cc" stroke-width="3" stroke-linecap="round"/>';
+    else if (tipo === 'tormenta') b = nube('#f2f2f7') + '<path class="w-rayo" d="M34 44l-6 10h6l-3 9 10-13h-6l4-6z" fill="#ffd60a"/>';
+    else if (tipo === 'nieve') b = nube('#f2f2f7') + '<circle class="w-gota" cx="24" cy="52" r="2.4" fill="#fff"/><circle class="w-gota" style="-webkit-animation-delay:.4s;animation-delay:.4s" cx="34" cy="52" r="2.4" fill="#fff"/><circle class="w-gota" style="-webkit-animation-delay:.8s;animation-delay:.8s" cx="44" cy="52" r="2.4" fill="#fff"/>';
+    else if (tipo === 'niebla') b = nube('#f2f2f7') + '<line x1="14" y1="52" x2="50" y2="52" stroke="#f2f2f7" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="58" x2="56" y2="58" stroke="#f2f2f7" stroke-width="3" stroke-linecap="round"/>';
     return '<svg viewBox="0 0 64 64">' + b + '</svg>';
   }
   function tipoDe(c) {

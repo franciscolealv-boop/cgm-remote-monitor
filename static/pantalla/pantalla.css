@@ -17,9 +17,9 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 #cabecera{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
   -webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;padding:0 1.5vmin 1.6vmin}
 #hora{font-size:15vmin;font-weight:300;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
-#fecha{display:block;font-size:4.6vmin;color:#c7c7cc;margin-top:.8vmin;text-transform:capitalize}
+#fecha{display:block;font-size:4.6vmin;color:#f2f2f7;margin-top:.8vmin;text-transform:capitalize}
 #semana{-webkit-order:3;order:3;width:100%;display:-webkit-box;display:-webkit-flex;display:flex;margin-top:1.8vmin}
-#semana .d{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;text-align:center;padding:.8vmin 0;border-radius:2vmin;margin:0 .4vmin;color:#98989f}
+#semana .d{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;text-align:center;padding:.8vmin 0;border-radius:2vmin;margin:0 .4vmin;color:#f2f2f7}
 #semana .d b{display:block;font-size:4.8vmin;font-weight:500;color:#e5e5ea}
 #semana .d i{display:block;font-style:normal;font-size:2.7vmin;letter-spacing:.08em}
 #semana .hoy{background:#f5f5f7;color:#000}
@@ -29,7 +29,7 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 #icono svg{width:100%;height:100%;display:block}
 #textoclima{text-align:left}
 #temp{display:block;font-size:9vmin;font-weight:300;line-height:1}
-#cielo{display:block;font-size:3vmin;color:#98989f;margin-top:.6vmin}
+#cielo{display:block;font-size:3vmin;color:#f2f2f7;margin-top:.6vmin}
 #medio{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-box-orient:vertical}
 #arriba{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-box-orient:vertical;text-align:center;padding:1.6vmin 2vmin 1.8vmin;margin-bottom:2vmin;overflow:hidden}
 #numcaja{height:44vmin;-webkit-flex:0 0 auto;flex:0 0 auto;position:relative;overflow:hidden}
@@ -38,20 +38,20 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 #lado{margin-top:.6vmin;-webkit-flex:0 0 auto;flex:0 0 auto}
 #flecha{display:inline-block;width:9vmin;height:9vmin;vertical-align:middle;margin-right:2vmin}
 #flecha svg{width:100%;height:100%;display:block}
-#delta{font-size:5.4vmin;font-weight:500;color:#d1d1d6;vertical-align:middle}
-#edad{font-size:3.8vmin;color:#98989f;margin-top:.8vmin;-webkit-flex:0 0 auto;flex:0 0 auto}
+#delta{font-size:5.4vmin;font-weight:500;color:#f2f2f7;vertical-align:middle}
+#edad{font-size:3.8vmin;color:#f2f2f7;margin-top:.8vmin;-webkit-flex:0 0 auto;flex:0 0 auto}
 #edad.vieja{color:#ff453a;font-weight:700}
 #barra{display:none;width:86%;height:3.2vmin;margin-top:1.6vmin}
 #grafico{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;position:relative;min-height:0;margin-bottom:2vmin}
 #cv{position:absolute;top:0;left:0;width:100%;height:100%}
 #rango{position:absolute;z-index:2;top:1.4vmin;right:1.6vmin;display:-webkit-box;display:-webkit-flex;display:flex}
-#rango span{font-size:2.9vmin;font-weight:500;color:#98989f;padding:.9vmin 1.6vmin;margin-left:.6vmin;border-radius:3vmin;background:rgba(255,255,255,.06)}
+#rango span{font-size:2.9vmin;font-weight:500;color:#f2f2f7;padding:.9vmin 1.6vmin;margin-left:.6vmin;border-radius:3vmin;background:rgba(255,255,255,.06)}
 #rango span.on{background:#f5f5f7;color:#000}
 #stats{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-box;display:-webkit-flex;display:flex}
 .st{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;text-align:center;padding:1.8vmin 0;margin-left:1.6vmin}
 .st:first-child{margin-left:0}
 .st .v{font-size:6.4vmin;font-weight:600;font-variant-numeric:tabular-nums}
-.st .l{font-size:2.2vmin;color:#98989f;letter-spacing:.05em;margin-top:.6vmin}
+.st .l{font-size:2.2vmin;color:#f2f2f7;letter-spacing:.05em;margin-top:.6vmin}
 
 /* ===== A: CRISTAL (liquid glass sobre aurora) ===== */
 .tema-cristal #app{background:#05060d}
@@ -151,16 +151,16 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 
 /* estudio: aun mas limpio */
 .tema-estudio #hora{font-weight:200}
-.tema-estudio #fecha{letter-spacing:.14em;color:#8e8e93;font-size:3.4vmin}
-.tema-estudio #semana .d i{color:#636366}
-.tema-estudio #semana .d b{font-weight:300;font-size:4vmin;color:#8e8e93}
+.tema-estudio #fecha{letter-spacing:.14em;color:#f2f2f7;font-size:3.4vmin}
+.tema-estudio #semana .d i{color:#f2f2f7}
+.tema-estudio #semana .d b{font-weight:300;font-size:4vmin;color:#f2f2f7}
 .tema-estudio #semana .hoy b{color:#000;font-weight:500}
 .tema-estudio #arriba{border:0}
-.tema-estudio #delta{color:#8e8e93}
+.tema-estudio #delta{color:#f2f2f7}
 .tema-estudio #stats .tarjeta{border-top:1px solid #1f1f22}
 .tema-estudio .st .v{font-weight:300;font-size:6vmin}
-.tema-estudio .st .l{color:#636366;font-size:2vmin}
-.tema-estudio #rango span{border:0;background:none;color:#636366;padding:.9vmin 1.2vmin}
+.tema-estudio .st .l{color:#f2f2f7;font-size:2vmin}
+.tema-estudio #rango span{border:0;background:none;color:#f2f2f7;padding:.9vmin 1.2vmin}
 .tema-estudio #rango span.on{background:none;color:#f5f5f7;border-bottom:2px solid #f5f5f7;border-radius:0}
 .tema-estudio #icono{width:11vmin;height:11vmin}
 .tema-estudio .b1{display:none}
@@ -168,15 +168,15 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 .tema-estudio #fecha{text-transform:uppercase;letter-spacing:.14em;font-size:3.2vmin;margin-top:.4vmin}
 @media (orientation:landscape){#fecha b{font-size:6vmin}.tema-estudio #fecha{font-size:3vmin}}
 
-#ciudad{display:block;font-size:2.6vmin;letter-spacing:.16em;text-transform:uppercase;color:#98989f;margin-bottom:.4vmin}
+#ciudad{display:block;font-size:2.6vmin;letter-spacing:.16em;text-transform:uppercase;color:#f2f2f7;margin-bottom:.4vmin}
 #clima{-webkit-order:1;order:1}
 #pronostico{-webkit-order:4;order:4;width:100%;display:-webkit-box;display:-webkit-flex;display:flex;margin-top:1.2vmin;border-top:1px solid #1f1f22;padding-top:1.2vmin}
 #pronostico .p{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;text-align:center}
-#pronostico i{display:block;font-style:normal;font-size:2.5vmin;letter-spacing:.1em;color:#98989f}
+#pronostico i{display:block;font-style:normal;font-size:2.5vmin;letter-spacing:.1em;color:#f2f2f7}
 #pronostico .pi{display:block;width:8vmin;height:8vmin;margin:.2vmin auto}
 #pronostico .pi svg{width:100%;height:100%;display:block}
 #pronostico b{font-size:3.8vmin;font-weight:500}
-#pronostico em{font-style:normal;font-size:3.2vmin;color:#636366;margin-left:1vmin}
+#pronostico em{font-style:normal;font-size:3.2vmin;color:#f2f2f7;margin-left:1vmin}
 @media (orientation:landscape){
   #clima{-webkit-order:0;order:0}
   #pronostico{-webkit-order:0;order:0;width:30%;margin-top:0;border-top:0;padding-top:0}
@@ -228,7 +228,7 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 #stats{-webkit-align-items:stretch;align-items:stretch}
 .st{position:relative;padding:1.2vmin .8vmin}
 .st .v{line-height:1.05}
-.st .v small{font-size:.55em;font-weight:500;margin-left:.1em;color:#98989f}
+.st .v small{font-size:.55em;font-weight:500;margin-left:.1em;color:#f2f2f7}
 .st .l{margin-top:.4vmin}
 .esc{position:relative;height:.9vmin;margin:.9vmin 14% 0;border-radius:1vmin;overflow:hidden;background:rgba(255,255,255,.08)}
 .esc i{position:absolute;top:0;bottom:0}
@@ -245,11 +245,11 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 .ani{position:relative;width:11.5vmin;height:11.5vmin;-webkit-flex:0 0 auto;flex:0 0 auto}
 .ani svg{width:100%;height:100%;display:block}
 .ani b{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;font-size:3.7vmin;font-weight:600}
-.ani small{font-size:.6em;color:#98989f;margin-left:.05em}
+.ani small{font-size:.6em;color:#f2f2f7;margin-left:.05em}
 .t-ran{-webkit-box-flex:2.6;-webkit-flex:2.6 1 0;flex:2.6 1 0;text-align:left;padding:1.2vmin 2vmin}
 .t-peq{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0}
 .rt b{font-size:5.6vmin;font-weight:600;margin-right:1.4vmin}
-.rt span{font-size:2.4vmin;color:#98989f;letter-spacing:.06em}
+.rt span{font-size:2.4vmin;color:#f2f2f7;letter-spacing:.06em}
 .apil{display:-webkit-box;display:-webkit-flex;display:flex;height:1.6vmin;border-radius:1vmin;overflow:hidden;margin:.8vmin 0 .5vmin;background:rgba(255,255,255,.08)}
 .apil i{display:block;height:100%}
 .rl{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-size:2.3vmin}
@@ -277,7 +277,7 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 .tema-eva #ciudad,.tema-eva #pronostico i,.tema-eva #cielo{color:#a98bff}
 .tema-eva #pronostico{border-color:#3d2272}
 .tema-eva #pronostico em{color:#7e63c2}
-.tema-eva #edad,.tema-eva #delta{color:#b9a3ee}
+.tema-eva #edad,.tema-eva #delta{color:#f2f2f7}
 .tema-eva #edad.vieja{color:#ff2a4d}
 .tema-eva #numero{font-weight:600}
 .tema-eva .st .l,.tema-eva .rt span,.tema-eva .st .v small{color:#a98bff;letter-spacing:.14em}
@@ -345,7 +345,7 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 .tema-hibrido #semana .d b{color:#e5e5ea}
 .tema-hibrido #rango span{background:none;color:#8f7bd0}
 .tema-hibrido #rango span.on{background:none;color:#8cff2e;border-bottom:2px solid #8cff2e;border-radius:0}
-.tema-hibrido #edad,.tema-hibrido #delta{color:#9d93b8}
+.tema-hibrido #edad,.tema-hibrido #delta{color:#f2f2f7}
 .tema-hibrido #tinte .t-ok{background:radial-gradient(ellipse at 22% 55%,rgba(140,255,46,.06),rgba(140,255,46,0) 62%)}
 
 /* ===== versiones con esquinas redondeadas ===== */
@@ -396,13 +396,13 @@ body.mecha-g #numcaja{margin-right:17vmin}
 #mechag svg{overflow:visible}
 
 /* ===== sol, frase del dia, modo noche ===== */
-#sol{display:block;font-size:2.4vmin;color:#c7c7cc;margin-top:.6vmin;white-space:nowrap}
+#sol{display:block;font-size:2.4vmin;color:#f2f2f7;margin-top:.6vmin;white-space:nowrap}
 #sol svg{width:2.8vmin;height:2.8vmin;vertical-align:middle;margin-right:.5vmin}
 #sol .sp{display:inline-block;width:1.6vmin}
-#frase{-webkit-flex:0 0 auto;flex:0 0 auto;text-align:center;font-size:2.7vmin;color:#8e8e93;padding:1.1vmin 3vmin 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frase{-webkit-flex:0 0 auto;flex:0 0 auto;text-align:center;font-size:2.7vmin;color:#f2f2f7;padding:1.1vmin 3vmin 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #app,#cabecera,#stats,#frase,#grafico,#arriba{-webkit-transition:opacity 2s;transition:opacity 2s}
-body.noche #cabecera,body.noche #frase{opacity:.35}
-body.noche #stats,body.noche #grafico{opacity:.55}
+body.noche #cabecera,body.noche #frase{opacity:.6}
+body.noche #stats,body.noche #grafico{opacity:.75}
 body.noche #numero,body.noche #flecha,body.noche #delta,body.noche #edad{opacity:.8}
 body.noche #tinte{opacity:.5}
 @media (orientation:landscape){#frase{font-size:2.9vmin}}
@@ -419,3 +419,4 @@ body.noche #tinte{opacity:.5}
 #luna{position:absolute!important;right:2.4vmin;bottom:.6vmin;width:5.4vmin;height:5.4vmin;padding:.6vmin;z-index:5!important;opacity:.9}
 #luna svg{width:100%;height:100%;display:block}
 body.noche #luna{opacity:.9}
+#semana .hoy i,.tema-estudio #semana .hoy i,.tema-redondo #semana .hoy i{color:#3a3a3c}
