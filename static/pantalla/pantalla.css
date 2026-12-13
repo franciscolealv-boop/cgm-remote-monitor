@@ -1,3 +1,15 @@
+@font-face{font-family:"FGrotesk";font-weight:300 700;src:url(fonts/space-grotesk-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"FSora";font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"FBricolage";font-weight:200 800;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"FCond";font-weight:300;src:url(fonts/barlow-condensed-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"FCond";font-weight:500;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"FCond";font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"FCond";font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+body.f-grotesk,body.f-grotesk *{font-family:"FGrotesk",Arial,sans-serif}
+body.f-sora,body.f-sora *{font-family:"FSora",Arial,sans-serif}
+body.f-bricolage,body.f-bricolage *{font-family:"FBricolage",Arial,sans-serif}
+body.f-cond,body.f-cond *{font-family:"FCond","Arial Narrow",Arial,sans-serif}
+body.f-cond #cielo,body.f-cond #fecha,body.f-cond .st .l{letter-spacing:.1em}
 @font-face{font-family:"InterP";font-weight:200;src:url(fonts/inter-latin-200-normal.woff2) format("woff2")}
 @font-face{font-family:"InterP";font-weight:300;src:url(fonts/inter-latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:"InterP";font-weight:500;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
@@ -15,28 +27,30 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 #aviso.ambar{background:#ff9f0a;color:#000}
 #cabecera{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;
   -webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;padding:0 1.5vmin 1.6vmin}
-#hora{font-size:9vmin;font-weight:200;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
-#fecha{display:block;font-size:3.4vmin;color:#98989f;margin-top:.8vmin;text-transform:capitalize}
+#hora{font-size:15vmin;font-weight:300;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+#fecha{display:block;font-size:4.6vmin;color:#c7c7cc;margin-top:.8vmin;text-transform:capitalize}
 #semana{-webkit-order:3;order:3;width:100%;display:-webkit-box;display:-webkit-flex;display:flex;margin-top:1.8vmin}
 #semana .d{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;text-align:center;padding:.8vmin 0;border-radius:2vmin;margin:0 .4vmin;color:#98989f}
-#semana .d b{display:block;font-size:3.6vmin;font-weight:500;color:#e5e5ea}
-#semana .d i{display:block;font-style:normal;font-size:2.3vmin;letter-spacing:.08em}
+#semana .d b{display:block;font-size:4.8vmin;font-weight:500;color:#e5e5ea}
+#semana .d i{display:block;font-style:normal;font-size:2.7vmin;letter-spacing:.08em}
 #semana .hoy{background:#f5f5f7;color:#000}
 #semana .hoy b{color:#000}
 #clima{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
-#icono{display:block;width:12vmin;height:12vmin;margin-right:1.5vmin}
+#icono{display:block;width:14vmin;height:14vmin;margin-right:1.5vmin}
 #icono svg{width:100%;height:100%;display:block}
 #textoclima{text-align:left}
-#temp{display:block;font-size:7vmin;font-weight:300;line-height:1}
+#temp{display:block;font-size:9vmin;font-weight:300;line-height:1}
 #cielo{display:block;font-size:3vmin;color:#98989f;margin-top:.6vmin}
 #medio{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-box-orient:vertical}
-#arriba{-webkit-flex:0 0 auto;flex:0 0 auto;text-align:center;padding:2vmin 2vmin 2.4vmin;margin-bottom:2vmin}
-#numero{font-size:30vmin;font-weight:600;letter-spacing:-.04em;line-height:1;color:#30d158;font-variant-numeric:tabular-nums}
-#lado{margin-top:.8vmin}
+#arriba{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-box-orient:vertical;text-align:center;padding:1.6vmin 2vmin 1.8vmin;margin-bottom:2vmin;overflow:hidden}
+#numcaja{height:44vmin;-webkit-flex:0 0 auto;flex:0 0 auto;position:relative;overflow:hidden}
+#numero{position:absolute;left:0;right:0;top:0;bottom:0;white-space:nowrap}
+#numero{font-weight:700;letter-spacing:-.03em;line-height:1;color:#30d158;font-variant-numeric:tabular-nums;text-align:center}
+#lado{margin-top:.6vmin;-webkit-flex:0 0 auto;flex:0 0 auto}
 #flecha{display:inline-block;width:9vmin;height:9vmin;vertical-align:middle;margin-right:2vmin}
 #flecha svg{width:100%;height:100%;display:block}
 #delta{font-size:5.4vmin;font-weight:500;color:#d1d1d6;vertical-align:middle}
-#edad{font-size:3.8vmin;color:#98989f;margin-top:1.2vmin}
+#edad{font-size:3.8vmin;color:#98989f;margin-top:.8vmin;-webkit-flex:0 0 auto;flex:0 0 auto}
 #edad.vieja{color:#ff453a;font-weight:700}
 #barra{display:none;width:86%;height:3.2vmin;margin-top:1.6vmin}
 #grafico{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;position:relative;min-height:0;margin-bottom:2vmin}
@@ -67,7 +81,6 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
   border:1px solid rgba(255,255,255,.2);
   -webkit-box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 1.6vmin 5vmin rgba(0,0,0,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.06),0 1.6vmin 5vmin rgba(0,0,0,.45);
   -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
-.tema-cristal #numero{text-shadow:0 0 5vmin currentColor}
 .tema-cristal #semana .hoy{background:rgba(255,255,255,.92)}
 
 /* ===== B: CABINA (panel de instrumentos) ===== */
@@ -79,7 +92,6 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
   -webkit-box-shadow:inset 0 0 0 1px rgba(80,200,230,.05),0 0 3vmin rgba(40,160,200,.08);box-shadow:inset 0 0 0 1px rgba(80,200,230,.05),0 0 3vmin rgba(40,160,200,.08)}
 .tema-cabina #hora{font-weight:300;color:#d8f3fb}
 .tema-cabina #fecha,.tema-cabina #cielo{letter-spacing:.14em;text-transform:uppercase;color:#5fb6cc;font-size:2.8vmin}
-.tema-cabina #numero{font-weight:600;text-shadow:0 0 4vmin currentColor}
 .tema-cabina #barra{display:inline-block}
 .tema-cabina .st .l,.tema-cabina #edad{color:#5fb6cc;letter-spacing:.14em}
 .tema-cabina #edad{font-size:3vmin;text-transform:uppercase}
@@ -97,7 +109,7 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 .tema-estudio.x .b1{}
 .tema-estudio .tarjeta{background:none;border:0;border-radius:0}
 .tema-estudio #arriba{border-bottom:1px solid #26262a;padding-bottom:3vmin}
-.tema-estudio #numero{font-weight:200;letter-spacing:-.05em;font-size:36vmin}
+.tema-estudio #numero{font-weight:300}
 .tema-estudio #hora{font-weight:200}
 .tema-estudio #fecha{letter-spacing:.2em;text-transform:uppercase;font-size:2.8vmin}
 .tema-estudio #delta{font-weight:300}
@@ -126,17 +138,16 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 @media (orientation:landscape){
   #app{padding:1.8vmin}
   #cabecera{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;padding-bottom:1.2vmin}
-  #hora{font-size:8vmin}
-  #fecha{font-size:3vmin;margin-top:.3vmin}
-  #semana{-webkit-order:0;order:0;width:34%;margin-top:0}
-  #semana .d b{font-size:3.4vmin}
-  #icono{width:9vmin;height:9vmin}
-  #temp{font-size:6vmin}
+  #hora{font-size:12vmin}
+  #fecha{font-size:3.8vmin;margin-top:.3vmin}
+  #semana{-webkit-order:0;order:0;width:36%;margin-top:0}
+  #semana .d b{font-size:4vmin}
+  #icono{width:11vmin;height:11vmin}
+  #temp{font-size:7.5vmin}
   #cielo{font-size:2.8vmin;margin-top:.3vmin}
   #medio{-webkit-flex-direction:row;flex-direction:row;-webkit-box-orient:horizontal}
-  #arriba{width:40%;margin:0 2vmin 0 0;padding:1vmin}
-  #numero{font-size:30vmin}
-  .tema-estudio #numero{font-size:32vmin}
+  #numcaja{height:auto;-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;min-height:0}
+  #arriba{-webkit-flex:0 0 auto;flex:0 0 auto;width:44%;margin:0 2vmin 0 0;padding:1vmin 1.4vmin}
   #flecha{width:8vmin;height:8vmin}
   #delta{font-size:5vmin}
   #edad{font-size:4vmin;margin-top:.6vmin}

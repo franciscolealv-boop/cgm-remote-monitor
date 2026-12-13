@@ -21,7 +21,10 @@
   var tema = qs('tema') || guardado('pantalla.tema') || 'cristal';
   if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio') tema = 'cristal';
   if (qs('tema')) guardar('pantalla.tema', tema);
-  document.body.className = 'tema-' + tema;
+  var fuente = qs('fuente') || guardado('pantalla.fuente') || 'grotesk';
+  if (fuente !== 'grotesk' && fuente !== 'sora' && fuente !== 'bricolage' && fuente !== 'cond') fuente = 'grotesk';
+  if (qs('fuente')) guardar('pantalla.fuente', fuente);
+  document.body.className = 'tema-' + tema + ' f-' + fuente;
   var rango = parseInt(qs('horas') || guardado('pantalla.horas') || '3', 10);
   if (RANGOS.indexOf(rango) < 0) rango = 3;
 
@@ -99,7 +102,7 @@
     var n = datos.length, ahora = new Date().getTime();
     var num = $('numero'), av = $('aviso'), ed = $('edad');
     if (!n) {
-      num.innerHTML = '---'; num.style.color = '#98989f'; num.style.textShadow = 'none';
+      num.innerHTML = '---'; num.style.color = '#98989f'; 
       av.className = ''; av.style.display = 'block';
       av.innerHTML = 'SIN DATOS' + (errorRed ? ' (' + errorRed + ')' : '');
       $('flecha').innerHTML = ''; $('delta').innerHTML = ''; ed.innerHTML = '';
@@ -127,7 +130,7 @@
       av.className = 'ambar'; av.style.display = 'block';
       av.innerHTML = 'Sin conexión con el servidor (' + errorRed + ')';
     } else { av.style.display = 'none'; }
-    estadisticas(ahora); dibujar();
+    estadisticas(ahora); ajustarNumero(); dibujar();
   }
 
   function estadisticas(ahora) {
@@ -174,7 +177,7 @@
     else { gb.addColorStop(0, 'rgba(48,209,88,0.20)'); gb.addColorStop(1, 'rgba(48,209,88,0.07)'); }
     g.fillStyle = gb; g.fillRect(mL, Y(ALTO), pw, Y(BAJO) - Y(ALTO));
     // lineas y etiquetas Y
-    g.font = '500 ' + fs + 'px InterP, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'right';
+    g.font = '500 ' + fs + 'px ' + (document.body.currentStyle ? 'Arial' : window.getComputedStyle(document.body).fontFamily); g.textBaseline = 'middle'; g.textAlign = 'right';
     var marcas = [URG_BAJO, BAJO, ALTO, URG_ALTO], lc = cabina ? '#5fb6cc' : '#98989f';
     for (i = 0; i < marcas.length; i++) {
       var urg = (i === 0 || i === 3);
@@ -200,7 +203,7 @@
       lab = dd.getHours() + ':' + (dd.getMinutes() < 10 ? '0' : '') + dd.getMinutes();
       g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(tt), mT); g.lineTo(X(tt), mT + ph); g.stroke();
       if (X(ahora) - X(tt) > fs * 4.6) g.fillText(dd.getHours() + ':00', X(tt), mT + ph + fs * 0.45);
-      if (paso < 1 && tt + 1800000 < ahora) {
+      if (paso < 1 && X(ahora) - X(tt + 1800000) > fs * 4.6) {
         g.fillText(dd.getHours() + ':30', X(tt + 1800000), mT + ph + fs * 0.45);
       }
     }
@@ -352,8 +355,22 @@
   reloj(); setInterval(reloj, 10000);
   if (!qs('demo')) { clima(); setInterval(clima, 900000); }
 
-  window.onresize = dibujar;
-  window.onorientationchange = function () { setTimeout(dibujar, 300); };
+  // el numero crece hasta llenar su tarjeta
+  function ajustarNumero() {
+    var caja = $('numcaja'), num = $('numero');
+    var W = caja.clientWidth, H = caja.clientHeight;
+    if (!W || !H) return;
+    num.style.display = 'block';
+    var lh = 0.8, size = H / lh;
+    num.style.lineHeight = lh; num.style.fontSize = size + 'px';
+    num.style.left = '0'; num.style.right = 'auto'; num.style.width = 'auto';
+    var ancho = num.scrollWidth || num.offsetWidth;
+    if (ancho > W * 0.98) { size = size * W * 0.98 / ancho; num.style.fontSize = size + 'px'; }
+    num.style.left = '0'; num.style.right = '0'; num.style.width = '100%';
+    num.style.top = ((H - size * lh) / 2) + 'px'; num.style.bottom = 'auto'; num.style.height = size * lh + 'px';
+  }
+  window.onresize = function () { ajustarNumero(); dibujar(); };
+  window.onorientationchange = function () { setTimeout(function () { ajustarNumero(); dibujar(); }, 300); };
   window.PANTALLA_DEMO = function (arr) { datos = arr; errorRed = false; pintar(); };
   if (!qs('demo')) { cargar(); setInterval(cargar, REFRESCO_MS); }
   setInterval(pintar, 10000);   // actualiza "hace X min" aunque no lleguen datos
