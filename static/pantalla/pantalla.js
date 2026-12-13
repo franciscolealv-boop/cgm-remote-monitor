@@ -3,7 +3,7 @@
   var BAJO = 80, ALTO = 180, URG_BAJO = 55, URG_ALTO = 260;
   var VIEJO_MIN = 10;        // mas de esto: aviso rojo "sin datos"
   var REFRESCO_MS = 30000;
-  var C_OK = '#30d158', C_AMBAR = '#ff9f0a', C_ROJO = '#ff453a';
+  var C_OK = '#30d158', C_AMBAR = '#ff9f0a', C_ROJO = '#ff453a';   // se cambian en el tema eva
   var RANGOS = [2, 3, 4, 6, 12, 24];
 
   var datos = [];            // [{t:ms, v:mgdl, dir:str}] orden ascendente
@@ -19,7 +19,12 @@
   function guardado(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function guardar(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   var tema = qs('tema') || guardado('pantalla.tema') || 'estudio';
-  if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio') tema = 'cristal';
+  if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio' && tema !== 'eva') tema = 'estudio';
+  var eva = tema === 'eva';
+  if (eva) { C_OK = '#8cff2e'; C_AMBAR = '#ff8a00'; C_ROJO = '#ff2a4d'; }
+  var estiloStats = qs('stats') || guardado('pantalla.stats') || 'anillo';
+  if (estiloStats !== 'anillo' && estiloStats !== 'rangos' && estiloStats !== 'barras') estiloStats = 'anillo';
+  if (qs('stats')) guardar('pantalla.stats', estiloStats);
   if (qs('tema')) guardar('pantalla.tema', tema);
   var fuente = qs('fuente') || guardado('pantalla.fuente') || 'barlow';
   fuente = 'barlow';
@@ -103,6 +108,7 @@
     var num = $('numero'), av = $('aviso'), ed = $('edad');
     if (!n) {
       num.innerHTML = '---'; num.style.color = '#98989f'; 
+      $('app').className = '';
       av.className = ''; av.style.display = 'block';
       av.innerHTML = 'SIN DATOS' + (errorRed ? ' (' + errorRed + ')' : '');
       $('flecha').innerHTML = ''; $('delta').innerHTML = ''; ed.innerHTML = '';
@@ -133,18 +139,56 @@
     estadisticas(ahora); ajustarNumero(); dibujar();
   }
 
+  // ---- indicadores de abajo ----
+  var PCT = function (v) { return Math.max(0, Math.min(100, (v - 40) / 260 * 100)); };
+  function escala(v, c) {   // mini escala 40-300 con las zonas y un marcador
+    return '<div class="esc"><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i><i class="e5"></i><u style="left:' + PCT(v).toFixed(1) + '%;background:' + c + '"></u></div>';
+  }
+  function anillo(pct, col) {
+    var C = 263.9, off = C * (1 - pct / 100);
+    return '<div class="ani"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="9"/>' +
+      '<circle class="arco" cx="50" cy="50" r="42" fill="none" stroke="' + col + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + off.toFixed(1) +
+      '" transform="rotate(-90 50 50)"/></svg><b>' + Math.round(pct) + '<small>%</small></b></div>';
+  }
+  function flechita(sube, col) {
+    return '<svg class="fl" viewBox="0 0 20 20"><path d="' + (sube ? 'M4 13l6-7 6 7' : 'M4 7l6 7 6-7') + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
   function estadisticas(ahora) {
-    var i, s = 0, c = 0, ok = 0, mn = 9999, mx = 0, lim = ahora - 24 * 3600 * 1000;
+    var i, s = 0, c = 0, ok = 0, mn = 9999, mx = 0, lim = ahora - 24 * 3600 * 1000, z = [0, 0, 0, 0, 0];
     for (i = 0; i < datos.length; i++) {
       var v = datos[i].v;
       if (datos[i].t < lim) continue;
       c++; s += v; if (v >= BAJO && v <= ALTO) ok++;
+      z[v < URG_BAJO ? 0 : (v < BAJO ? 1 : (v <= ALTO ? 2 : (v <= URG_ALTO ? 3 : 4)))]++;
       if (v < mn) mn = v; if (v > mx) mx = v;
     }
-    $('s-tir').innerHTML = c ? Math.round(ok * 100 / c) + '%' : '--';
-    $('s-avg').innerHTML = c ? Math.round(s / c) : '--';
-    $('s-min').innerHTML = c ? mn : '--';
-    $('s-max').innerHTML = c ? mx : '--';
+    var el = $('stats'), h = '';
+    if (!c) { el.innerHTML = ''; return; }
+    var tir = ok * 100 / c, avg = Math.round(s / c);
+    var ctir = tir >= 70 ? C_OK : (tir >= 50 ? C_AMBAR : C_ROJO);
+    var tile = function (cls, inner) { return '<div class="st tarjeta ' + cls + '">' + inner + '</div>'; };
+    var cavg = colorDe(avg), cmn = colorDe(mn), cmx = colorDe(mx);
+    if (estiloStats === 'anillo') {
+      h = tile('t-ani', anillo(tir, ctir) + '<div class="l">EN RANGO<br>24 H</div>') +
+        tile('', '<div class="v">' + avg + '</div><div class="l">PROMEDIO</div>' + escala(avg, cavg)) +
+        tile('', '<div class="v" style="color:' + cmn + '">' + flechita(false, cmn) + mn + '</div><div class="l">MÍNIMO</div>') +
+        tile('', '<div class="v" style="color:' + cmx + '">' + flechita(true, cmx) + mx + '</div><div class="l">MÁXIMO</div>');
+    } else if (estiloStats === 'barras') {
+      h = tile('', '<div class="v">' + Math.round(tir) + '<small>%</small></div><div class="l">EN RANGO 24 H</div><div class="esc"><i class="rel" style="width:' + tir.toFixed(0) + '%;background:' + ctir + '"></i></div>') +
+        tile('', '<div class="v">' + avg + '</div><div class="l">PROMEDIO</div>' + escala(avg, cavg)) +
+        tile('', '<div class="v">' + mn + '</div><div class="l">MÍNIMO</div>' + escala(mn, cmn)) +
+        tile('', '<div class="v">' + mx + '</div><div class="l">MÁXIMO</div>' + escala(mx, cmx));
+    } else {   // rangos: barra apilada con el tiempo en cada zona
+      var cols = [C_ROJO, C_AMBAR, C_OK, C_AMBAR, C_ROJO], seg = '';
+      for (i = 0; i < 5; i++) if (z[i]) seg += '<i style="width:' + (z[i] * 100 / c).toFixed(1) + '%;background:' + cols[i] + '"></i>';
+      var bajos = Math.round((z[0] + z[1]) * 100 / c), altos = Math.round((z[3] + z[4]) * 100 / c);
+      h = tile('t-ran', '<div class="rt"><b style="color:' + ctir + '">' + Math.round(tir) + '%</b><span>EN RANGO 24 H</span></div><div class="apil">' + seg + '</div>' +
+        '<div class="rl"><span style="color:' + C_AMBAR + '">' + bajos + '% bajo</span><span style="color:' + C_AMBAR + '">' + altos + '% alto</span></div>') +
+        tile('t-peq', '<div class="v">' + avg + '</div><div class="l">PROMEDIO</div>') +
+        tile('t-peq', '<div class="v" style="color:' + cmn + '">' + mn + '</div><div class="l">MÍNIMO</div>') +
+        tile('t-peq', '<div class="v" style="color:' + cmx + '">' + mx + '</div><div class="l">MÁXIMO</div>');
+    }
+    el.innerHTML = h;
   }
 
   // ---- grafico ----
@@ -169,19 +213,20 @@
     for (i = 0; i < datos.length; i++) if (datos[i].t >= t0) { pts.push(datos[i]); if (datos[i].v > vmax) vmax = datos[i].v; if (datos[i].v < vmin + 5) vmin = datos[i].v - 5; }
     function X(t) { return mL + (t - t0) / ventana * pw; }
     function Y(v) { v = Math.min(vmax, Math.max(vmin, v)); return mT + (vmax - v) / (vmax - vmin) * ph; }
-    var cabina = tema === 'cabina', estudio = tema === 'estudio';
+    var cabina = tema === 'cabina' || eva, estudio = tema === 'estudio';
 
     // franja objetivo
     var gb = g.createLinearGradient(0, Y(ALTO), 0, Y(BAJO));
     if (estudio) { gb.addColorStop(0, 'rgba(48,209,88,0.10)'); gb.addColorStop(1, 'rgba(48,209,88,0.10)'); }
+    else if (eva) { gb.addColorStop(0, 'rgba(140,255,46,0.16)'); gb.addColorStop(1, 'rgba(140,255,46,0.05)'); }
     else { gb.addColorStop(0, 'rgba(48,209,88,0.20)'); gb.addColorStop(1, 'rgba(48,209,88,0.07)'); }
     g.fillStyle = gb; g.fillRect(mL, Y(ALTO), pw, Y(BAJO) - Y(ALTO));
     // lineas y etiquetas Y
     g.font = '500 ' + fs + 'px ' + (document.body.currentStyle ? 'Arial' : window.getComputedStyle(document.body).fontFamily); g.textBaseline = 'middle'; g.textAlign = 'right';
-    var marcas = [URG_BAJO, BAJO, ALTO, URG_ALTO], lc = cabina ? '#5fb6cc' : '#98989f';
+    var marcas = [URG_BAJO, BAJO, ALTO, URG_ALTO], lc = eva ? '#a98bff' : (cabina ? '#5fb6cc' : '#98989f');
     for (i = 0; i < marcas.length; i++) {
       var urg = (i === 0 || i === 3);
-      g.strokeStyle = urg ? 'rgba(255,69,58,0.45)' : 'rgba(48,209,88,0.42)';
+      g.strokeStyle = urg ? 'rgba(255,69,58,0.45)' : (eva ? 'rgba(140,255,46,0.4)' : 'rgba(48,209,88,0.42)');
       g.lineWidth = 1;
       if (g.setLineDash) g.setLineDash(urg ? [3, 5] : []);
       g.beginPath(); g.moveTo(mL, Y(marcas[i])); g.lineTo(mL + pw, Y(marcas[i])); g.stroke();
@@ -201,7 +246,7 @@
       if (paso >= 1 && dd.getHours() % paso !== 0) continue;
       if (paso < 1 && false) continue;
       lab = dd.getHours() + ':' + (dd.getMinutes() < 10 ? '0' : '') + dd.getMinutes();
-      g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(tt), mT); g.lineTo(X(tt), mT + ph); g.stroke();
+      g.strokeStyle = eva ? 'rgba(150,100,255,0.16)' : 'rgba(255,255,255,0.05)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(tt), mT); g.lineTo(X(tt), mT + ph); g.stroke();
       if (X(ahora) - X(tt) > fs * 4.6) g.fillText(dd.getHours() + ':00', X(tt), mT + ph + fs * 0.45);
       if (paso < 1 && X(ahora) - X(tt + 1800000) > fs * 4.6) {
         g.fillText(dd.getHours() + ':30', X(tt + 1800000), mT + ph + fs * 0.45);
@@ -209,7 +254,7 @@
     }
     g.textAlign = 'right'; g.fillText('ahora', mL + pw + fs * 0.4, mT + ph + fs * 0.45);
 
-    if (!pts.length) return;
+    if (!pts.length) { $('pulso').style.display = 'none'; return; }
     // gradiente vertical por rango de valor
     var gl = g.createLinearGradient(0, mT, 0, mT + ph);
     function pos(v) { var o = (vmax - v) / (vmax - vmin); return o < 0 ? 0 : (o > 1 ? 1 : o); }
@@ -244,7 +289,7 @@
       g.globalAlpha = 1;
     }
     g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = gl; g.lineWidth = lw;
-    if (!estudio) { g.shadowColor = 'rgba(120,220,160,0.55)'; g.shadowBlur = fs * (cabina ? 0.9 : 0.7); }
+    if (!estudio) { g.shadowColor = eva ? 'rgba(140,255,46,0.5)' : 'rgba(120,220,160,0.55)'; g.shadowBlur = fs * (cabina ? 0.9 : 0.7); }
     for (si = 0; si < segs.length; si++) { g.beginPath(); trazo(segs[si]); g.stroke(); }
     g.shadowBlur = 0; g.shadowColor = 'transparent';
     // puntos en rangos cortos (cabina) para ver cada lectura
@@ -258,6 +303,7 @@
     g.fillStyle = c; g.globalAlpha = 0.22; g.beginPath(); g.arc(cx, cy, lw * 3.4, 0, Math.PI * 2); g.fill();
     g.globalAlpha = 1; g.beginPath(); g.arc(cx, cy, lw * 1.5, 0, Math.PI * 2); g.fill();
     g.strokeStyle = '#fff'; g.lineWidth = Math.max(1.2, lw * 0.4); g.stroke();
+    var pu = $('pulso'); pu.style.left = (cx - 9) + 'px'; pu.style.top = (cy - 9) + 'px'; pu.style.borderColor = c; pu.style.display = (ahora - u.t < 15 * 60000) ? 'block' : 'none';
   }
 
   // barra de escala (solo tema cabina)
@@ -331,11 +377,11 @@
     if (c >= 95) return ['tormenta', 'Tormenta']; return ['nublado', ''];
   }
   function ponerClima(temp, tipo, texto, dia) {
-    $('temp').innerHTML = temp; $('cielo').innerHTML = texto; $('icono').innerHTML = icono(tipo, dia);
+    $('ciudad').style.visibility = 'visible'; $('temp').innerHTML = temp; $('cielo').innerHTML = texto; $('icono').innerHTML = icono(tipo, dia);
   }
-  function sinClima() { $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; $('pronostico').innerHTML = ''; }
+  function sinClima() { $('ciudad').style.visibility = 'hidden'; $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; $('pronostico').innerHTML = ''; }
   var ciudad = qs('ciudad') || 'Santiago';
-  $('ciudad').innerHTML = ciudad;
+  $('ciudad').innerHTML = ciudad; $('ciudad').style.visibility = 'hidden';
   function ponerPron(arr) {
     var h = '', i;
     for (i = 0; i < arr.length; i++) {
