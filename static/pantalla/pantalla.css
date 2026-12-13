@@ -1,33 +1,48 @@
-html,body{margin:0;padding:0;height:100%;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
-#app{position:absolute;top:0;left:0;right:0;bottom:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-box-orient:vertical}
-#aviso{display:none;text-align:center;font-weight:bold;font-size:5vmin;padding:1.2vmin 2vmin;background:#b71c1c;color:#fff}
-#aviso.ambar{background:#ff8f00;color:#000}
-#arriba{-webkit-flex:0 0 auto;flex:0 0 auto;text-align:center;padding:1vmin 2vmin 0 2vmin;white-space:nowrap}
-#numero{display:block;font-weight:bold;font-size:36vmin;line-height:1;color:#2ecc71}
-#lado{display:block;text-align:center}
-#flecha{font-size:14vmin;line-height:1;font-weight:bold;display:inline-block;vertical-align:middle;margin-right:3vmin}
-#delta{display:inline-block;vertical-align:middle}
-#delta{font-size:7vmin;color:#ddd}
-#edad{font-size:5vmin;color:#aaa;margin-top:1vmin}
-#edad.vieja{color:#ff5252;font-weight:bold}
-#grafico{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;position:relative;min-height:0;margin:1vmin 2vmin}
-#cv{position:absolute;top:0;left:0;width:100%;height:100%}
-#stats{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-box;display:-webkit-flex;display:flex;border-top:1px solid #333;padding:1.5vmin 0}
-.st{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;text-align:center}
-.st .v{font-size:8vmin;font-weight:bold}
-.st .l{font-size:3.4vmin;color:#aaa}
+html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Roboto,Arial,sans-serif}
+#app{position:absolute;top:0;left:0;right:0;bottom:0;padding:2.2vmin;
+  display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-box-orient:vertical;
+  -webkit-box-sizing:border-box;box-sizing:border-box;
+  background:#000;background:-webkit-linear-gradient(top,#0b0b0f,#000);background:linear-gradient(to bottom,#0b0b0f,#000)}
+.tarjeta{background:#141417;background:-webkit-linear-gradient(top,#1c1c20,#121214);background:linear-gradient(to bottom,#1c1c20,#121214);
+  border:1px solid #26262b;border-radius:3.2vmin;-webkit-box-sizing:border-box;box-sizing:border-box}
+#aviso{display:none;text-align:center;font-weight:700;font-size:4.6vmin;letter-spacing:.05em;padding:1.6vmin 2vmin;margin-bottom:2vmin;border-radius:3vmin;background:#ff3b30;color:#fff}
+#aviso.ambar{background:#ff9f0a;color:#000}
+#cabecera{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;
+  -webkit-align-items:flex-end;align-items:flex-end;padding:0 1.5vmin 2vmin 1.5vmin}
+#hora{font-size:9vmin;font-weight:200;letter-spacing:-.02em;line-height:1}
+#fecha{display:block;font-size:3.6vmin;color:#8e8e93;margin-top:.8vmin;text-transform:capitalize}
+#clima{text-align:right;color:#8e8e93}
+#temp{display:block;font-size:7vmin;font-weight:300;color:#f5f5f7;line-height:1}
+#cielo{display:block;font-size:3.4vmin;margin-top:.8vmin}
 #medio{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-height:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-box-orient:vertical}
-/* horizontal: numero a la izquierda, grafico a la derecha */
+#arriba{-webkit-flex:0 0 auto;flex:0 0 auto;text-align:center;padding:2vmin 2vmin 2.4vmin;margin-bottom:2vmin}
+#numero{font-size:32vmin;font-weight:700;letter-spacing:-.04em;line-height:1;color:#30d158}
+#lado{margin-top:.5vmin}
+#flecha{font-size:9vmin;font-weight:600;margin-right:2.5vmin;vertical-align:middle}
+#delta{font-size:5.6vmin;font-weight:500;color:#d1d1d6;vertical-align:middle}
+#edad{font-size:4vmin;color:#8e8e93;margin-top:1.2vmin}
+#edad.vieja{color:#ff453a;font-weight:700}
+#grafico{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;position:relative;min-height:0;margin-bottom:2vmin}
+#cv{position:absolute;top:1vmin;left:1vmin;width:98%;height:96%}
+#stats{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-box;display:-webkit-flex;display:flex}
+.st{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;text-align:center;padding:1.8vmin 0;margin-left:1.6vmin}
+.st:first-child{margin-left:0}
+.st .v{font-size:6.6vmin;font-weight:600}
+.st .l{font-size:2.3vmin;color:#8e8e93;letter-spacing:.04em;margin-top:.6vmin}
 @media (orientation:landscape){
+  #hora{font-size:8vmin}
+  #fecha{font-size:3.4vmin;margin-top:.3vmin}
+  #temp{font-size:6.5vmin}
+  #cielo{font-size:3.4vmin;margin-top:.3vmin}
   #medio{-webkit-flex-direction:row;flex-direction:row;-webkit-box-orient:horizontal}
-  #arriba{-webkit-flex:0 0 auto;flex:0 0 auto;padding:1vmin 1vmin 0 2vmin;text-align:left;width:42%;-webkit-box-sizing:border-box;box-sizing:border-box}
-  #numero{font-size:42vmin}
-  #delta{display:inline-block}
-  #lado{display:block;margin:0}
-  #flecha{font-size:14vmin;display:inline-block;vertical-align:middle}
-  #delta{font-size:6.5vmin}
-  #edad{font-size:6vmin}
-  #grafico{margin:2vmin 2vmin 0 0}
-  #stats .v{font-size:9vmin}
-  #stats .l{font-size:4vmin}
+  #arriba{width:40%;margin:0 2vmin 0 0;padding-top:1vmin;padding-bottom:1vmin}
+  #numero{font-size:30vmin}
+  #flecha{font-size:9vmin}
+  #delta{font-size:6vmin}
+  #edad{font-size:4.4vmin;margin-top:.6vmin}
+  #grafico{margin-bottom:0}
+  #stats{margin-top:2vmin}
+  .st .v{font-size:8vmin}
+  .st .l{font-size:3vmin}
 }

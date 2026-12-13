@@ -4,7 +4,7 @@
   var VIEJO_MIN = 10;        // mas de esto: aviso rojo "sin datos"
   var REFRESCO_MS = 30000;
   var VENTANA_GRAF_MS = 3 * 3600 * 1000;
-  var C_OK = '#2ecc71', C_AMBAR = '#ffb300', C_ROJO = '#ff3b30';
+  var C_OK = '#30d158', C_AMBAR = '#ff9f0a', C_ROJO = '#ff453a';
 
   var datos = [];            // [{t:ms, v:mgdl, dir:str}] orden ascendente
   var ultimoOk = 0;          // ultima vez que el servidor respondio bien
@@ -69,7 +69,7 @@
     var n = datos.length, ahora = new Date().getTime();
     var num = $('numero'), av = $('aviso'), ed = $('edad');
     if (!n) {
-      num.innerHTML = '---'; num.style.color = '#888';
+      num.innerHTML = '---'; num.style.color = '#8e8e93'; num.style.textShadow = 'none';
       av.className = ''; av.style.display = 'block';
       av.innerHTML = 'SIN DATOS' + (errorRed ? ' (' + errorRed + ')' : '');
       $('flecha').innerHTML = ''; $('delta').innerHTML = ''; ed.innerHTML = '';
@@ -82,7 +82,7 @@
       var prev = datos[n - 2], dt = (ult.t - prev.t) / 60000;
       if (dt > 0 && dt <= 15) delta = Math.round((ult.v - prev.v) * 5 / dt);
     }
-    num.innerHTML = ult.v; num.style.color = colorDe(ult.v);
+    num.innerHTML = ult.v; num.style.color = colorDe(ult.v); num.style.textShadow = '0 0 6vmin ' + colorDe(ult.v) + '55';
     $('flecha').innerHTML = flechaDe(ult.dir, delta);
     $('flecha').style.color = colorDe(ult.v);
     $('delta').innerHTML = delta === null ? '' : (delta > 0 ? '+' : (delta < 0 ? '−' : '')) + Math.abs(delta) + ' en 5 min';
@@ -131,27 +131,27 @@
     function X(t) { return mL + (t - t0) / VENTANA_GRAF_MS * pw; }
     function Y(v) { return mT + (vmax - v) / (vmax - vmin) * ph; }
     // franja objetivo
-    g.fillStyle = 'rgba(46,204,113,0.18)';
+    g.fillStyle = 'rgba(48,209,88,0.14)';
     g.fillRect(mL, Y(ALTO), pw, Y(BAJO) - Y(ALTO));
     // lineas y etiquetas
     g.font = fs + 'px Arial'; g.textBaseline = 'middle'; g.textAlign = 'right';
     var marcas = [URG_BAJO, BAJO, ALTO, URG_ALTO];
     for (i = 0; i < marcas.length; i++) {
-      g.strokeStyle = (i === 0 || i === 3) ? 'rgba(255,59,48,0.6)' : 'rgba(46,204,113,0.7)';
+      g.strokeStyle = (i === 0 || i === 3) ? 'rgba(255,69,58,0.55)' : 'rgba(48,209,88,0.45)';
       g.setLineDash && g.setLineDash([4, 4]);
       g.beginPath(); g.moveTo(mL, Y(marcas[i])); g.lineTo(mL + pw, Y(marcas[i])); g.stroke();
-      g.fillStyle = '#999'; g.fillText(marcas[i], mL - 4, Y(marcas[i]));
+      g.fillStyle = '#8e8e93'; g.fillText(marcas[i], mL - 4, Y(marcas[i]));
     }
     g.setLineDash && g.setLineDash([]);
     // horas
-    g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = '#999';
+    g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = '#8e8e93';
     for (i = 0; i <= 3; i++) {
       var tt = t0 + i * 3600 * 1000, d = new Date(tt);
       g.fillText(i === 3 ? '' : d.getHours() + ':00', X(tt), mT + ph + 3);
     }
     g.fillText('ahora', X(ahora) - fs, mT + ph + 3);
     // puntos
-    var r = Math.max(3, Math.round(Math.min(w, h) * 0.018));
+    var r = Math.max(2.5, Math.min(w, h) * 0.014);
     for (i = 0; i < datos.length; i++) {
       var p = datos[i];
       if (p.t < t0) continue;
@@ -160,6 +160,42 @@
     }
   }
 
+  // reloj, fecha y clima: son extras, si fallan no afectan la glucosa
+  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  function dos(n) { return n < 10 ? '0' + n : '' + n; }
+  function reloj() {
+    var d = new Date();
+    $('hora').innerHTML = dos(d.getHours()) + ':' + dos(d.getMinutes());
+    $('fecha').innerHTML = DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + MESES[d.getMonth()];
+  }
+  function cieloDe(c) {
+    if (c === 0) return 'Despejado'; if (c <= 2) return 'Poco nublado'; if (c === 3) return 'Nublado';
+    if (c === 45 || c === 48) return 'Niebla'; if (c >= 51 && c <= 57) return 'Llovizna';
+    if (c >= 61 && c <= 67) return 'Lluvia'; if (c >= 71 && c <= 77) return 'Nieve';
+    if (c >= 80 && c <= 82) return 'Chubascos'; if (c >= 95) return 'Tormenta'; return '';
+  }
+  var lat = qs('lat') || '-33.45', lon = qs('lon') || '-70.67';  // por defecto Santiago (provisorio)
+  function clima() {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code&timezone=auto', true);
+      x.timeout = 15000;
+      x.onreadystatechange = function () {
+        if (x.readyState !== 4) return;
+        if (x.status !== 200) { $('temp').innerHTML = ''; $('cielo').innerHTML = ''; return; }
+        try {
+          var c = JSON.parse(x.responseText).current;
+          $('temp').innerHTML = Math.round(c.temperature_2m) + '\u00B0';
+          $('cielo').innerHTML = cieloDe(c.weather_code);
+        } catch (e) { $('temp').innerHTML = ''; $('cielo').innerHTML = ''; }
+      };
+      x.send();
+    } catch (e) {}
+  }
+  window.PANTALLA_CLIMA = function (t, c) { $('temp').innerHTML = t; $('cielo').innerHTML = c; };
+  reloj(); setInterval(reloj, 10000);
+  if (!qs('demo')) { clima(); setInterval(clima, 900000); }
   window.onresize = dibujar;
   window.onorientationchange = function () { setTimeout(dibujar, 300); };
   // permite pruebas con datos de ejemplo: window.PANTALLA_DEMO(arr)
