@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glucosa</title>
+<link rel="stylesheet" href="pantalla.css">
+</head>
+<body>
+<div id="app">
+  <div id="aviso"></div>
+  <div id="medio">
+  <div id="arriba">
+    <div id="numero">---</div>
+    <div id="lado">
+      <div id="flecha"></div>
+      <div id="delta"></div>
+      <div id="edad"></div>
+    </div>
+  </div>
+  <div id="grafico"><canvas id="cv"></canvas></div>
+  </div>
+  <div id="stats">
+    <div class="st"><div class="v" id="s-tir">--</div><div class="l">en rango 24 h</div></div>
+    <div class="st"><div class="v" id="s-avg">--</div><div class="l">promedio</div></div>
+    <div class="st"><div class="v" id="s-min">--</div><div class="l">mínimo</div></div>
+    <div class="st"><div class="v" id="s-max">--</div><div class="l">máximo</div></div>
+  </div>
+</div>
+<script src="pantalla.js"></script>
+</body>
+</html>
