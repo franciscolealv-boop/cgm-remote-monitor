@@ -18,8 +18,8 @@
   // ---- tema y rango (se recuerdan en el aparato) ----
   function guardado(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function guardar(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
-  var tema = qs('tema') || guardado('pantalla.tema') || 'estudio';
-  if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio' && tema !== 'eva' && tema !== 'hibrido' && tema !== 'redondo') tema = 'estudio';
+  var tema = qs('tema') || guardado('pantalla.tema') || 'redondo';
+  if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio' && tema !== 'eva' && tema !== 'hibrido' && tema !== 'redondo') tema = 'redondo';
   var eva = tema === 'eva' || tema === 'hibrido';
   if (eva) { C_OK = '#8cff2e'; C_AMBAR = '#ff8a00'; C_ROJO = '#ff2a4d'; }
   var estiloStats = qs('stats') || guardado('pantalla.stats') || 'anillo';
@@ -137,7 +137,7 @@
       av.className = 'ambar'; av.style.display = 'block';
       av.innerHTML = 'Sin conexión con el servidor (' + errorRed + ')';
     } else { av.style.display = 'none'; }
-    estadisticas(ahora); ajustarNumero(); dibujar();
+    estadisticas(ahora); ajustarNumero(); dibujar(); modoNoche();
   }
 
   // ---- mascota: centinela original (solo decoracion; nunca tapa la lectura) ----
@@ -362,6 +362,33 @@
   var DIAS1 = ['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
   var MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   function dos(n) { return n < 10 ? '0' + n : '' + n; }
+  var FRASES = ['Paso a paso también se llega lejos.', 'Hoy cuenta, aunque sea un poquito.', 'La constancia le gana al talento cuando el talento no es constante.',
+    'Lo que se mide, se puede mejorar.', 'Respira hondo: vas mejor de lo que crees.', 'Un buen día empieza con un vaso de agua.', 'Dato: el corazón late unas 100.000 veces al día.',
+    'Dato: tu cuerpo renueva su piel cada pocas semanas.', 'Dato: Santiago está a unos 520 metros sobre el nivel del mar.', 'Dato: la luz del Sol tarda unos 8 minutos en llegar a la Tierra.',
+    'Dato: los pulpos tienen tres corazones.', 'Dato: la miel bien guardada no se echa a perder.',
+    'Más vale paso firme que carrera corta.', 'Quien no se apura, llega más fresco.', 'Pequeños hábitos, grandes cambios.', 'Cuidarse también es avanzar.',
+    'Dato: las abejas se comunican bailando.', 'Dato: el Aconcagua es la montaña más alta de América.', 'Dato: un día en Venus dura más que su año.', 'Camina un poco hoy; tu yo de mañana lo agradece.',
+    'Dato: el desierto de Atacama es de los más secos del planeta.', 'Dato: Júpiter tiene al menos 90 lunas conocidas.', 'Dato: el cerebro usa cerca del 20% de la energía del cuerpo.',
+    'Lo difícil de hoy es la rutina de mañana.', 'Sin prisa, pero sin pausa.', 'Ordena tu día y se ordena tu cabeza.', 'Dato: las estrellas que ves a veces ya no existen.',
+    'Dato: los caballitos de mar macho son los que gestan a las crías.', 'Dato: un rayo es más caliente que la superficie del Sol.', 'Dormir bien también es hacer algo bien.',
+    'Hacerlo imperfecto supera no hacerlo.', 'Dato: los koalas duermen hasta 20 horas al día.', 'Sonríe: es gratis y contagia.',
+    'Dato: Chile tiene más de 2.000 volcanes, unos 90 activos.', 'Cada día es una hoja nueva.', 'Dato: un rayo de luz puede dar siete vueltas a la Tierra en un segundo.', 'Poco a poco se hace mucho.'];
+  function fraseDia() {
+    var d = new Date(), n = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(d.getFullYear(), 0, 0)) / 86400000);
+    $('frase').innerHTML = FRASES[n % FRASES.length];
+  }
+  fraseDia();
+  // modo noche: baja el brillo de lo accesorio; nunca si hay urgencia o datos viejos
+  var HORA_N = (qs('noche') || '23-6.5').split('-'), nocheOn = qs('noche') !== 'no', forzarNoche = qs('forzarnoche') === '1';
+  function modoNoche() {
+    var d = new Date(), t = d.getHours() + d.getMinutes() / 60;
+    var dentro = forzarNoche || (t >= parseFloat(HORA_N[0]) || t < parseFloat(HORA_N[1]));
+    var urg = /est-rojo/.test($('app').className), viejo = $('edad').className.indexOf('vieja') >= 0 || $('aviso').style.display === 'block';
+    var on = nocheOn && dentro && !urg && !viejo;
+    var b = document.body, tiene = / noche/.test(b.className);
+    if (on && !tiene) b.className += ' noche'; else if (!on && tiene) b.className = b.className.replace(/ noche/g, '');
+  }
+  window.modoNoche = modoNoche;
   var diaPintado = -1;
   function reloj() {
     var d = new Date();
@@ -413,7 +440,12 @@
   function ponerClima(temp, tipo, texto, dia) {
     $('ciudad').style.visibility = 'visible'; $('temp').innerHTML = temp; $('cielo').innerHTML = texto; $('icono').innerHTML = icono(tipo, dia);
   }
-  function sinClima() { $('ciudad').style.visibility = 'hidden'; $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; $('pronostico').innerHTML = ''; }
+  function sinClima() { $('ciudad').style.visibility = 'hidden'; $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; $('pronostico').innerHTML = ''; $('sol').innerHTML = ''; }
+  function ponerSol(a, b) {
+    var ic = function (u) { return '<svg viewBox="0 0 20 20"><path d="M3 14h14M6 14a4 4 0 0 1 8 0M10 4v4M' + (u ? 'M7.5 6.5L10 4l2.5 2.5' : 'M7.5 5.5L10 8l2.5-2.5') + '" fill="none" stroke="#ffb340" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+    $('sol').innerHTML = ic(true) + a + '<span class="sp"></span>' + ic(false) + b;
+  }
+  window.PANTALLA_SOL = ponerSol;
   var ciudad = qs('ciudad') || 'Santiago';
   $('ciudad').innerHTML = ciudad; $('ciudad').style.visibility = 'hidden';
   function ponerPron(arr) {
@@ -428,7 +460,7 @@
   function clima() {
     try {
       var x = new XMLHttpRequest();
-      x.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=4&timezone=auto', true);
+      x.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=4&timezone=auto', true);
       x.timeout = 15000;
       x.onreadystatechange = function () {
         if (x.readyState !== 4) return;
@@ -442,7 +474,7 @@
     } catch (e) { sinClima(); }
   }
   window.PANTALLA_CLIMA = function (t, tipo, texto, dia) { ponerClima(t, tipo, texto, dia); };
-  reloj(); setInterval(reloj, 10000);
+  reloj(); setInterval(reloj, 10000); setInterval(modoNoche, 30000); setInterval(fraseDia, 600000);
   if (!qs('demo')) { clima(); setInterval(clima, 900000); }
 
   // el numero crece hasta llenar su tarjeta

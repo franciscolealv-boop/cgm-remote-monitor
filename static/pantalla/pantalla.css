@@ -394,3 +394,15 @@ body.mecha-g #numcaja{margin-right:17vmin}
 @-webkit-keyframes resp{from{-webkit-transform:translateY(0)}to{-webkit-transform:translateY(.8px)}}
 #mechag.m-ok .cuerpo{-webkit-animation:flota2 3.4s ease-in-out infinite alternate;animation:flota2 3.4s ease-in-out infinite alternate}
 #mechag svg{overflow:visible}
+
+/* ===== sol, frase del dia, modo noche ===== */
+#sol{display:block;font-size:2.4vmin;color:#c7c7cc;margin-top:.6vmin;white-space:nowrap}
+#sol svg{width:2.8vmin;height:2.8vmin;vertical-align:middle;margin-right:.5vmin}
+#sol .sp{display:inline-block;width:1.6vmin}
+#frase{-webkit-flex:0 0 auto;flex:0 0 auto;text-align:center;font-size:2.7vmin;color:#8e8e93;padding:1.1vmin 3vmin 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app,#cabecera,#stats,#frase,#grafico,#arriba{-webkit-transition:opacity 2s;transition:opacity 2s}
+body.noche #cabecera,body.noche #frase{opacity:.35}
+body.noche #stats,body.noche #grafico{opacity:.55}
+body.noche #numero,body.noche #flecha,body.noche #delta,body.noche #edad{opacity:.8}
+body.noche #tinte{opacity:.5}
+@media (orientation:landscape){#frase{font-size:2.9vmin}}
