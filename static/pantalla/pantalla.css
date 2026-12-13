@@ -457,3 +457,19 @@ body.noche #luna{opacity:.9}
   .ani b{font-size:3.2vmin}
   .fl{width:.7em;height:.7em}
 }
+
+/* indicadores compactos y legibles; a la derecha queda el espacio de la agenda */
+#agenda{display:none}
+@media (orientation:landscape){
+  #pie #stats{-webkit-box-flex:0;-webkit-flex:0 0 66%;flex:0 0 66%;width:66%;margin-top:0}
+  #agenda{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center;-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;margin-left:1.6vmin;margin-top:1.2vmin;text-align:center}
+  #agenda i{font-style:normal;font-size:3.4vmin;letter-spacing:.16em;color:#f2f2f7}
+  #agenda span{font-size:3vmin;color:#f2f2f7;opacity:.6;margin-top:.4vmin}
+  .st{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;padding:.9vmin .4vmin;margin-left:1vmin}
+  .st .v{font-size:10.5vmin}
+  .st .l{font-size:3.3vmin;margin:.3vmin 0 0;text-align:center;letter-spacing:.04em}
+  .t-ani{-webkit-flex-direction:row;flex-direction:row;-webkit-box-orient:horizontal}
+  .t-ani .l{font-size:3.1vmin;margin-left:1vmin;text-align:left}
+  .ani{width:11vmin;height:11vmin}
+  .ani b{font-size:3.6vmin}
+}
