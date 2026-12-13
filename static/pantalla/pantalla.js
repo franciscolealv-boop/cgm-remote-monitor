@@ -534,7 +534,7 @@
             ponerSol(dj.sunrise[0].slice(11, 16), dj.sunset[0].slice(11, 16));
             for (k = 0; k < dj.time.length && k < 4; k++) {
               f = dj.time[k].split('-');
-              pr.push({ d: k === 0 ? 'HOY' : DIAS1[new Date(+f[0], +f[1] - 1, +f[2]).getDay()], tipo: tipoDe(dj.weather_code[k])[0],
+              pr.push({ d: (k === 0 ? 'HOY' : DIAS1[new Date(+f[0], +f[1] - 1, +f[2]).getDay()]) + ' ' + (+f[2]), tipo: tipoDe(dj.weather_code[k])[0],
                 max: Math.round(dj.temperature_2m_max[k]), min: Math.round(dj.temperature_2m_min[k]) });
             }
             ponerPron(pr);
