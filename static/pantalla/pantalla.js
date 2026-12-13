@@ -3,41 +3,72 @@
   var BAJO = 80, ALTO = 180, URG_BAJO = 55, URG_ALTO = 260;
   var VIEJO_MIN = 10;        // mas de esto: aviso rojo "sin datos"
   var REFRESCO_MS = 30000;
-  var VENTANA_GRAF_MS = 3 * 3600 * 1000;
   var C_OK = '#30d158', C_AMBAR = '#ff9f0a', C_ROJO = '#ff453a';
+  var RANGOS = [2, 3, 4, 6, 12, 24];
 
   var datos = [];            // [{t:ms, v:mgdl, dir:str}] orden ascendente
-  var ultimoOk = 0;          // ultima vez que el servidor respondio bien
   var errorRed = false;
   var $ = function (id) { return document.getElementById(id); };
-
   function qs(name) {
     var m = new RegExp('[?&]' + name + '=([^&]*)').exec(window.location.search);
-    return m ? m[1] : null;
+    return m ? decodeURIComponent(m[1]) : null;
   }
   var token = qs('token'), secret = qs('secret');
+
+  // ---- tema y rango (se recuerdan en el aparato) ----
+  function guardado(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function guardar(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  var tema = qs('tema') || guardado('pantalla.tema') || 'cristal';
+  if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio') tema = 'cristal';
+  if (qs('tema')) guardar('pantalla.tema', tema);
+  document.body.className = 'tema-' + tema;
+  var rango = parseInt(qs('horas') || guardado('pantalla.horas') || '3', 10);
+  if (RANGOS.indexOf(rango) < 0) rango = 3;
+
+  function pintarRango() {
+    var h = '', i;
+    for (i = 0; i < RANGOS.length; i++) {
+      h += '<span data-h="' + RANGOS[i] + '"' + (RANGOS[i] === rango ? ' class="on"' : '') + '>' + RANGOS[i] + ' h</span>';
+    }
+    $('rango').innerHTML = h;
+  }
+  $('rango').onclick = function (e) {
+    var el = e.target || e.srcElement, h = el && el.getAttribute ? el.getAttribute('data-h') : null;
+    if (!h) return;
+    rango = parseInt(h, 10); guardar('pantalla.horas', rango);
+    pintarRango(); dibujar();
+  };
+  pintarRango();
 
   function colorDe(v) {
     if (v < URG_BAJO || v > URG_ALTO) return C_ROJO;
     if (v < BAJO || v > ALTO) return C_AMBAR;
     return C_OK;
   }
+  function estadoDe(v) { return v < URG_BAJO || v > URG_ALTO ? 'est-rojo' : (v < BAJO || v > ALTO ? 'est-ambar' : 'est-ok'); }
 
-  var FLECHAS = { DoubleUp: '⇈', SingleUp: '↑', FortyFiveUp: '↗', Flat: '→',
-    FortyFiveDown: '↘', SingleDown: '↓', DoubleDown: '⇊' };
-
-  function flechaDe(dir, delta) {
-    if (FLECHAS[dir]) return FLECHAS[dir];
-    if (delta === null) return '';
-    if (delta >= 15) return '↑'; if (delta >= 8) return '↗';
-    if (delta > -8) return '→'; if (delta > -15) return '↘';
-    return '↓';
+  // ---- flecha de tendencia (SVG girado) ----
+  function tendencia(dir, delta) {
+    var m = { DoubleUp: [-90, 1], SingleUp: [-90, 0], FortyFiveUp: [-45, 0], Flat: [0, 0],
+      FortyFiveDown: [45, 0], SingleDown: [90, 0], DoubleDown: [90, 1] };
+    if (m[dir]) return m[dir];
+    if (delta === null) return null;
+    if (delta >= 15) return [-90, 0]; if (delta >= 8) return [-45, 0];
+    if (delta > -8) return [0, 0]; if (delta > -15) return [45, 0];
+    return [90, 0];
+  }
+  function flechaSvg(t, color) {
+    if (!t) return '';
+    var d = t[1] ? 'M6 32h30M22 18l14 14-14 14M38 18l14 14-14 14' : 'M8 32h40M34 18l14 14-14 14';
+    return '<svg viewBox="0 0 64 64" style="-webkit-transform:rotate(' + t[0] + 'deg);transform:rotate(' + t[0] + 'deg)"><path d="' + d +
+      '" fill="none" stroke="' + color + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
 
+  // ---- datos ----
   function pedir(url, ok, fallo) {
     var x = new XMLHttpRequest();
-    if (secret) { url += (url.indexOf('?') < 0 ? '?' : '&') + 'secret=' + secret; }
-    else if (token) { url += (url.indexOf('?') < 0 ? '?' : '&') + 'token=' + token; }
+    if (secret) { url += (url.indexOf('?') < 0 ? '?' : '&') + 'secret=' + encodeURIComponent(secret); }
+    else if (token) { url += (url.indexOf('?') < 0 ? '?' : '&') + 'token=' + encodeURIComponent(token); }
     x.open('GET', url, true);
     x.timeout = 15000;
     x.onreadystatechange = function () {
@@ -49,7 +80,6 @@
     x.ontimeout = function () { fallo('sin conexión'); };
     x.send();
   }
-
   function cargar() {
     var desde = new Date().getTime() - 24 * 3600 * 1000;
     pedir('/api/v1/entries/sgv.json?count=400&find[date][$gte]=' + desde, function (arr) {
@@ -60,7 +90,7 @@
         }
       }
       out.sort(function (a, b) { return a.t - b.t; });
-      datos = out; ultimoOk = new Date().getTime(); errorRed = false;
+      datos = out; errorRed = false;
       pintar();
     }, function (msg) { errorRed = msg; pintar(); });
   }
@@ -69,7 +99,7 @@
     var n = datos.length, ahora = new Date().getTime();
     var num = $('numero'), av = $('aviso'), ed = $('edad');
     if (!n) {
-      num.innerHTML = '---'; num.style.color = '#8e8e93'; num.style.textShadow = 'none';
+      num.innerHTML = '---'; num.style.color = '#98989f'; num.style.textShadow = 'none';
       av.className = ''; av.style.display = 'block';
       av.innerHTML = 'SIN DATOS' + (errorRed ? ' (' + errorRed + ')' : '');
       $('flecha').innerHTML = ''; $('delta').innerHTML = ''; ed.innerHTML = '';
@@ -82,13 +112,14 @@
       var prev = datos[n - 2], dt = (ult.t - prev.t) / 60000;
       if (dt > 0 && dt <= 15) delta = Math.round((ult.v - prev.v) * 5 / dt);
     }
-    num.innerHTML = ult.v; num.style.color = colorDe(ult.v); num.style.textShadow = '0 0 6vmin ' + colorDe(ult.v) + '55';
-    $('flecha').innerHTML = flechaDe(ult.dir, delta);
-    $('flecha').style.color = colorDe(ult.v);
+    var col = colorDe(ult.v);
+    num.innerHTML = ult.v; num.style.color = col;
+    $('flecha').innerHTML = flechaSvg(tendencia(ult.dir, delta), col);
     $('delta').innerHTML = delta === null ? '' : (delta > 0 ? '+' : (delta < 0 ? '−' : '')) + Math.abs(delta) + ' en 5 min';
     var viejo = min >= VIEJO_MIN;
     ed.innerHTML = min < 1 ? 'ahora' : (viejo ? 'sin datos hace ' : 'hace ') + min + ' min';
     ed.className = viejo ? 'vieja' : '';
+    $('app').className = estadoDe(ult.v);
     if (viejo) {
       av.className = ''; av.style.display = 'block';
       av.innerHTML = 'SIN DATOS HACE ' + min + ' MIN';
@@ -113,92 +144,216 @@
     $('s-max').innerHTML = c ? mx : '--';
   }
 
-  function dibujar() {
-    var cv = $('cv'), box = $('grafico');
-    var dpr = window.devicePixelRatio || 1;
-    var w = box.clientWidth, h = box.clientHeight;
-    if (!w || !h) return;
+  // ---- grafico ----
+  function preparar(cv, box) {
+    var dpr = window.devicePixelRatio || 1, w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return null;
     cv.width = w * dpr; cv.height = h * dpr;
-    var g = cv.getContext('2d');
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, w, h);
-    var ahora = new Date().getTime(), t0 = ahora - VENTANA_GRAF_MS;
-    var fs = Math.max(11, Math.round(Math.min(w, h) * 0.06));
-    var mL = fs * 2.6, mB = fs * 1.6, mT = 4, mR = 6;
+    var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    return { g: g, w: w, h: h };
+  }
+  function dibujar() {
+    var box = $('grafico'), P = preparar($('cv'), box);
+    barra();
+    if (!P) return;
+    var g = P.g, w = P.w, h = P.h, i;
+    var ahora = new Date().getTime(), ventana = rango * 3600 * 1000, t0 = ahora - ventana;
+    var fs = Math.max(11, Math.round(Math.min(w, h) * 0.055));
+    var mL = fs * 2.7, mB = fs * 1.7, mT = fs * 2.4, mR = fs * 0.9;
+    if (w > h * 1.6) mT = fs * 1.3;
     var pw = w - mL - mR, ph = h - mT - mB;
-    var i, vmax = 300, vmin = 40;
-    for (i = 0; i < datos.length; i++) if (datos[i].t >= t0 && datos[i].v > vmax) vmax = datos[i].v;
-    function X(t) { return mL + (t - t0) / VENTANA_GRAF_MS * pw; }
-    function Y(v) { return mT + (vmax - v) / (vmax - vmin) * ph; }
+    var vmax = 300, vmin = 40, pts = [];
+    for (i = 0; i < datos.length; i++) if (datos[i].t >= t0) { pts.push(datos[i]); if (datos[i].v > vmax) vmax = datos[i].v; if (datos[i].v < vmin + 5) vmin = datos[i].v - 5; }
+    function X(t) { return mL + (t - t0) / ventana * pw; }
+    function Y(v) { v = Math.min(vmax, Math.max(vmin, v)); return mT + (vmax - v) / (vmax - vmin) * ph; }
+    var cabina = tema === 'cabina', estudio = tema === 'estudio';
+
     // franja objetivo
-    g.fillStyle = 'rgba(48,209,88,0.14)';
-    g.fillRect(mL, Y(ALTO), pw, Y(BAJO) - Y(ALTO));
-    // lineas y etiquetas
-    g.font = fs + 'px Arial'; g.textBaseline = 'middle'; g.textAlign = 'right';
-    var marcas = [URG_BAJO, BAJO, ALTO, URG_ALTO];
+    var gb = g.createLinearGradient(0, Y(ALTO), 0, Y(BAJO));
+    if (estudio) { gb.addColorStop(0, 'rgba(48,209,88,0.10)'); gb.addColorStop(1, 'rgba(48,209,88,0.10)'); }
+    else { gb.addColorStop(0, 'rgba(48,209,88,0.20)'); gb.addColorStop(1, 'rgba(48,209,88,0.07)'); }
+    g.fillStyle = gb; g.fillRect(mL, Y(ALTO), pw, Y(BAJO) - Y(ALTO));
+    // lineas y etiquetas Y
+    g.font = '500 ' + fs + 'px InterP, Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'right';
+    var marcas = [URG_BAJO, BAJO, ALTO, URG_ALTO], lc = cabina ? '#5fb6cc' : '#98989f';
     for (i = 0; i < marcas.length; i++) {
-      g.strokeStyle = (i === 0 || i === 3) ? 'rgba(255,69,58,0.55)' : 'rgba(48,209,88,0.45)';
-      g.setLineDash && g.setLineDash([4, 4]);
+      var urg = (i === 0 || i === 3);
+      g.strokeStyle = urg ? 'rgba(255,69,58,0.45)' : 'rgba(48,209,88,0.42)';
+      g.lineWidth = 1;
+      if (g.setLineDash) g.setLineDash(urg ? [3, 5] : []);
       g.beginPath(); g.moveTo(mL, Y(marcas[i])); g.lineTo(mL + pw, Y(marcas[i])); g.stroke();
-      g.fillStyle = '#8e8e93'; g.fillText(marcas[i], mL - 4, Y(marcas[i]));
+      g.fillStyle = lc; g.fillText(marcas[i], mL - fs * 0.5, Y(marcas[i]));
     }
-    g.setLineDash && g.setLineDash([]);
-    // horas
-    g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = '#8e8e93';
-    for (i = 0; i <= 3; i++) {
-      var tt = t0 + i * 3600 * 1000, d = new Date(tt);
-      g.fillText(i === 3 ? '' : d.getHours() + ':00', X(tt), mT + ph + 3);
+    if (g.setLineDash) g.setLineDash([]);
+    // eje X segun el rango
+    var pasos = [0.5, 1, 2, 3, 4, 6], paso = 6, pi2;
+    for (pi2 = 0; pi2 < pasos.length; pi2++) { if (pw * pasos[pi2] * 3600000 / ventana >= fs * 4.4) { paso = pasos[pi2]; break; } }
+    var pm = paso * 3600 * 1000, d0 = new Date(t0);
+    var primera = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate(), d0.getHours(), 0, 0, 0).getTime();
+    while (primera < t0) primera += 3600 * 1000;
+    g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = lc;
+    var tt, dd, lab;
+    for (tt = primera; tt <= ahora - pm * 0.35; tt += 3600 * 1000) {
+      dd = new Date(tt);
+      if (paso >= 1 && dd.getHours() % paso !== 0) continue;
+      if (paso < 1 && false) continue;
+      lab = dd.getHours() + ':' + (dd.getMinutes() < 10 ? '0' : '') + dd.getMinutes();
+      g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 1; g.beginPath(); g.moveTo(X(tt), mT); g.lineTo(X(tt), mT + ph); g.stroke();
+      if (X(ahora) - X(tt) > fs * 4.6) g.fillText(dd.getHours() + ':00', X(tt), mT + ph + fs * 0.45);
+      if (paso < 1 && tt + 1800000 < ahora) {
+        g.fillText(dd.getHours() + ':30', X(tt + 1800000), mT + ph + fs * 0.45);
+      }
     }
-    g.fillText('ahora', X(ahora) - fs, mT + ph + 3);
-    // puntos
-    var r = Math.max(2.5, Math.min(w, h) * 0.014);
-    for (i = 0; i < datos.length; i++) {
-      var p = datos[i];
-      if (p.t < t0) continue;
-      g.fillStyle = colorDe(p.v);
-      g.beginPath(); g.arc(X(p.t), Y(Math.min(vmax, Math.max(vmin, p.v))), r, 0, Math.PI * 2); g.fill();
+    g.textAlign = 'right'; g.fillText('ahora', mL + pw + fs * 0.4, mT + ph + fs * 0.45);
+
+    if (!pts.length) return;
+    // gradiente vertical por rango de valor
+    var gl = g.createLinearGradient(0, mT, 0, mT + ph);
+    function pos(v) { var o = (vmax - v) / (vmax - vmin); return o < 0 ? 0 : (o > 1 ? 1 : o); }
+    var st = [[vmax, C_ROJO], [URG_ALTO, C_ROJO], [URG_ALTO - 8, C_AMBAR], [ALTO + 8, C_AMBAR], [ALTO - 6, C_OK],
+      [BAJO + 6, C_OK], [BAJO - 4, C_AMBAR], [URG_BAJO + 4, C_AMBAR], [URG_BAJO - 3, C_ROJO], [vmin, C_ROJO]];
+    for (i = 0; i < st.length; i++) gl.addColorStop(pos(st[i][0]), st[i][1]);
+    // trazos continuos (se corta si falta mas de 15 min)
+    var segs = [], seg = [];
+    for (i = 0; i < pts.length; i++) {
+      if (seg.length && pts[i].t - seg[seg.length - 1].t > 15 * 60000) { segs.push(seg); seg = []; }
+      seg.push(pts[i]);
     }
+    segs.push(seg);
+    function trazo(s) {
+      var k;
+      g.moveTo(X(s[0].t), Y(s[0].v));
+      if (s.length === 1) { g.lineTo(X(s[0].t) + 0.1, Y(s[0].v)); return; }
+      for (k = 1; k < s.length - 1; k++) {
+        g.quadraticCurveTo(X(s[k].t), Y(s[k].v), (X(s[k].t) + X(s[k + 1].t)) / 2, (Y(s[k].v) + Y(s[k + 1].v)) / 2);
+      }
+      g.lineTo(X(s[s.length - 1].t), Y(s[s.length - 1].v));
+    }
+    var lw = estudio ? Math.max(1.6, fs * 0.16) : Math.max(2.5, fs * 0.3);
+    var si;
+    if (!estudio) {   // relleno bajo la curva
+      g.globalAlpha = cabina ? 0.16 : 0.24; g.fillStyle = gl;
+      for (si = 0; si < segs.length; si++) {
+        if (segs[si].length < 2) continue;
+        g.beginPath(); trazo(segs[si]);
+        g.lineTo(X(segs[si][segs[si].length - 1].t), mT + ph); g.lineTo(X(segs[si][0].t), mT + ph); g.closePath(); g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+    g.lineJoin = 'round'; g.lineCap = 'round'; g.strokeStyle = gl; g.lineWidth = lw;
+    if (!estudio) { g.shadowColor = 'rgba(120,220,160,0.55)'; g.shadowBlur = fs * (cabina ? 0.9 : 0.7); }
+    for (si = 0; si < segs.length; si++) { g.beginPath(); trazo(segs[si]); g.stroke(); }
+    g.shadowBlur = 0; g.shadowColor = 'transparent';
+    // puntos en rangos cortos (cabina) para ver cada lectura
+    if (cabina && rango <= 4) {
+      for (i = 0; i < pts.length; i++) {
+        g.fillStyle = colorDe(pts[i].v); g.beginPath(); g.arc(X(pts[i].t), Y(pts[i].v), lw * 0.9, 0, Math.PI * 2); g.fill();
+      }
+    }
+    // ultima lectura con halo
+    var u = pts[pts.length - 1], cx = X(u.t), cy = Y(u.v), c = colorDe(u.v);
+    g.fillStyle = c; g.globalAlpha = 0.22; g.beginPath(); g.arc(cx, cy, lw * 3.4, 0, Math.PI * 2); g.fill();
+    g.globalAlpha = 1; g.beginPath(); g.arc(cx, cy, lw * 1.5, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = Math.max(1.2, lw * 0.4); g.stroke();
   }
 
-  // reloj, fecha y clima: son extras, si fallan no afectan la glucosa
+  // barra de escala (solo tema cabina)
+  function barra() {
+    if (tema !== 'cabina' || !datos.length) return;
+    var cv = $('barra'), P = preparar(cv, cv);
+    if (!P) return;
+    var g = P.g, w = P.w, h = P.h, vmin = 40, vmax = 300;
+    function X(v) { v = Math.min(vmax, Math.max(vmin, v)); return (v - vmin) / (vmax - vmin) * (w - h) + h / 2; }
+    var z = [[vmin, URG_BAJO, C_ROJO], [URG_BAJO, BAJO, C_AMBAR], [BAJO, ALTO, C_OK], [ALTO, URG_ALTO, C_AMBAR], [URG_ALTO, vmax, C_ROJO]], i;
+    g.globalAlpha = 0.55;
+    for (i = 0; i < z.length; i++) { g.fillStyle = z[i][2]; g.fillRect(X(z[i][0]), h * 0.3, X(z[i][1]) - X(z[i][0]) - 2, h * 0.4); }
+    g.globalAlpha = 1;
+    var v = datos[datos.length - 1].v, c = colorDe(v);
+    g.shadowColor = c; g.shadowBlur = h * 0.9; g.fillStyle = '#fff';
+    g.beginPath(); g.arc(X(v), h / 2, h * 0.34, 0, Math.PI * 2); g.fill();
+    g.shadowBlur = 0; g.strokeStyle = c; g.lineWidth = h * 0.12; g.stroke();
+  }
+
+  // ---- reloj, fecha, semana y clima: extras; si fallan no afectan la glucosa ----
   var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var DIAS1 = ['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
   var MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   function dos(n) { return n < 10 ? '0' + n : '' + n; }
+  var diaPintado = -1;
   function reloj() {
     var d = new Date();
     $('hora').innerHTML = dos(d.getHours()) + ':' + dos(d.getMinutes());
     $('fecha').innerHTML = DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + MESES[d.getMonth()];
+    if (diaPintado !== d.getDate()) {
+      diaPintado = d.getDate();
+      var h = '', i, x, lun = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+      for (i = 0; i < 7; i++) {
+        x = new Date(lun.getFullYear(), lun.getMonth(), lun.getDate() + i);
+        h += '<div class="d' + (x.getDate() === d.getDate() && x.getMonth() === d.getMonth() ? ' hoy' : '') + '"><i>' + DIAS1[x.getDay()] + '</i><b>' + x.getDate() + '</b></div>';
+      }
+      $('semana').innerHTML = h;
+    }
   }
-  function cieloDe(c) {
-    if (c === 0) return 'Despejado'; if (c <= 2) return 'Poco nublado'; if (c === 3) return 'Nublado';
-    if (c === 45 || c === 48) return 'Niebla'; if (c >= 51 && c <= 57) return 'Llovizna';
-    if (c >= 61 && c <= 67) return 'Lluvia'; if (c >= 71 && c <= 77) return 'Nieve';
-    if (c >= 80 && c <= 82) return 'Chubascos'; if (c >= 95) return 'Tormenta'; return '';
+  var NUBE = 'M17 47a9 9 0 0 1 1-17.9 13 13 0 0 1 25 2.4A7.5 7.5 0 0 1 45 47z';
+  function nube(fill) { return '<g class="w-nube"><path d="' + NUBE + '" fill="' + fill + '"/></g>'; }
+  function gotas(n) {
+    var s = '', i; for (i = 0; i < n; i++) {
+      s += '<line class="w-gota" style="-webkit-animation-delay:' + (i * 0.35) + 's;animation-delay:' + (i * 0.35) + 's" x1="' + (22 + i * 9) + '" y1="49" x2="' + (20 + i * 9) + '" y2="55" stroke="#64d2ff" stroke-width="3.2" stroke-linecap="round"/>';
+    } return s;
   }
+  function sol() {
+    var s = '<g class="w-rayos">', i;
+    for (i = 0; i < 8; i++) s += '<line x1="32" y1="5" x2="32" y2="11" stroke="#ffd60a" stroke-width="3.4" stroke-linecap="round" transform="rotate(' + (i * 45) + ' 32 32)"/>';
+    return s + '</g><circle cx="32" cy="32" r="12" fill="#ffd60a"/>';
+  }
+  function luna() {
+    return '<path d="M40 14a18 18 0 1 0 10 30A15 15 0 0 1 40 14z" fill="#f2f2f7"/>' +
+      '<circle class="w-est" cx="14" cy="16" r="1.8" fill="#fff"/><circle class="w-est" style="-webkit-animation-delay:1s;animation-delay:1s" cx="52" cy="12" r="1.5" fill="#fff"/><circle class="w-est" style="-webkit-animation-delay:2s;animation-delay:2s" cx="10" cy="40" r="1.4" fill="#fff"/>';
+  }
+  function icono(tipo, dia) {
+    var b = '';
+    if (tipo === 'despejado') b = dia ? sol() : luna();
+    else if (tipo === 'parcial') b = (dia ? '<g transform="translate(-8 -9) scale(.75)">' + sol() + '</g>' : '<g transform="translate(-6 -8) scale(.7)">' + luna() + '</g>') + '<g transform="translate(4 4)">' + nube('#e5e5ea') + '</g>';
+    else if (tipo === 'nublado') b = nube('#c7c7cc');
+    else if (tipo === 'lluvia') b = nube('#aeaeb2') + gotas(4);
+    else if (tipo === 'tormenta') b = nube('#8e8e93') + '<path class="w-rayo" d="M34 44l-6 10h6l-3 9 10-13h-6l4-6z" fill="#ffd60a"/>';
+    else if (tipo === 'nieve') b = nube('#d1d1d6') + '<circle class="w-gota" cx="24" cy="52" r="2.4" fill="#fff"/><circle class="w-gota" style="-webkit-animation-delay:.4s;animation-delay:.4s" cx="34" cy="52" r="2.4" fill="#fff"/><circle class="w-gota" style="-webkit-animation-delay:.8s;animation-delay:.8s" cx="44" cy="52" r="2.4" fill="#fff"/>';
+    else if (tipo === 'niebla') b = nube('#8e8e93') + '<line x1="14" y1="52" x2="50" y2="52" stroke="#c7c7cc" stroke-width="3" stroke-linecap="round"/><line x1="20" y1="58" x2="56" y2="58" stroke="#c7c7cc" stroke-width="3" stroke-linecap="round"/>';
+    return '<svg viewBox="0 0 64 64">' + b + '</svg>';
+  }
+  function tipoDe(c) {
+    if (c === 0) return ['despejado', 'Despejado']; if (c <= 2) return ['parcial', 'Poco nublado']; if (c === 3) return ['nublado', 'Nublado'];
+    if (c === 45 || c === 48) return ['niebla', 'Niebla']; if (c >= 51 && c <= 67) return ['lluvia', c <= 57 ? 'Llovizna' : 'Lluvia'];
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ['nieve', 'Nieve']; if (c >= 80 && c <= 82) return ['lluvia', 'Chubascos'];
+    if (c >= 95) return ['tormenta', 'Tormenta']; return ['nublado', ''];
+  }
+  function ponerClima(temp, tipo, texto, dia) {
+    $('temp').innerHTML = temp; $('cielo').innerHTML = texto; $('icono').innerHTML = icono(tipo, dia);
+  }
+  function sinClima() { $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; }
   var lat = qs('lat') || '-33.45', lon = qs('lon') || '-70.67';  // por defecto Santiago (provisorio)
   function clima() {
     try {
       var x = new XMLHttpRequest();
-      x.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code&timezone=auto', true);
+      x.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&current=temperature_2m,weather_code,is_day&timezone=auto', true);
       x.timeout = 15000;
       x.onreadystatechange = function () {
         if (x.readyState !== 4) return;
-        if (x.status !== 200) { $('temp').innerHTML = ''; $('cielo').innerHTML = ''; return; }
+        if (x.status !== 200) { sinClima(); return; }
         try {
-          var c = JSON.parse(x.responseText).current;
-          $('temp').innerHTML = Math.round(c.temperature_2m) + '\u00B0';
-          $('cielo').innerHTML = cieloDe(c.weather_code);
-        } catch (e) { $('temp').innerHTML = ''; $('cielo').innerHTML = ''; }
+          var c = JSON.parse(x.responseText).current, t = tipoDe(c.weather_code);
+          ponerClima(Math.round(c.temperature_2m) + '°', t[0], t[1], c.is_day === 1);
+        } catch (e) { sinClima(); }
       };
       x.send();
-    } catch (e) {}
+    } catch (e) { sinClima(); }
   }
-  window.PANTALLA_CLIMA = function (t, c) { $('temp').innerHTML = t; $('cielo').innerHTML = c; };
+  window.PANTALLA_CLIMA = function (t, tipo, texto, dia) { ponerClima(t, tipo, texto, dia); };
   reloj(); setInterval(reloj, 10000);
   if (!qs('demo')) { clima(); setInterval(clima, 900000); }
+
   window.onresize = dibujar;
   window.onorientationchange = function () { setTimeout(dibujar, 300); };
-  // permite pruebas con datos de ejemplo: window.PANTALLA_DEMO(arr)
   window.PANTALLA_DEMO = function (arr) { datos = arr; errorRed = false; pintar(); };
   if (!qs('demo')) { cargar(); setInterval(cargar, REFRESCO_MS); }
   setInterval(pintar, 10000);   // actualiza "hace X min" aunque no lleguen datos

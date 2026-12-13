@@ -6,22 +6,23 @@
 <title>Glucosa</title>
 <link rel="stylesheet" href="pantalla.css">
 </head>
-<body>
-<div id="app">
+<body class="tema-cristal">
+<div id="app" class="est-ok">
+  <div id="fondo"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div></div>
   <div id="aviso"></div>
   <div id="cabecera">
     <div id="reloj"><span id="hora">--:--</span><span id="fecha"></span></div>
-    <div id="clima"><span id="temp"></span><span id="cielo"></span></div>
+    <div id="semana"></div>
+    <div id="clima"><span id="icono"></span><span id="textoclima"><span id="temp"></span><span id="cielo"></span></span></div>
   </div>
   <div id="medio">
     <div id="arriba" class="tarjeta">
       <div id="numero">---</div>
-      <div id="lado">
-        <span id="flecha"></span><span id="delta"></span>
-        <div id="edad"></div>
-      </div>
+      <div id="lado"><span id="flecha"></span><span id="delta"></span></div>
+      <div id="edad"></div>
+      <canvas id="barra"></canvas>
     </div>
-    <div id="grafico" class="tarjeta"><canvas id="cv"></canvas></div>
+    <div id="grafico" class="tarjeta"><div id="rango"></div><canvas id="cv"></canvas></div>
   </div>
   <div id="stats">
     <div class="st tarjeta"><div class="v" id="s-tir">--</div><div class="l">EN RANGO 24 H</div></div>
