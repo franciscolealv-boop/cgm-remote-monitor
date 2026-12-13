@@ -298,3 +298,52 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
   border-right:1px solid rgba(140,255,46,.35);-webkit-animation:barrido 9s linear infinite;animation:barrido 9s linear infinite}
 @-webkit-keyframes barrido{0%{-webkit-transform:translateX(-100%)}100%{-webkit-transform:translateX(560%)}}
 @keyframes barrido{0%{transform:translateX(-100%)}100%{transform:translateX(560%)}}
+
+/* ===== pie: indicadores + mascota ===== */
+#pie{-webkit-flex:0 0 auto;flex:0 0 auto;display:-webkit-box;display:-webkit-flex;display:flex}
+#pie #stats{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;min-width:0}
+#mecha{display:none}
+.tema-eva #mecha{display:block;-webkit-flex:0 0 auto;flex:0 0 auto;width:17vmin;margin-left:1.6vmin;text-align:center;padding:.4vmin 0 .6vmin}
+#mecha svg{display:block;width:9.5vmin;height:9.5vmin;margin:0 auto}
+#mecha .mt{display:block;font-size:2vmin;letter-spacing:.14em;color:#a98bff;margin-top:-.4vmin}
+#mecha .ojo{fill:#8cff2e;-webkit-animation:ojo 3.6s ease-in-out infinite;animation:ojo 3.6s ease-in-out infinite}
+#mecha .pt,#mecha .pecho{fill:#8cff2e}
+#mecha .zz{opacity:0}
+#mecha .mb{-webkit-animation:flota2 3.2s ease-in-out infinite alternate;animation:flota2 3.2s ease-in-out infinite alternate}
+@-webkit-keyframes flota2{from{-webkit-transform:translateY(-1.5px)}to{-webkit-transform:translateY(1.5px)}}
+@keyframes flota2{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
+@-webkit-keyframes ojo{0%,88%,100%{opacity:1}92%{opacity:.15}}
+@keyframes ojo{0%,88%,100%{opacity:1}92%{opacity:.15}}
+@-webkit-keyframes parpadeo{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes parpadeo{0%,100%{opacity:1}50%{opacity:.2}}
+@-webkit-keyframes tiembla{0%,100%{-webkit-transform:translateX(0)}25%{-webkit-transform:translateX(-1.2px)}75%{-webkit-transform:translateX(1.2px)}}
+@keyframes tiembla{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.2px)}75%{transform:translateX(1.2px)}}
+#mecha.m-ambar .ojo,#mecha.m-ambar .pt,#mecha.m-ambar .pecho{fill:#ff8a00}
+#mecha.m-ambar .ojo{-webkit-animation:parpadeo 2s ease-in-out infinite;animation:parpadeo 2s ease-in-out infinite}
+#mecha.m-ambar .mt{color:#ff8a00}
+#mecha.m-rojo .ojo,#mecha.m-rojo .pt,#mecha.m-rojo .pecho{fill:#ff2a4d}
+#mecha.m-rojo .ojo{-webkit-animation:parpadeo .7s linear infinite;animation:parpadeo .7s linear infinite}
+#mecha.m-rojo .mb{-webkit-animation:tiembla .25s linear infinite;animation:tiembla .25s linear infinite}
+#mecha.m-rojo .mt{color:#ff2a4d}
+#mecha.m-nada .ojo,#mecha.m-nada .pt,#mecha.m-nada .pecho{fill:#4a3a6e;-webkit-animation:none;animation:none}
+#mecha.m-nada .zz{opacity:1;-webkit-animation:flota2 2.4s ease-in-out infinite alternate;animation:flota2 2.4s ease-in-out infinite alternate}
+#mecha.m-nada .mt{color:#7e63c2}
+
+/* ===== HIBRIDO: negro puro del tema actual + acentos EVA ===== */
+.tema-hibrido #app{background:#0a0a0a}
+.tema-hibrido #fondo{background:none}
+.tema-hibrido #app:before{height:.5vmin;background:-webkit-linear-gradient(left,#ff8a00 0,#ff8a00 9%,transparent 9%,transparent 10.5%,#8cff2e 10.5%,#8cff2e 12%,transparent 12%,transparent 100%);background:linear-gradient(to right,#ff8a00 0,#ff8a00 9%,transparent 9%,transparent 10.5%,#8cff2e 10.5%,#8cff2e 12%,transparent 12%,transparent 100%)}
+.tema-hibrido .tarjeta{background:#0e0c12;border:1px solid #251a40;-webkit-box-shadow:none;box-shadow:none}
+.tema-hibrido .tarjeta:before,.tema-hibrido .tarjeta:after{border-color:#7b3fe4;width:1.8vmin;height:1.8vmin}
+.tema-hibrido #arriba{background:none;border:0}
+.tema-hibrido #arriba:before,.tema-hibrido #arriba:after{display:none}
+.tema-hibrido #hora{color:#f5f5f7}
+.tema-hibrido #fecha,.tema-hibrido #ciudad,.tema-hibrido #cielo,.tema-hibrido #pronostico i,.tema-hibrido .st .l,.tema-hibrido .rt span,.tema-hibrido #mecha .mt{color:#8f7bd0}
+.tema-hibrido #fecha b{color:#f5f5f7}
+.tema-hibrido #pronostico{border-color:#251a40}
+.tema-hibrido #semana .d{color:#8f7bd0}
+.tema-hibrido #semana .d b{color:#e5e5ea}
+.tema-hibrido #rango span{background:none;color:#8f7bd0}
+.tema-hibrido #rango span.on{background:none;color:#8cff2e;border-bottom:2px solid #8cff2e;border-radius:0}
+.tema-hibrido #edad,.tema-hibrido #delta{color:#9d93b8}
+.tema-hibrido #tinte .t-ok{background:radial-gradient(ellipse at 22% 55%,rgba(140,255,46,.06),rgba(140,255,46,0) 62%)}

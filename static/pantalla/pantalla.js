@@ -19,8 +19,8 @@
   function guardado(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function guardar(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   var tema = qs('tema') || guardado('pantalla.tema') || 'estudio';
-  if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio' && tema !== 'eva') tema = 'estudio';
-  var eva = tema === 'eva';
+  if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio' && tema !== 'eva' && tema !== 'hibrido') tema = 'estudio';
+  var eva = tema === 'eva' || tema === 'hibrido';
   if (eva) { C_OK = '#8cff2e'; C_AMBAR = '#ff8a00'; C_ROJO = '#ff2a4d'; }
   var estiloStats = qs('stats') || guardado('pantalla.stats') || 'anillo';
   if (estiloStats !== 'anillo' && estiloStats !== 'rangos' && estiloStats !== 'barras') estiloStats = 'anillo';
@@ -29,7 +29,7 @@
   var fuente = qs('fuente') || guardado('pantalla.fuente') || 'barlow';
   fuente = 'barlow';
   if (qs('fuente')) guardar('pantalla.fuente', fuente);
-  document.body.className = 'tema-' + tema + ' f-' + fuente;
+  document.body.className = (tema === 'hibrido' ? 'tema-eva tema-hibrido' : 'tema-' + tema) + ' f-' + fuente;
   var rango = parseInt(qs('horas') || guardado('pantalla.horas') || '3', 10);
   if (RANGOS.indexOf(rango) < 0) rango = 3;
 
@@ -108,7 +108,7 @@
     var num = $('numero'), av = $('aviso'), ed = $('edad');
     if (!n) {
       num.innerHTML = '---'; num.style.color = '#98989f'; 
-      $('app').className = '';
+      $('app').className = ''; estadoMecha('nada');
       av.className = ''; av.style.display = 'block';
       av.innerHTML = 'SIN DATOS' + (errorRed ? ' (' + errorRed + ')' : '');
       $('flecha').innerHTML = ''; $('delta').innerHTML = ''; ed.innerHTML = '';
@@ -129,6 +129,7 @@
     ed.innerHTML = min < 1 ? 'ahora' : (viejo ? 'sin datos hace ' : 'hace ') + min + ' min';
     ed.className = viejo ? 'vieja' : '';
     $('app').className = estadoDe(ult.v);
+    estadoMecha(viejo ? 'nada' : estadoDe(ult.v).substr(4));
     if (viejo) {
       av.className = ''; av.style.display = 'block';
       av.innerHTML = 'SIN DATOS HACE ' + min + ' MIN';
@@ -138,6 +139,17 @@
     } else { av.style.display = 'none'; }
     estadisticas(ahora); ajustarNumero(); dibujar();
   }
+
+  // ---- mascota: centinela original (solo decoracion; nunca tapa la lectura) ----
+  var MECHA = '<svg viewBox="0 0 80 80"><g class="mb"><g class="ants"><line x1="28" y1="15" x2="25" y2="6" stroke="#8c5cff" stroke-width="2" stroke-linecap="round"/><line x1="52" y1="15" x2="55" y2="6" stroke="#8c5cff" stroke-width="2" stroke-linecap="round"/><circle class="pt" cx="25" cy="5" r="2.6"/><circle class="pt" cx="55" cy="5" r="2.6"/></g>' +
+    '<path d="M12 72q0-16 28-16t28 16z" fill="#1d0f38" stroke="#8c5cff" stroke-width="2"/><circle class="pecho" cx="40" cy="65" r="3.6"/>' +
+    '<rect x="15" y="14" width="50" height="36" rx="10" fill="#1d0f38" stroke="#8c5cff" stroke-width="2"/><path d="M22 18h36" stroke="#3d2272" stroke-width="2" stroke-linecap="round"/>' +
+    '<rect class="ojo" x="21" y="27" width="38" height="9" rx="4.5"/><path d="M22 43h8M50 43h8" stroke="#ff8a00" stroke-width="2.4" stroke-linecap="round"/></g>' +
+    '<text class="zz" x="60" y="22" font-size="11" fill="#a98bff">z</text></svg><span class="mt"></span>';
+  $('mecha').innerHTML = MECHA;
+  var TXT = { ok: 'EN RANGO', ambar: 'ALERTA', rojo: 'URGENTE', nada: 'SIN SEÑAL' };
+  function estadoMecha(k) { $('mecha').className = 'tarjeta m-' + k; $('mecha').lastChild.innerHTML = TXT[k]; }
+  estadoMecha('nada');
 
   // ---- indicadores de abajo ----
   var PCT = function (v) { return Math.max(0, Math.min(100, (v - 40) / 260 * 100)); };
