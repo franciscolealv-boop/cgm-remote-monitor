@@ -334,7 +334,7 @@
     $('temp').innerHTML = temp; $('cielo').innerHTML = texto; $('icono').innerHTML = icono(tipo, dia);
   }
   function sinClima() { $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; }
-  var lat = qs('lat') || '-33.45', lon = qs('lon') || '-70.67';  // por defecto Santiago (provisorio)
+  var lat = qs('lat') || '-33.45', lon = qs('lon') || '-70.67';  // Santiago de Chile
   function clima() {
     try {
       var x = new XMLHttpRequest();
