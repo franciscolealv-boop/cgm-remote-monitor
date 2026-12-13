@@ -498,11 +498,13 @@
   }
   function ponerClima(temp, tipo, texto, dia) {
     $('ciudad').style.visibility = 'visible'; $('temp').innerHTML = temp; $('cielo').innerHTML = texto; $('icono').innerHTML = icono(tipo, dia);
+    ajustarNumero(); dibujar();
   }
-  function sinClima() { $('ciudad').style.visibility = 'hidden'; $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; $('pronostico').innerHTML = ''; $('sol').innerHTML = ''; }
+  function sinClima() { $('ciudad').style.visibility = 'hidden'; $('temp').innerHTML = ''; $('cielo').innerHTML = ''; $('icono').innerHTML = ''; $('pronostico').innerHTML = ''; $('sol').innerHTML = ''; ajustarNumero(); dibujar(); }
   function ponerSol(a, b) {
     var ic = function (u) { return '<svg viewBox="0 0 20 20"><path d="M3 14h14M6 14a4 4 0 0 1 8 0M10 4v4M' + (u ? 'M7.5 6.5L10 4l2.5 2.5' : 'M7.5 5.5L10 8l2.5-2.5') + '" fill="none" stroke="#ffb340" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
     $('sol').innerHTML = ic(true) + a + '<span class="sp"></span>' + ic(false) + b;
+    ajustarNumero(); dibujar();
   }
   window.PANTALLA_SOL = ponerSol;
   var ciudad = qs('ciudad') || 'Santiago';
@@ -512,7 +514,7 @@
     for (i = 0; i < arr.length; i++) {
       h += '<div class="p"><i>' + arr[i].d + '</i><span class="pi">' + icono(arr[i].tipo, true) + '</span><b>' + arr[i].max + '\u00B0</b><em>' + arr[i].min + '\u00B0</em></div>';
     }
-    $('pronostico').innerHTML = h;
+    $('pronostico').innerHTML = h; ajustarNumero(); dibujar();
   }
   window.PANTALLA_PRON = ponerPron;
   var lat = qs('lat') || '-33.45', lon = qs('lon') || '-70.67';  // Santiago de Chile
@@ -561,7 +563,7 @@
         if (m.fontBoundingBoxAscent) { fa = m.fontBoundingBoxAscent / 200; fd = m.fontBoundingBoxDescent / 200; }
       }
     } catch (e) {}
-    var size = H * 0.96 / (asc + desc);
+    var size = H * 0.92 / (asc + desc);
     num.style.display = 'block'; num.style.lineHeight = '1';
     num.style.fontSize = size + 'px'; num.style.width = 'auto'; num.style.left = '0'; num.style.right = 'auto';
     var ancho = num.scrollWidth || num.offsetWidth;
