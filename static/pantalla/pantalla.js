@@ -286,7 +286,7 @@
   function reloj() {
     var d = new Date();
     $('hora').innerHTML = dos(d.getHours()) + ':' + dos(d.getMinutes());
-    $('fecha').innerHTML = DIAS[d.getDay()] + ' ' + d.getDate() + ' ' + MESES[d.getMonth()];
+    $('fecha').innerHTML = '<b>' + DIAS[d.getDay()] + '</b>' + d.getDate() + ' ' + MESES[d.getMonth()];
     if (diaPintado !== d.getDate()) {
       diaPintado = d.getDate();
       var h = '', i, x, lun = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));

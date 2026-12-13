@@ -150,7 +150,7 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 /* estudio: aun mas limpio */
 .tema-estudio #hora{font-weight:200}
 .tema-estudio #fecha{letter-spacing:.14em;color:#8e8e93;font-size:3.4vmin}
-.tema-estudio #semana .d i{display:none}
+.tema-estudio #semana .d i{color:#636366}
 .tema-estudio #semana .d b{font-weight:300;font-size:4vmin;color:#8e8e93}
 .tema-estudio #semana .hoy b{color:#000;font-weight:500}
 .tema-estudio #arriba{border:0}
@@ -162,3 +162,6 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 .tema-estudio #rango span.on{background:none;color:#f5f5f7;border-bottom:2px solid #f5f5f7;border-radius:0}
 .tema-estudio #icono{width:11vmin;height:11vmin}
 .tema-estudio .b1{display:none}
+#fecha b{display:block;font-weight:500;font-size:6.4vmin;letter-spacing:0;text-transform:capitalize;color:#f5f5f7;line-height:1.1}
+.tema-estudio #fecha{text-transform:uppercase;letter-spacing:.14em;font-size:3.2vmin;margin-top:.4vmin}
+@media (orientation:landscape){#fecha b{font-size:6vmin}.tema-estudio #fecha{font-size:3vmin}}
