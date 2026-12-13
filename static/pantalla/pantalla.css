@@ -427,3 +427,33 @@ body.noche #luna{opacity:.9}
 #etpunto{display:none;position:absolute;z-index:3;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#000;-webkit-box-sizing:border-box;box-sizing:border-box;pointer-events:none}
 #etiqueta{display:none;position:absolute;z-index:4;padding:.8vmin 1.6vmin;border-radius:2vmin;background:rgba(20,20,24,.92);border:1px solid rgba(255,255,255,.25);color:#f2f2f7;font-size:3vmin;line-height:1.25;text-align:center;white-space:nowrap;pointer-events:none}
 #etiqueta b{font-weight:600;font-size:4vmin}
+
+/* ===== horizontal: lectura a 1-2 m (clima y reloj grandes, indicadores compactos) ===== */
+@media (orientation:landscape){
+  #cabecera{padding-bottom:.8vmin}
+  #semana{display:none!important}
+  #reloj{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+  #hora{font-size:17vmin}
+  #fecha{margin:0 0 0 2.4vmin;font-size:4.2vmin}
+  #fecha b{font-size:7vmin}
+  .tema-estudio #fecha{font-size:3.6vmin}
+  #pronostico{width:42%}
+  #pronostico i{font-size:3vmin}
+  #pronostico .pi{width:9vmin;height:9vmin}
+  #pronostico b{font-size:4.8vmin}
+  #pronostico em{display:inline;margin-left:.8vmin;font-size:4vmin}
+  #icono{width:15vmin;height:15vmin}
+  #ciudad{font-size:3vmin}
+  #temp{font-size:12vmin}
+  #cielo{font-size:3.6vmin}
+  #sol{font-size:3vmin}
+  #sol svg{width:3.6vmin;height:3.6vmin}
+  #stats{margin-top:1.2vmin}
+  .st{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:.8vmin .6vmin}
+  .st .v{font-size:9vmin;line-height:1}
+  .st .l{font-size:2.8vmin;margin:0 0 0 1.2vmin;text-align:left;line-height:1.15}
+  .st .esc{display:none}
+  .ani{width:9.5vmin;height:9.5vmin}
+  .ani b{font-size:3.2vmin}
+  .fl{width:.7em;height:.7em}
+}

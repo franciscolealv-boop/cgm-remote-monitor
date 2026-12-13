@@ -107,7 +107,7 @@
     var n = datos.length, ahora = new Date().getTime();
     var num = $('numero'), av = $('aviso'), ed = $('edad');
     if (!n) {
-      num.innerHTML = '---'; num.style.color = '#f2f2f7'; 
+      document.title = 'Sin datos'; num.innerHTML = '---'; num.style.color = '#f2f2f7'; 
       $('app').className = ''; estadoMecha('nada');
       av.className = ''; av.style.display = 'block';
       av.innerHTML = 'SIN DATOS' + (errorRed ? ' (' + errorRed + ')' : '');
@@ -126,6 +126,9 @@
     $('flecha').innerHTML = flechaSvg(tendencia(ult.dir, delta), col);
     $('delta').innerHTML = delta === null ? '' : (delta > 0 ? '+' : (delta < 0 ? '−' : '')) + Math.abs(delta) + ' en 5 min';
     var viejo = min >= VIEJO_MIN;
+    var tn = tendencia(ult.dir, delta), fl = '';
+    if (tn) { var a = tn[0]; fl = a === -90 ? '\u2191' : (a === -45 ? '\u2197' : (a === 0 ? '\u2192' : (a === 45 ? '\u2198' : '\u2193'))); if (tn[1]) fl += fl; }
+    document.title = ult.v + ' ' + fl + (viejo ? ' (' + min + ' min)' : '');
     ed.innerHTML = min < 1 ? 'ahora' : (viejo ? 'sin datos hace ' : 'hace ') + min + ' min';
     ed.className = viejo ? 'vieja' : '';
     $('app').className = estadoDe(ult.v);
