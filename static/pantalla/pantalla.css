@@ -364,3 +364,32 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 .tema-redondo #rango span.on{background:#f5f5f7;color:#000;border:0;border-radius:3vmin}
 .tema-redondo #rango span{border-radius:3vmin;padding:.9vmin 1.6vmin}
 .tema-redondo #semana .d{border-radius:2.4vmin}
+
+/* ===== mecha original de cuerpo completo ===== */
+#arriba{position:relative}
+#mechag{display:none}
+body.mecha-g #mecha{display:none!important}
+body.mecha-g #mechag{display:block;position:absolute;right:1.6vmin;top:1.2vmin;bottom:1.2vmin;width:17vmin}
+body.mecha-g #numcaja{margin-right:17vmin}
+#mechag svg{display:block;width:100%;height:100%}
+#mechag .ojo,#mechag .pecho{fill:#8cff2e;-webkit-animation:ojo 3.6s ease-in-out infinite;animation:ojo 3.6s ease-in-out infinite}
+#mechag .zz{opacity:0}
+#mechag .br,#mechag .cab,#mechag .cuerpo{-webkit-transition:-webkit-transform .8s ease;transition:transform .8s ease}
+#mechag .br{-webkit-transform-box:view-box}
+#mechag .bi{-webkit-transform-origin:16px 40px;transform-origin:16px 40px}
+#mechag .bd{-webkit-transform-origin:48px 40px;transform-origin:48px 40px}
+#mechag .cab{-webkit-transform-origin:32px 32px;transform-origin:32px 32px}
+#mechag.m-ambar .ojo,#mechag.m-ambar .pecho{fill:#ff8a00;-webkit-animation:parpadeo 2s ease-in-out infinite;animation:parpadeo 2s ease-in-out infinite}
+#mechag.m-ambar .bi{-webkit-transform:rotate(22deg);transform:rotate(22deg)}
+#mechag.m-ambar .bd{-webkit-transform:rotate(-22deg);transform:rotate(-22deg)}
+#mechag.m-rojo .ojo,#mechag.m-rojo .pecho{fill:#ff2a4d;-webkit-animation:parpadeo .7s linear infinite;animation:parpadeo .7s linear infinite}
+#mechag.m-rojo .bi{-webkit-transform:rotate(155deg);transform:rotate(155deg)}
+#mechag.m-rojo .bd{-webkit-transform:rotate(-155deg);transform:rotate(-155deg)}
+#mechag.m-rojo .cuerpo{-webkit-animation:tiembla .25s linear infinite;animation:tiembla .25s linear infinite}
+#mechag.m-nada .ojo,#mechag.m-nada .pecho{fill:#4a3a6e;-webkit-animation:none;animation:none}
+#mechag.m-nada .cab{-webkit-transform:rotate(16deg);transform:rotate(16deg)}
+#mechag.m-nada .bi{-webkit-transform:rotate(6deg);transform:rotate(6deg)}
+#mechag.m-nada .bd{-webkit-transform:rotate(-6deg);transform:rotate(-6deg)}
+#mechag.m-nada .zz{opacity:1;-webkit-animation:flota2 2.4s ease-in-out infinite alternate;animation:flota2 2.4s ease-in-out infinite alternate}
+@-webkit-keyframes resp{from{-webkit-transform:translateY(0)}to{-webkit-transform:translateY(.8px)}}
+#mechag.m-ok .cuerpo{-webkit-animation:flota2 3.4s ease-in-out infinite alternate;animation:flota2 3.4s ease-in-out infinite alternate}

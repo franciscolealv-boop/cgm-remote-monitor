@@ -146,9 +146,30 @@
     '<rect x="15" y="14" width="50" height="36" rx="10" fill="#1d0f38" stroke="#8c5cff" stroke-width="2"/><path d="M22 18h36" stroke="#3d2272" stroke-width="2" stroke-linecap="round"/>' +
     '<rect class="ojo" x="21" y="27" width="38" height="9" rx="4.5"/><path d="M22 43h8M50 43h8" stroke="#ff8a00" stroke-width="2.4" stroke-linecap="round"/></g>' +
     '<text class="zz" x="60" y="22" font-size="11" fill="#a98bff">z</text></svg><span class="mt"></span>';
+  var ST = 'fill="#1d0f38" stroke="#8c5cff" stroke-width="1.6"', ST2 = 'fill="#2a1650" stroke="#8c5cff" stroke-width="1.6"';
+  function brazo(x, cls) {
+    return '<g class="br ' + cls + '"><rect x="' + (x - 4) + '" y="44" width="8" height="16" rx="3" ' + ST + '/><rect x="' + (x - 4.5) + '" y="60" width="9" height="14" rx="3" ' + ST2 + '/>' +
+      '<circle cx="' + x + '" cy="77" r="5" ' + ST + '/><rect x="' + (x - 3) + '" y="64" width="6" height="2.5" rx="1" fill="#ff8a00"/></g>';
+  }
+  function pierna(x) {
+    return '<rect x="' + x + '" y="78" width="9" height="22" rx="3" ' + ST + '/><rect x="' + (x - .5) + '" y="100" width="10" height="18" rx="3" ' + ST2 + '/>' +
+      '<rect x="' + (x + 1.5) + '" y="106" width="6" height="2.5" rx="1" fill="#ff8a00"/>';
+  }
+  var MECHAG = '<svg viewBox="0 0 64 128"><g class="cuerpo">' + pierna(21) + pierna(34) +
+    '<path d="M17 118h16v6H15z" ' + ST + '/><path d="M47 118H31v6h18z" ' + ST + '/>' +
+    '<rect x="20" y="70" width="24" height="8" rx="2" ' + ST2 + '/><rect x="22" y="64" width="20" height="6" rx="2" ' + ST + '/>' +
+    brazo(16, 'bi') + brazo(48, 'bd') +
+    '<path d="M18 36h28l-3 28H21z" ' + ST + '/><path d="M24 40h16M24 58h16" stroke="#3d2272" stroke-width="1.4"/><circle class="pecho" cx="32" cy="49" r="4.2"/>' +
+    '<circle cx="16" cy="40" r="6" ' + ST2 + '/><circle cx="48" cy="40" r="6" ' + ST2 + '/>' +
+    '<rect x="28" y="31" width="8" height="5" ' + ST2 + '/>' +
+    '<g class="cab"><path d="M20 14l-7-6v15l7-2z" ' + ST + '/><path d="M44 14l7-6v15l-7-2z" ' + ST + '/>' +
+    '<rect x="20" y="8" width="24" height="24" rx="9" ' + ST + '/><rect class="ojo" x="23" y="17" width="18" height="5" rx="2.5"/><path d="M24 27h5M35 27h5" stroke="#ff8a00" stroke-width="1.6" stroke-linecap="round"/></g></g>' +
+    '<text class="zz" x="46" y="12" font-size="11" fill="#a98bff">z</text></svg>';
+  $('mechag').innerHTML = MECHAG;
+  if (qs('mecha') === 'completo') document.body.className += ' mecha-g';
   $('mecha').innerHTML = MECHA;
   var TXT = { ok: 'EN RANGO', ambar: 'ALERTA', rojo: 'URGENTE', nada: 'SIN SEÑAL' };
-  function estadoMecha(k) { $('mecha').className = 'tarjeta m-' + k; $('mecha').lastChild.innerHTML = TXT[k]; }
+  function estadoMecha(k) { $('mechag').className = 'm-' + k; $('mecha').className = 'tarjeta m-' + k; $('mecha').lastChild.innerHTML = TXT[k]; }
   estadoMecha('nada');
 
   // ---- indicadores de abajo ----
