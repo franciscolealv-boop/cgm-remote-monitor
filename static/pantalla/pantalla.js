@@ -22,7 +22,7 @@
   if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio') tema = 'cristal';
   if (qs('tema')) guardar('pantalla.tema', tema);
   var fuente = qs('fuente') || guardado('pantalla.fuente') || 'barlow';
-  if (fuente !== 'barlow' && fuente !== 'saira' && fuente !== 'overpass') fuente = 'barlow';
+  fuente = 'barlow';
   if (qs('fuente')) guardar('pantalla.fuente', fuente);
   document.body.className = 'tema-' + tema + ' f-' + fuente;
   var rango = parseInt(qs('horas') || guardado('pantalla.horas') || '3', 10);
