@@ -478,6 +478,16 @@
         try {
           var c = JSON.parse(x.responseText).current, t = tipoDe(c.weather_code);
           ponerClima(Math.round(c.temperature_2m) + '°', t[0], t[1], c.is_day === 1);
+          try {
+            var dj = JSON.parse(x.responseText).daily, pr = [], k, f;
+            ponerSol(dj.sunrise[0].slice(11, 16), dj.sunset[0].slice(11, 16));
+            for (k = 0; k < dj.time.length && k < 4; k++) {
+              f = dj.time[k].split('-');
+              pr.push({ d: k === 0 ? 'HOY' : DIAS1[new Date(+f[0], +f[1] - 1, +f[2]).getDay()], tipo: tipoDe(dj.weather_code[k])[0],
+                max: Math.round(dj.temperature_2m_max[k]), min: Math.round(dj.temperature_2m_min[k]) });
+            }
+            ponerPron(pr);
+          } catch (e2) { $('pronostico').innerHTML = ''; $('sol').innerHTML = ''; }
         } catch (e) { sinClima(); }
       };
       x.send();
@@ -513,6 +523,8 @@
     num.style.top = (H / 2 - (base - (asc - desc) * size / 2)) + 'px'; num.style.bottom = 'auto';
   }
   window.onresize = function () { ajustarNumero(); dibujar(); };
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { ajustarNumero(); dibujar(); }); }
+  if (document.fonts && document.fonts.addEventListener) { document.fonts.addEventListener('loadingdone', function () { ajustarNumero(); dibujar(); }); }
   window.onorientationchange = function () { setTimeout(function () { ajustarNumero(); dibujar(); }, 300); };
   window.PANTALLA_DEMO = function (arr) { datos = arr; errorRed = false; pintar(); };
   if (!qs('demo')) { cargar(); setInterval(cargar, REFRESCO_MS); }
