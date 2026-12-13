@@ -393,3 +393,4 @@ body.mecha-g #numcaja{margin-right:17vmin}
 #mechag.m-nada .zz{opacity:1;-webkit-animation:flota2 2.4s ease-in-out infinite alternate;animation:flota2 2.4s ease-in-out infinite alternate}
 @-webkit-keyframes resp{from{-webkit-transform:translateY(0)}to{-webkit-transform:translateY(.8px)}}
 #mechag.m-ok .cuerpo{-webkit-animation:flota2 3.4s ease-in-out infinite alternate;animation:flota2 3.4s ease-in-out infinite alternate}
+#mechag svg{overflow:visible}
