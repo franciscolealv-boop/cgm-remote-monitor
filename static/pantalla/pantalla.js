@@ -2,7 +2,7 @@
 (function () {
   var BAJO = 80, ALTO = 180, URG_BAJO = 55, URG_ALTO = 260;
   var VIEJO_MIN = 10;        // mas de esto: aviso rojo "sin datos"
-  var REFRESCO_MS = 30000;
+  var REFRESCO_MS = 15000;
   var C_OK = '#30d158', C_AMBAR = '#ff9f0a', C_ROJO = '#ff453a';   // se cambian en el tema eva
   var RANGOS = [2, 3, 4, 6, 12, 24];
 
