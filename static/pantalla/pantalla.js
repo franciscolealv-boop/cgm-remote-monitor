@@ -14,7 +14,10 @@
     return m ? decodeURIComponent(m[1]) : null;
   }
   var token = qs('token') || guardado('pantalla.token'), secret = null;
-  if (qs('token')) guardar('pantalla.token', token);   // se recuerda en el aparato
+  if (qs('token')) {   // se recuerda en el aparato y se quita de la barra de direcciones
+    guardar('pantalla.token', token);
+    try { window.history.replaceState(null, '', window.location.pathname); } catch (e) {}
+  }
 
   // ---- tema y rango (se recuerdan en el aparato) ----
   function guardado(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
