@@ -167,6 +167,7 @@
     '<text class="zz" x="46" y="12" font-size="11" fill="#a98bff">z</text></svg>';
   $('mechag').innerHTML = MECHAG;
   if (qs('mecha') === 'completo') document.body.className += ' mecha-g';
+  if (qs('mecha') === 'mini') document.body.className += ' mecha-p';
   $('mecha').innerHTML = MECHA;
   var TXT = { ok: 'EN RANGO', ambar: 'ALERTA', rojo: 'URGENTE', nada: 'SIN SEÑAL' };
   function estadoMecha(k) { $('mechag').className = 'm-' + k; $('mecha').className = 'tarjeta m-' + k; $('mecha').lastChild.innerHTML = TXT[k]; }
