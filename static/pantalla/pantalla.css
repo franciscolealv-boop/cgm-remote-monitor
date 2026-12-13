@@ -1,22 +1,13 @@
-@font-face{font-family:"FGrotesk";font-weight:300 700;src:url(fonts/space-grotesk-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"FSora";font-weight:100 800;src:url(fonts/sora-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"FBricolage";font-weight:200 800;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"FCond";font-weight:300;src:url(fonts/barlow-condensed-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:"FCond";font-weight:500;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"FCond";font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"FCond";font-weight:700;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
-body.f-grotesk,body.f-grotesk *{font-family:"FGrotesk",Arial,sans-serif}
-body.f-sora,body.f-sora *{font-family:"FSora",Arial,sans-serif}
-body.f-bricolage,body.f-bricolage *{font-family:"FBricolage",Arial,sans-serif}
-body.f-cond,body.f-cond *{font-family:"FCond","Arial Narrow",Arial,sans-serif}
-body.f-cond #cielo,body.f-cond #fecha,body.f-cond .st .l{letter-spacing:.1em}
-@font-face{font-family:"InterP";font-weight:200;src:url(fonts/inter-latin-200-normal.woff2) format("woff2")}
-@font-face{font-family:"InterP";font-weight:300;src:url(fonts/inter-latin-300-normal.woff2) format("woff2")}
-@font-face{font-family:"InterP";font-weight:500;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"InterP";font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"InterP";font-weight:700;src:url(fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"FBarlow";font-weight:300;src:url(fonts/barlow-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"FBarlow";font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"FBarlow";font-weight:500 900;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"FSaira";font-weight:100 900;src:url(fonts/saira-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"FOverpass";font-weight:100 900;src:url(fonts/overpass-latin-wght-normal.woff2) format("woff2")}
+body.f-barlow,body.f-barlow *{font-family:"FBarlow",Arial,sans-serif}
+body.f-saira,body.f-saira *{font-family:"FSaira",Arial,sans-serif}
+body.f-overpass,body.f-overpass *{font-family:"FOverpass",Arial,sans-serif}
 html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:hidden;
-  font-family:"InterP",-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  font-family:"FBarlow",-apple-system,"Helvetica Neue",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 #app{position:absolute;top:0;left:0;right:0;bottom:0;padding:2.2vmin;overflow:hidden;
   display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-box-orient:vertical;
   -webkit-box-sizing:border-box;box-sizing:border-box}
@@ -109,7 +100,7 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
 .tema-estudio.x .b1{}
 .tema-estudio .tarjeta{background:none;border:0;border-radius:0}
 .tema-estudio #arriba{border-bottom:1px solid #26262a;padding-bottom:3vmin}
-.tema-estudio #numero{font-weight:300}
+.tema-estudio #numero{font-weight:200;letter-spacing:-.04em}
 .tema-estudio #hora{font-weight:200}
 .tema-estudio #fecha{letter-spacing:.2em;text-transform:uppercase;font-size:2.8vmin}
 .tema-estudio #delta{font-weight:300}
@@ -159,3 +150,18 @@ html,body{margin:0;padding:0;height:100%;background:#000;color:#f5f5f7;overflow:
   .st .l{font-size:2.8vmin}
   .tema-estudio #arriba{border-bottom:0;border-right:1px solid #26262a}
 }
+
+/* estudio: aun mas limpio */
+.tema-estudio #hora{font-weight:200}
+.tema-estudio #fecha{letter-spacing:.14em;color:#8e8e93;font-size:3.4vmin}
+.tema-estudio #semana .d i{display:none}
+.tema-estudio #semana .d b{font-weight:300;font-size:4vmin;color:#8e8e93}
+.tema-estudio #semana .hoy b{color:#000;font-weight:500}
+.tema-estudio #arriba{border:0}
+.tema-estudio #delta{color:#8e8e93}
+.tema-estudio #stats .tarjeta{border-top:1px solid #1f1f22}
+.tema-estudio .st .v{font-weight:300;font-size:6vmin}
+.tema-estudio .st .l{color:#636366;font-size:2vmin}
+.tema-estudio #rango span{border:0;background:none;color:#636366;padding:.9vmin 1.2vmin}
+.tema-estudio #rango span.on{background:none;color:#f5f5f7;border-bottom:2px solid #f5f5f7;border-radius:0}
+.tema-estudio #icono{width:11vmin;height:11vmin}

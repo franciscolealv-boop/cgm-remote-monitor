@@ -18,11 +18,11 @@
   // ---- tema y rango (se recuerdan en el aparato) ----
   function guardado(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function guardar(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
-  var tema = qs('tema') || guardado('pantalla.tema') || 'cristal';
+  var tema = qs('tema') || guardado('pantalla.tema') || 'estudio';
   if (tema !== 'cristal' && tema !== 'cabina' && tema !== 'estudio') tema = 'cristal';
   if (qs('tema')) guardar('pantalla.tema', tema);
-  var fuente = qs('fuente') || guardado('pantalla.fuente') || 'grotesk';
-  if (fuente !== 'grotesk' && fuente !== 'sora' && fuente !== 'bricolage' && fuente !== 'cond') fuente = 'grotesk';
+  var fuente = qs('fuente') || guardado('pantalla.fuente') || 'barlow';
+  if (fuente !== 'barlow' && fuente !== 'saira' && fuente !== 'overpass') fuente = 'barlow';
   if (qs('fuente')) guardar('pantalla.fuente', fuente);
   document.body.className = 'tema-' + tema + ' f-' + fuente;
   var rango = parseInt(qs('horas') || guardado('pantalla.horas') || '3', 10);
@@ -360,14 +360,25 @@
     var caja = $('numcaja'), num = $('numero');
     var W = caja.clientWidth, H = caja.clientHeight;
     if (!W || !H) return;
-    num.style.display = 'block';
-    var lh = 0.8, size = H / lh;
-    num.style.lineHeight = lh; num.style.fontSize = size + 'px';
-    num.style.left = '0'; num.style.right = 'auto'; num.style.width = 'auto';
+    var cs = window.getComputedStyle(num), asc = 0.72, desc = 0, fa = 0.95, fd = 0.25, m;
+    try {
+      var c2 = document.createElement('canvas').getContext('2d');
+      c2.font = cs.fontWeight + ' 200px ' + cs.fontFamily;
+      m = c2.measureText('0123456789');
+      if (m.actualBoundingBoxAscent) {
+        asc = m.actualBoundingBoxAscent / 200; desc = (m.actualBoundingBoxDescent || 0) / 200;
+        if (m.fontBoundingBoxAscent) { fa = m.fontBoundingBoxAscent / 200; fd = m.fontBoundingBoxDescent / 200; }
+      }
+    } catch (e) {}
+    var size = H * 0.96 / (asc + desc);
+    num.style.display = 'block'; num.style.lineHeight = '1';
+    num.style.fontSize = size + 'px'; num.style.width = 'auto'; num.style.left = '0'; num.style.right = 'auto';
     var ancho = num.scrollWidth || num.offsetWidth;
     if (ancho > W * 0.98) { size = size * W * 0.98 / ancho; num.style.fontSize = size + 'px'; }
-    num.style.left = '0'; num.style.right = '0'; num.style.width = '100%';
-    num.style.top = ((H - size * lh) / 2) + 'px'; num.style.bottom = 'auto'; num.style.height = size * lh + 'px';
+    var base = (size - (fa + fd) * size) / 2 + fa * size;      // linea base dentro de la caja
+    num.style.width = '100%'; num.style.right = '0';
+    num.style.height = size + 'px';
+    num.style.top = (H / 2 - (base - (asc - desc) * size / 2)) + 'px'; num.style.bottom = 'auto';
   }
   window.onresize = function () { ajustarNumero(); dibujar(); };
   window.onorientationchange = function () { setTimeout(function () { ajustarNumero(); dibujar(); }, 300); };
