@@ -233,6 +233,38 @@
     var g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
     return { g: g, w: w, h: h };
   }
+  var geo = null, etTimer = 0;
+  function ocultarEt() { $('etiqueta').style.display = 'none'; $('etpunto').style.display = 'none'; }
+  function mostrarEt(clientX) {
+    if (!geo) return;
+    var r = $('grafico').getBoundingClientRect(), x = clientX - r.left, i, best = -1, bd = 1e12, d, p, t;
+    t = geo.t0 + (x - geo.mL) / geo.pw * geo.ventana;
+    for (i = 0; i < geo.pts.length; i++) { d = Math.abs(geo.pts[i].t - t); if (d < bd) { bd = d; best = i; } }
+    if (best < 0) return;
+    p = geo.pts[best];
+    var px = geo.mL + (p.t - geo.t0) / geo.ventana * geo.pw;
+    var vv = Math.min(geo.vmax, Math.max(geo.vmin, p.v));
+    var py = geo.mT + (geo.vmax - vv) / (geo.vmax - geo.vmin) * geo.ph;
+    var dt = new Date(p.t), hh = dt.getHours(), mm = dt.getMinutes(), ago = Math.round((new Date().getTime() - p.t) / 60000);
+    var e = $('etiqueta'), pt = $('etpunto'), c = colorDe(p.v);
+    e.innerHTML = '<b style="color:' + c + '">' + p.v + '</b> mg/dl<br>' + hh + ':' + (mm < 10 ? '0' : '') + mm + ' \u00b7 hace ' + (ago < 1 ? '<1' : ago) + ' min';
+    pt.style.left = (px - 6) + 'px'; pt.style.top = (py - 6) + 'px'; pt.style.borderColor = c; pt.style.display = 'block';
+    e.style.display = 'block';
+    var ew = e.offsetWidth, eh = e.offsetHeight, bw = r.width;
+    var ex = px - ew / 2; if (ex < 2) ex = 2; if (ex + ew > bw - 2) ex = bw - ew - 2;
+    var ey = py - eh - 14; if (ey < 2) ey = py + 14;
+    e.style.left = ex + 'px'; e.style.top = ey + 'px';
+  }
+  (function () {
+    var g = $('grafico');
+    function t(ev) { var tt = ev.touches && ev.touches[0] ? ev.touches[0] : ev; return tt.clientX; }
+    function temp() { if (etTimer) clearTimeout(etTimer); etTimer = setTimeout(ocultarEt, 5000); }
+    g.addEventListener('mousemove', function (ev) { if (etTimer) { clearTimeout(etTimer); etTimer = 0; } mostrarEt(ev.clientX); }, false);
+    g.addEventListener('mouseleave', ocultarEt, false);
+    g.addEventListener('touchstart', function (ev) { mostrarEt(t(ev)); temp(); }, false);
+    g.addEventListener('touchmove', function (ev) { mostrarEt(t(ev)); temp(); }, false);
+    g.addEventListener('click', function (ev) { mostrarEt(ev.clientX); temp(); }, false);
+  })();
   function dibujar() {
     var box = $('grafico'), P = preparar($('cv'), box);
     barra();
@@ -288,7 +320,8 @@
     }
     g.textAlign = 'right'; g.fillText('ahora', mL + pw + fs * 0.4, mT + ph + fs * 0.45);
 
-    if (!pts.length) { $('pulso').style.display = 'none'; return; }
+    geo = pts.length ? { pts: pts, t0: t0, ventana: ventana, mL: mL, pw: pw, mT: mT, ph: ph, vmax: vmax, vmin: vmin } : null;
+    if (!pts.length) { $('pulso').style.display = 'none'; ocultarEt(); return; }
     // gradiente vertical por rango de valor
     var gl = g.createLinearGradient(0, mT, 0, mT + ph);
     function pos(v) { var o = (vmax - v) / (vmax - vmin); return o < 0 ? 0 : (o > 1 ? 1 : o); }

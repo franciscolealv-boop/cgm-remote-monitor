@@ -423,3 +423,7 @@ body.noche #luna{opacity:.9}
 
 #bd{position:absolute!important;left:3vmin;bottom:.8vmin;z-index:5!important;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-size:2.7vmin;color:#f2f2f7;opacity:.9}
 #bd svg{width:3.6vmin;height:3.6vmin;margin-right:.8vmin}
+
+#etpunto{display:none;position:absolute;z-index:3;width:12px;height:12px;border:2px solid #fff;border-radius:50%;background:#000;-webkit-box-sizing:border-box;box-sizing:border-box;pointer-events:none}
+#etiqueta{display:none;position:absolute;z-index:4;padding:.8vmin 1.6vmin;border-radius:2vmin;background:rgba(20,20,24,.92);border:1px solid rgba(255,255,255,.25);color:#f2f2f7;font-size:3vmin;line-height:1.25;text-align:center;white-space:nowrap;pointer-events:none}
+#etiqueta b{font-weight:600;font-size:4vmin}
