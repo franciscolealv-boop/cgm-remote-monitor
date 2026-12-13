@@ -420,3 +420,6 @@ body.noche #tinte{opacity:.5}
 #luna svg{width:100%;height:100%;display:block}
 body.noche #luna{opacity:.9}
 #semana .hoy i,.tema-estudio #semana .hoy i,.tema-redondo #semana .hoy i{color:#3a3a3c}
+
+#bd{position:absolute!important;left:3vmin;bottom:.8vmin;z-index:5!important;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-size:2.7vmin;color:#f2f2f7;opacity:.9}
+#bd svg{width:3.6vmin;height:3.6vmin;margin-right:.8vmin}

@@ -399,6 +399,19 @@
     if (on && !tiene) b.className += ' noche'; else if (!on && tiene) b.className = b.className.replace(/ noche/g, '');
   }
   window.modoNoche = modoNoche; pintarLuna();
+  // porcentaje de la base de datos (discreto)
+  function ponerBd(p) {
+    var col = p >= 90 ? C_ROJO : (p >= 70 ? C_AMBAR : '#f2f2f7');
+    $('bd').innerHTML = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="' + col + '" stroke-width="1.8"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" fill="none" stroke="' + col + '" stroke-width="1.8"/></svg><span style="color:' + col + '">' + p + '%</span>';
+  }
+  window.PANTALLA_BD = ponerBd;
+  function cargarBd() {
+    pedir('/api/v2/properties/dbsize', function (o) {
+      var p = o && o.dbsize && typeof o.dbsize.dataPercentage === 'number' ? Math.round(o.dbsize.dataPercentage) : null;
+      if (p !== null) ponerBd(p);
+    }, function () {});
+  }
+  if (!qs('demo')) { cargarBd(); setInterval(cargarBd, 1800000); }
   var diaPintado = -1;
   function reloj() {
     var d = new Date();
