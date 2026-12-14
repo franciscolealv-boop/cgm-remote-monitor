@@ -528,3 +528,4 @@ body.noche #luna{opacity:.9}
   #pronostico i{font-size:2.8vmin}
 }
 #frase small{font-size:.8em;opacity:.7;margin-left:.6vmin;white-space:nowrap}
+#agenda .ev s{display:inline-block;width:1.4vmin;height:1.4vmin;border-radius:50%;margin-right:.9vmin;vertical-align:middle}

@@ -674,13 +674,14 @@
   window.PANTALLA_DEMO = function (arr) { datos = arr; errorRed = false; pintar(); };
   // ---- acceso con clave (si el servidor la exige); sin clave configurada todo sigue abierto ----
   var acceso = { activa: false }, arrancado = false;
+  var COLORES_CAL = ['#64d2ff', '#ffb340', '#30d158', '#bf5af2', '#ff6482', '#ffd60a'];
   function ponerAgenda(o) {
     var el = $('agenda'), h = '<i>AGENDA</i>', i, e, n = 0, lista = (o && o.eventos) || [];
     if (!o || !o.activa) return;
     if (!o.ok) { el.innerHTML = h + '<span>sin conexión</span>'; return; }
     for (i = 0; i < lista.length && n < 3; i++) {
       e = lista[i];
-      h += '<div class="ev"><b>' + (e.dia ? 'TODO EL DÍA' : e.hora) + '</b> ' + (e.hoy ? '' : '<u>MAÑ</u> ') + String(e.s).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>'; n++;
+      h += '<div class="ev"><s style="background:' + COLORES_CAL[(e.c || 0) % COLORES_CAL.length] + '"></s><b>' + (e.dia ? 'TODO EL DÍA' : e.hora) + '</b> ' + (e.hoy ? '' : '<u>MAÑ</u> ') + String(e.s).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>'; n++;
     }
     if (!n) h += '<span>sin eventos próximos</span>';
     el.className = 'tarjeta lleno'; el.innerHTML = h;
