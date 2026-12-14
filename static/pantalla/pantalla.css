@@ -473,3 +473,13 @@ body.noche #luna{opacity:.9}
   .ani{width:11vmin;height:11vmin}
   .ani b{font-size:3.6vmin}
 }
+
+/* ===== acceso con clave ===== */
+#acceso{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:#000}
+#accbox{position:absolute;top:50%;left:50%;width:62vmin;max-width:90%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);padding:4vmin;border-radius:4vmin;background:#121214;border:1px solid rgba(255,255,255,.14);text-align:center;-webkit-box-sizing:border-box;box-sizing:border-box}
+#accbox i{display:block;font-style:normal;font-size:4vmin;letter-spacing:.2em;color:#f2f2f7;margin-bottom:2.4vmin}
+#acccl{display:block;width:100%;-webkit-box-sizing:border-box;box-sizing:border-box;font-size:5vmin;padding:1.4vmin 2vmin;border-radius:2.4vmin;border:1px solid rgba(255,255,255,.25);background:#000;color:#f5f5f7;text-align:center;outline:0;font-family:inherit}
+#accbox label{display:block;font-size:3vmin;color:#f2f2f7;margin:2vmin 0}
+#accbox label input{vertical-align:middle;width:3.4vmin;height:3.4vmin;margin-right:1vmin}
+#accbtn{font-family:inherit;font-size:4.4vmin;font-weight:600;padding:1.2vmin 6vmin;border:0;border-radius:3vmin;background:#f5f5f7;color:#000}
+#accmsg{display:block;min-height:4vmin;margin-top:1.6vmin;font-size:3.2vmin;color:#ff453a}

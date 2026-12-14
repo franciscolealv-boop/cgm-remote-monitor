@@ -87,7 +87,10 @@
       if (x.readyState !== 4) return;
       if (x.status === 200) {
         try { ok(JSON.parse(x.responseText)); } catch (e) { fallo('datos ilegibles'); }
-      } else { fallo(x.status === 401 || x.status === 403 ? 'sin permiso' : 'sin conexión'); }
+      } else {
+        if ((x.status === 401 || x.status === 403) && acceso.activa) { token = null; guardar('pantalla.token', ''); mostrarAcceso(''); }
+        fallo(x.status === 401 || x.status === 403 ? 'sin permiso' : 'sin conexión');
+      }
     };
     x.ontimeout = function () { fallo('sin conexión'); };
     x.send();
@@ -486,7 +489,6 @@
       if (p !== null) ponerBd(p);
     }, function () {});
   }
-  if (!qs('demo')) { cargarBd(); setInterval(cargarBd, 1800000); }
   var diaPintado = -1;
   function reloj() {
     var d = new Date();
@@ -617,6 +619,52 @@
   if (document.fonts && document.fonts.addEventListener) { document.fonts.addEventListener('loadingdone', function () { ajustarNumero(); dibujar(); }); }
   window.onorientationchange = function () { setTimeout(function () { ajustarNumero(); dibujar(); }, 300); };
   window.PANTALLA_DEMO = function (arr) { datos = arr; errorRed = false; pintar(); };
-  if (!qs('demo')) { cargar(); setInterval(cargar, REFRESCO_MS); }
+  // ---- acceso con clave (si el servidor la exige); sin clave configurada todo sigue abierto ----
+  var acceso = { activa: false }, arrancado = false;
+  function arrancar() {
+    if (arrancado) return; arrancado = true;
+    cargarBd(); setInterval(cargarBd, 1800000);
+    cargar(); setInterval(cargar, REFRESCO_MS);
+  }
+  function mostrarAcceso(msg) {
+    var a = $('acceso'); a.style.display = 'block'; $('accmsg').innerHTML = msg || '';
+    $('acccl').value = ''; try { $('acccl').focus(); } catch (e) {}
+  }
+  function enviarClave() {
+    var x = new XMLHttpRequest(), cl = $('acccl').value;
+    if (!cl) return;
+    $('accmsg').innerHTML = '';
+    x.open('POST', '/pantalla-acceso', true);
+    x.setRequestHeader('Content-Type', 'application/json');
+    x.timeout = 15000;
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return;
+      var r = null; try { r = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status === 200 && r && r.ok) {
+        token = r.token || null;
+        if ($('accrec').checked && token) guardar('pantalla.token', token); else guardar('pantalla.token', '');
+        $('acccl').value = ''; $('acceso').style.display = 'none';
+        if (arrancado) { cargar(); cargarBd(); } else arrancar();
+      } else if (x.status === 429) { $('accmsg').innerHTML = 'Demasiados intentos. Espera unos minutos.'; }
+      else if (x.status === 401) { $('accmsg').innerHTML = 'Clave incorrecta'; $('acccl').value = ''; }
+      else { $('accmsg').innerHTML = 'Sin conexión'; }
+    };
+    x.ontimeout = function () { $('accmsg').innerHTML = 'Sin conexión'; };
+    x.send(JSON.stringify({ clave: cl }));
+  }
+  $('accbtn').onclick = enviarClave;
+  $('acccl').onkeydown = function (e) { if ((e || window.event).keyCode === 13) enviarClave(); };
+  if (!qs('demo')) {
+    var xa = new XMLHttpRequest();
+    xa.open('GET', '/pantalla-acceso', true); xa.timeout = 10000;
+    xa.onreadystatechange = function () {
+      if (xa.readyState !== 4) return;
+      var r = null; try { r = JSON.parse(xa.responseText); } catch (e) {}
+      acceso.activa = !!(xa.status === 200 && r && r.clave);
+      if (acceso.activa && !token) mostrarAcceso(''); else arrancar();
+    };
+    xa.ontimeout = function () { arrancar(); };
+    xa.send();
+  }
   setInterval(pintar, 10000);   // actualiza "hace X min" aunque no lleguen datos
 })();
