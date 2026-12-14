@@ -557,3 +557,8 @@ body.noche #luna{opacity:.9}
   #delta{display:block;font-size:5.6vmin;line-height:1.1;margin-top:.8vmin}
   #edad{font-size:4.2vmin;line-height:1.15;margin-top:1.2vmin}
 }
+
+@media (orientation:landscape){
+  #agenda.mas .ev{font-size:3.7vmin;line-height:1.15}
+  #agenda i u{text-decoration:none;opacity:.6;letter-spacing:.04em;margin-left:.8vmin;font-size:.85em}
+}
