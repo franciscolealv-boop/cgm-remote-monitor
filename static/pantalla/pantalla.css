@@ -529,3 +529,20 @@ body.noche #luna{opacity:.9}
 }
 #frase small{font-size:.8em;opacity:.7;margin-left:.6vmin;white-space:nowrap}
 #agenda .ev s{display:inline-block;width:1.4vmin;height:1.4vmin;border-radius:50%;margin-right:.9vmin;vertical-align:middle}
+
+/* ===== tiles con detalle: versalitas, insignia, marca de agua, brillo ===== */
+@media (orientation:landscape){
+  .st.rico{display:block;position:relative;overflow:hidden;text-align:center;border-top:.5vmin solid #888;padding:.9vmin .8vmin 1vmin}
+  .st.rico:before{content:"";position:absolute;top:0;left:0;right:0;height:42%;background:-webkit-linear-gradient(top,rgba(255,255,255,.09),rgba(255,255,255,0));background:linear-gradient(to bottom,rgba(255,255,255,.09),rgba(255,255,255,0));pointer-events:none}
+  .rico .wm{position:absolute;right:-1.2vmin;bottom:-1.6vmin;width:15vmin;height:15vmin;opacity:.09;pointer-events:none}
+  .rico .wm svg{width:100%;height:100%;display:block}
+  .rico .cab{position:relative;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;white-space:nowrap}
+  .rico .ins{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;width:4.8vmin;height:4.8vmin;border-radius:50%;margin-right:1vmin}
+  .rico .ins svg{width:3vmin;height:3vmin;display:block}
+  .tema-estudio .rico .l,.tema-redondo .rico .l{font-variant:small-caps;text-transform:lowercase;font-size:4.2vmin!important;letter-spacing:.07em!important;margin:0;font-weight:500;color:#f2f2f7}
+  .rico .v{position:relative;margin-top:.2vmin}
+  .tema-estudio .rico .v,.tema-redondo .rico .v{font-size:8vmin!important;font-weight:500}
+  .rico .esc{position:relative}
+  .rico .ani{position:relative;margin:.6vmin auto 0;width:9.6vmin;height:9.6vmin}
+  .rico .ani b{font-size:3.3vmin}
+}
