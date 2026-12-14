@@ -562,3 +562,12 @@ body.noche #luna{opacity:.9}
   #agenda.mas .ev{font-size:3.7vmin;line-height:1.15}
   #agenda i u{text-decoration:none;opacity:.6;letter-spacing:.04em;margin-left:.8vmin;font-size:.85em}
 }
+
+/* mas visible con poco brillo: colores vivos, flecha grande y fija, texto de apoyo mayor */
+#flecha{-webkit-animation:none!important;animation:none!important}
+@media (orientation:landscape){
+  #info{-webkit-flex:0 0 34%;flex:0 0 34%}
+  #flecha{width:21vmin;height:21vmin}
+  #delta{font-size:6.8vmin;font-weight:600;margin-top:.4vmin}
+  #edad{font-size:5.2vmin;margin-top:1vmin}
+}
