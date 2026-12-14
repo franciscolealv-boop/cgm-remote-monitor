@@ -677,16 +677,21 @@
   var COLORES_CAL = ['#64d2ff', '#ffb340', '#30d158', '#bf5af2', '#ff6482', '#ffd60a'];
   function ponerAgenda(o) {
     var el = $('agenda'), h = '<i>AGENDA</i>', i, e, n = 0, lista = (o && o.eventos) || [];
-    if (!o || !o.activa) return;
-    if (!o.ok) { el.innerHTML = h + '<span>sin conexión</span>'; return; }
+    if (!o) return;
+    if (!o.activa) { el.className = 'tarjeta lleno'; el.innerHTML = h + '<span>sin configurar</span>'; return; }
+    if (!o.ok) {
+      var fallas = '', q;
+      if (o.estado) for (q = 0; q < o.estado.length; q++) if (o.estado[q] !== 'ok') fallas = o.estado[q];
+      el.className = 'tarjeta lleno'; el.innerHTML = h + '<span>' + (fallas || 'sin conexión') + '</span>'; return;
+    }
     for (i = 0; i < lista.length && n < 3; i++) {
       e = lista[i];
       h += '<div class="ev"><s style="background:' + COLORES_CAL[(e.c || 0) % COLORES_CAL.length] + '"></s><b>' + (e.dia ? 'TODO EL DÍA' : e.hora) + '</b> ' + (e.hoy ? '' : '<u>MAÑ</u> ') + String(e.s).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>'; n++;
     }
-    if (!n) h += '<span>sin eventos próximos</span>';
+    if (!n) h += '<span>sin eventos hoy ni mañana</span>';
     el.className = 'tarjeta lleno'; el.innerHTML = h;
   }
-  function cargarAgenda() { pedir('/pantalla-agenda', ponerAgenda, function () {}); }
+  function cargarAgenda() { pedir('/pantalla-agenda', ponerAgenda, function (m) { $('agenda').className = 'tarjeta lleno'; $('agenda').innerHTML = '<i>AGENDA</i><span>' + m + '</span>'; }); }
   function arrancar() {
     if (arrancado) return; arrancado = true;
     cargarAgenda(); setInterval(cargarAgenda, 300000);
