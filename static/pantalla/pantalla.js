@@ -3,7 +3,7 @@
   var BAJO = 80, ALTO = 180, URG_BAJO = 55, URG_ALTO = 260;
   var VIEJO_MIN = 10;        // mas de esto: aviso rojo "sin datos"
   var REFRESCO_MS = 15000;
-  var C_OK = '#30d158', C_AMBAR = '#ff9f0a', C_ROJO = '#ff453a';   // se cambian en el tema eva
+  var C_OK = '#33ff66', C_AMBAR = '#ffb300', C_ROJO = '#ff3d33';   // se cambian en el tema eva
   var RANGOS = [2, 3, 4, 6, 12, 24];
 
   var datos = [];            // [{t:ms, v:mgdl, dir:str}] orden ascendente
@@ -73,7 +73,7 @@
     if (!t) return '';
     var d = t[1] ? 'M6 32h30M22 18l14 14-14 14M38 18l14 14-14 14' : 'M8 32h40M34 18l14 14-14 14';
     return '<svg viewBox="0 0 64 64" style="-webkit-transform:rotate(' + t[0] + 'deg);transform:rotate(' + t[0] + 'deg)"><path d="' + d +
-      '" fill="none" stroke="' + color + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      '" fill="none" stroke="' + color + '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
 
   // ---- datos ----
