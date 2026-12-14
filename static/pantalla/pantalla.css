@@ -546,3 +546,19 @@ body.noche #luna{opacity:.9}
   .rico .ani{position:relative;margin:.6vmin auto 0;width:9.6vmin;height:9.6vmin}
   .rico .ani b{font-size:3.3vmin}
 }
+
+/* horizontal: el numero ocupa toda la altura; flecha, cambio y edad van a su derecha */
+@media (orientation:landscape){
+  #arriba{-webkit-box-orient:horizontal;-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:stretch;align-items:stretch;width:52%;padding:1.2vmin 1.6vmin}
+  #numcaja{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;min-width:0}
+  #info{-webkit-box-flex:0;-webkit-flex:0 0 31%;flex:0 0 31%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;text-align:center;padding-left:1vmin}
+  #lado{margin:0}
+  #flecha{display:block;width:14vmin;height:14vmin;margin:0 auto}
+  #delta{display:block;font-size:5.6vmin;line-height:1.1;margin-top:.8vmin}
+  #edad{font-size:4.2vmin;line-height:1.15;margin-top:1.2vmin}
+}
+
+@media (orientation:landscape){
+  #agenda.mas .ev{font-size:3.7vmin;line-height:1.15}
+  #agenda i u{text-decoration:none;opacity:.6;letter-spacing:.04em;margin-left:.8vmin;font-size:.85em}
+}

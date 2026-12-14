@@ -700,12 +700,14 @@
       if (o.estado) for (q = 0; q < o.estado.length; q++) if (o.estado[q] !== 'ok') fallas = o.estado[q];
       el.className = 'tarjeta lleno'; el.innerHTML = h + '<span>' + (fallas || 'sin conexión') + '</span>'; return;
     }
-    for (i = 0; i < lista.length && n < 3; i++) {
+    var tope = lista.length > 3 ? 4 : 3;
+    for (i = 0; i < lista.length && n < tope; i++) {
       e = lista[i];
       h += '<div class="ev"><s style="background:' + COLORES_CAL[(e.c || 0) % COLORES_CAL.length] + '"></s><b>' + (e.dia ? 'TODO EL DÍA' : e.hora) + '</b> ' + (e.hoy ? '' : '<u>MAÑ</u> ') + String(e.s).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>'; n++;
     }
+    if (lista.length > n) h = h.replace('<i>AGENDA</i>', '<i>AGENDA <u>+' + (lista.length - n) + ' más</u></i>');
     if (!n) h += '<span>sin eventos hoy ni mañana</span>';
-    el.className = 'tarjeta lleno'; el.innerHTML = h;
+    el.className = 'tarjeta lleno' + (n > 3 ? ' mas' : ''); el.innerHTML = h;
   }
   function cargarAgenda() {
     var x = new XMLHttpRequest(), url = '/pantalla-agenda' + (token ? '?token=' + encodeURIComponent(token) : '');
