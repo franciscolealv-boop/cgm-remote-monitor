@@ -691,7 +691,22 @@
     if (!n) h += '<span>sin eventos hoy ni mañana</span>';
     el.className = 'tarjeta lleno'; el.innerHTML = h;
   }
-  function cargarAgenda() { pedir('/pantalla-agenda', ponerAgenda, function (m) { $('agenda').className = 'tarjeta lleno'; $('agenda').innerHTML = '<i>AGENDA</i><span>' + m + '</span>'; }); }
+  function cargarAgenda() {
+    var x = new XMLHttpRequest(), url = '/pantalla-agenda' + (token ? '?token=' + encodeURIComponent(token) : '');
+    function falla(m) { $('agenda').className = 'tarjeta lleno'; $('agenda').innerHTML = '<i>AGENDA</i><span>' + m + '</span>'; }
+    x.open('GET', url, true); x.timeout = 20000;
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4) return;
+      var r = null;
+      try { r = JSON.parse(x.responseText); } catch (e) {}
+      if (x.status === 200 && r) { ponerAgenda(r); return; }
+      if (x.status === 401) { falla('clave no válida (HTTP 401)'); return; }
+      if (x.status === 0) { falla('sin red hacia el servidor (HTTP 0)'); return; }
+      falla('HTTP ' + x.status + (x.status === 200 ? ' respuesta ilegible' : ''));
+    };
+    x.ontimeout = function () { falla('tiempo agotado (20 s)'); };
+    x.send();
+  }
   function arrancar() {
     if (arrancado) return; arrancado = true;
     cargarAgenda(); setInterval(cargarAgenda, 300000);
