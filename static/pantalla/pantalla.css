@@ -514,3 +514,16 @@ body.noche #luna{opacity:.9}
   #agenda{margin:0 0 0 1.6vmin}
   #agenda.lleno{padding:1.2vmin 1.8vmin}
 }
+
+/* pronostico: maxima calida, minima fria, % de lluvia y barra de rango */
+#pronostico s{display:block;text-decoration:none;font-size:3vmin;color:#64d2ff;line-height:1.1;min-height:3.3vmin}
+#pronostico b{color:#ffb340}
+#pronostico em{color:#64d2ff!important}
+#pronostico .rg{display:block;position:relative;height:1.1vmin;margin:.7vmin 14% 0;border-radius:1vmin;background:rgba(255,255,255,.14)}
+#pronostico .rg u{position:absolute;top:0;bottom:0;border-radius:1vmin;background:#64d2ff;background:-webkit-linear-gradient(left,#64d2ff,#ffb340);background:linear-gradient(to right,#64d2ff,#ffb340)}
+@media (orientation:landscape){
+  #pronostico .pi{width:7.6vmin;height:7.6vmin}
+  #pronostico b{font-size:4.2vmin}
+  #pronostico em{font-size:3.6vmin;margin-left:.4vmin}
+  #pronostico i{font-size:2.8vmin}
+}

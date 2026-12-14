@@ -553,9 +553,16 @@
   var ciudad = qs('ciudad') || 'Santiago';
   $('ciudad').innerHTML = ciudad; $('ciudad').style.visibility = 'hidden';
   function ponerPron(arr) {
-    var h = '', i;
+    var h = '', i, gmin = 99, gmax = -99, ini, fin, ll;
+    for (i = 0; i < arr.length; i++) { if (arr[i].min < gmin) gmin = arr[i].min; if (arr[i].max > gmax) gmax = arr[i].max; }
+    var rg = Math.max(1, gmax - gmin);
     for (i = 0; i < arr.length; i++) {
-      h += '<div class="p"><i>' + arr[i].d + '</i><span class="pi">' + icono(arr[i].tipo, true) + '</span><b>' + arr[i].max + '\u00B0</b><em>' + arr[i].min + '\u00B0</em></div>';
+      ini = Math.round((arr[i].min - gmin) * 100 / rg); fin = Math.round((arr[i].max - gmin) * 100 / rg);
+      ll = arr[i].lluvia;
+      h += '<div class="p"><i>' + arr[i].d + '</i><span class="pi">' + icono(arr[i].tipo, true) + '</span>' +
+        '<s>' + (ll !== undefined && ll !== null && ll >= 10 ? ll + '%' : '&nbsp;') + '</s>' +
+        '<b>\u2191' + arr[i].max + '\u00B0</b><em>\u2193' + arr[i].min + '\u00B0</em>' +
+        '<span class="rg"><u style="left:' + ini + '%;width:' + Math.max(8, fin - ini) + '%"></u></span></div>';
     }
     $('pronostico').innerHTML = h; ajustarNumero(); dibujar();
   }
@@ -564,7 +571,7 @@
   function clima() {
     try {
       var x = new XMLHttpRequest();
-      x.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=4&timezone=auto', true);
+      x.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&forecast_days=4&timezone=auto', true);
       x.timeout = 15000;
       x.onreadystatechange = function () {
         if (x.readyState !== 4) return;
@@ -578,7 +585,8 @@
             for (k = 0; k < dj.time.length && k < 4; k++) {
               f = dj.time[k].split('-');
               pr.push({ d: (k === 0 ? 'HOY' : DIAS1[new Date(+f[0], +f[1] - 1, +f[2]).getDay()]) + ' ' + (+f[2]), tipo: tipoDe(dj.weather_code[k])[0],
-                max: Math.round(dj.temperature_2m_max[k]), min: Math.round(dj.temperature_2m_min[k]) });
+                max: Math.round(dj.temperature_2m_max[k]), min: Math.round(dj.temperature_2m_min[k]),
+                lluvia: dj.precipitation_probability_max ? dj.precipitation_probability_max[k] : null });
             }
             ponerPron(pr);
           } catch (e2) { $('pronostico').innerHTML = ''; $('sol').innerHTML = ''; }
