@@ -483,3 +483,22 @@ body.noche #luna{opacity:.9}
 #accbox label input{vertical-align:middle;width:3.4vmin;height:3.4vmin;margin-right:1vmin}
 #accbtn{font-family:inherit;font-size:4.4vmin;font-weight:600;padding:1.2vmin 6vmin;border:0;border-radius:3vmin;background:#f5f5f7;color:#000}
 #accmsg{display:block;min-height:4vmin;margin-top:1.6vmin;font-size:3.2vmin;color:#ff453a}
+
+/* tiles iguales, leyendas grandes, agenda */
+@media (orientation:landscape){
+  .st{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;min-width:0;overflow:hidden;padding:1vmin .6vmin .8vmin}
+  .st .v{font-size:9.5vmin}
+  .st .l{font-size:4.4vmin;margin-top:.2vmin;letter-spacing:.02em;white-space:nowrap}
+  .st .esc{display:block;height:1.2vmin;margin:.8vmin 12% 0}
+  .st .v small{font-size:.5em}
+  #agenda.lleno{-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-align-items:stretch;align-items:stretch;text-align:left;padding:.8vmin 1.8vmin;overflow:hidden}
+  #agenda.lleno i{font-size:3.2vmin;margin-bottom:.4vmin}
+  #agenda .ev{font-size:4.4vmin;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #agenda .ev b{font-weight:600;color:#fff;margin-right:.6vmin}
+  #agenda .ev u{text-decoration:none;font-size:.7em;opacity:.7}
+}
+@media (orientation:landscape){
+  .tema-estudio .st .v,.tema-redondo .st .v{font-size:8.6vmin!important;font-weight:500}
+  .tema-estudio .st .l,.tema-redondo .st .l{font-size:4.1vmin!important;letter-spacing:.02em!important;margin-top:.2vmin}
+  .st .esc{width:76%;-webkit-align-self:center;align-self:center;margin:.8vmin 0 0}
+}

@@ -212,13 +212,15 @@
     var ctir = tir >= 70 ? C_OK : (tir >= 50 ? C_AMBAR : C_ROJO);
     var tile = function (cls, inner) { return '<div class="st tarjeta ' + cls + '">' + inner + '</div>'; };
     var cavg = colorDe(avg), cmn = colorDe(mn), cmx = colorDe(mx);
-    if (estiloStats === 'anillo') {
+    var estilo = estiloStats;
+    if (window.innerWidth > window.innerHeight && !qs('stats') && !guardado('pantalla.stats')) estilo = 'barras';   // horizontal: cuatro tiles iguales
+    if (estilo === 'anillo') {
       h = tile('t-ani', anillo(tir, ctir) + '<div class="l">EN RANGO<br>24 H</div>') +
         tile('', '<div class="v">' + avg + '</div><div class="l">PROMEDIO</div>' + escala(avg, cavg)) +
         tile('', '<div class="v" style="color:' + cmn + '">' + flechita(false, cmn) + mn + '</div><div class="l">MÍNIMO</div>') +
         tile('', '<div class="v" style="color:' + cmx + '">' + flechita(true, cmx) + mx + '</div><div class="l">MÁXIMO</div>');
-    } else if (estiloStats === 'barras') {
-      h = tile('', '<div class="v">' + Math.round(tir) + '<small>%</small></div><div class="l">EN RANGO 24 H</div><div class="esc"><i class="rel" style="width:' + tir.toFixed(0) + '%;background:' + ctir + '"></i></div>') +
+    } else if (estilo === 'barras') {
+      h = tile('', '<div class="v">' + Math.round(tir) + '<small>%</small></div><div class="l">RANGO 24H</div><div class="esc"><i class="rel" style="width:' + tir.toFixed(0) + '%;background:' + ctir + '"></i></div>') +
         tile('', '<div class="v">' + avg + '</div><div class="l">PROMEDIO</div>' + escala(avg, cavg)) +
         tile('', '<div class="v">' + mn + '</div><div class="l">MÍNIMO</div>' + escala(mn, cmn)) +
         tile('', '<div class="v">' + mx + '</div><div class="l">MÁXIMO</div>' + escala(mx, cmx));
@@ -621,8 +623,21 @@
   window.PANTALLA_DEMO = function (arr) { datos = arr; errorRed = false; pintar(); };
   // ---- acceso con clave (si el servidor la exige); sin clave configurada todo sigue abierto ----
   var acceso = { activa: false }, arrancado = false;
+  function ponerAgenda(o) {
+    var el = $('agenda'), h = '<i>AGENDA</i>', i, e, n = 0, lista = (o && o.eventos) || [];
+    if (!o || !o.activa) return;
+    if (!o.ok) { el.innerHTML = h + '<span>sin conexión</span>'; return; }
+    for (i = 0; i < lista.length && n < 3; i++) {
+      e = lista[i];
+      h += '<div class="ev"><b>' + (e.dia ? 'TODO EL DÍA' : e.hora) + '</b> ' + (e.hoy ? '' : '<u>MAÑ</u> ') + String(e.s).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</div>'; n++;
+    }
+    if (!n) h += '<span>sin eventos próximos</span>';
+    el.className = 'tarjeta lleno'; el.innerHTML = h;
+  }
+  function cargarAgenda() { pedir('/pantalla-agenda', ponerAgenda, function () {}); }
   function arrancar() {
     if (arrancado) return; arrancado = true;
+    cargarAgenda(); setInterval(cargarAgenda, 300000);
     cargarBd(); setInterval(cargarBd, 1800000);
     cargar(); setInterval(cargar, REFRESCO_MS);
   }
@@ -644,7 +659,7 @@
         token = r.token || null;
         if ($('accrec').checked && token) guardar('pantalla.token', token); else guardar('pantalla.token', '');
         $('acccl').value = ''; $('acceso').style.display = 'none';
-        if (arrancado) { cargar(); cargarBd(); } else arrancar();
+        if (arrancado) { cargar(); cargarBd(); cargarAgenda(); } else arrancar();
       } else if (x.status === 429) { $('accmsg').innerHTML = 'Demasiados intentos. Espera unos minutos.'; }
       else if (x.status === 401) { $('accmsg').innerHTML = 'Clave incorrecta'; $('acccl').value = ''; }
       else { $('accmsg').innerHTML = 'Sin conexión'; }
