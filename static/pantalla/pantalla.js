@@ -213,8 +213,24 @@
     var tile = function (cls, inner) { return '<div class="st tarjeta ' + cls + '">' + inner + '</div>'; };
     var cavg = colorDe(avg), cmn = colorDe(mn), cmx = colorDe(mx);
     var estilo = estiloStats;
-    if (window.innerWidth > window.innerHeight && !qs('stats') && !guardado('pantalla.stats')) estilo = 'barras';   // horizontal: cuatro tiles iguales
-    if (estilo === 'anillo') {
+    if (window.innerWidth > window.innerHeight && !qs('stats') && !guardado('pantalla.stats')) estilo = 'rico';   // horizontal: cuatro tiles iguales y con detalle
+    if (estilo === 'rico') {
+      var rgba = function (hx, a) { var n = parseInt(hx.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+      var sv = function (d, extra) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + d + (extra || '') + '</svg>'; };
+      var I_DIANA = sv('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.6"/>', '<circle cx="12" cy="12" r="1.2" fill="currentColor"/>');
+      var I_PROM = sv('<path d="M3 12c3-6 6-6 9 0s6 6 9 0"/>');
+      var I_MIN = sv('<path d="M5 8l7 7 7-7"/><path d="M5 20h14"/>');
+      var I_MAX = sv('<path d="M5 16l7-7 7 7"/><path d="M5 4h14"/>');
+      var rico = function (icono, nombre, col, cuerpo) {
+        return '<div class="st tarjeta rico" style="border-top-color:' + col + ';background-image:-webkit-linear-gradient(top,' + rgba(col, 0.16) + ',rgba(0,0,0,0) 62%);background-image:linear-gradient(to bottom,' + rgba(col, 0.16) + ',rgba(0,0,0,0) 62%)">' +
+          '<div class="wm" style="color:' + col + '">' + icono + '</div>' +
+          '<div class="cab"><span class="ins" style="background:' + rgba(col, 0.2) + ';color:' + col + '">' + icono + '</span><span class="l">' + nombre + '</span></div>' + cuerpo + '</div>';
+      };
+      h = rico(I_DIANA, 'Rango 24 h', ctir, anillo(tir, ctir)) +
+        rico(I_PROM, 'Promedio', cavg, '<div class="v" style="color:' + cavg + '">' + avg + '</div>' + escala(avg, cavg)) +
+        rico(I_MIN, 'Mínimo', cmn, '<div class="v" style="color:' + cmn + '">' + mn + '</div>' + escala(mn, cmn)) +
+        rico(I_MAX, 'Máximo', cmx, '<div class="v" style="color:' + cmx + '">' + mx + '</div>' + escala(mx, cmx));
+    } else if (estilo === 'anillo') {
       h = tile('t-ani', anillo(tir, ctir) + '<div class="l">EN RANGO<br>24 H</div>') +
         tile('', '<div class="v">' + avg + '</div><div class="l">PROMEDIO</div>' + escala(avg, cavg)) +
         tile('', '<div class="v" style="color:' + cmn + '">' + flechita(false, cmn) + mn + '</div><div class="l">MÍNIMO</div>') +
