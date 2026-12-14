@@ -442,20 +442,63 @@
   var DIAS1 = ['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
   var MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   function dos(n) { return n < 10 ? '0' + n : '' + n; }
-  var FRASES = ['Paso a paso también se llega lejos.', 'Hoy cuenta, aunque sea un poquito.', 'La constancia le gana al talento cuando el talento no es constante.',
-    'Lo que se mide, se puede mejorar.', 'Respira hondo: vas mejor de lo que crees.', 'Un buen día empieza con un vaso de agua.', 'Dato: el corazón late unas 100.000 veces al día.',
-    'Dato: tu cuerpo renueva su piel cada pocas semanas.', 'Dato: Santiago está a unos 520 metros sobre el nivel del mar.', 'Dato: la luz del Sol tarda unos 8 minutos en llegar a la Tierra.',
-    'Dato: los pulpos tienen tres corazones.', 'Dato: la miel bien guardada no se echa a perder.',
-    'Más vale paso firme que carrera corta.', 'Quien no se apura, llega más fresco.', 'Pequeños hábitos, grandes cambios.', 'Cuidarse también es avanzar.',
-    'Dato: las abejas se comunican bailando.', 'Dato: el Aconcagua es la montaña más alta de América.', 'Dato: un día en Venus dura más que su año.', 'Camina un poco hoy; tu yo de mañana lo agradece.',
-    'Dato: el desierto de Atacama es de los más secos del planeta.', 'Dato: Júpiter tiene al menos 90 lunas conocidas.', 'Dato: el cerebro usa cerca del 20% de la energía del cuerpo.',
-    'Lo difícil de hoy es la rutina de mañana.', 'Sin prisa, pero sin pausa.', 'Ordena tu día y se ordena tu cabeza.', 'Dato: las estrellas que ves a veces ya no existen.',
-    'Dato: los caballitos de mar macho son los que gestan a las crías.', 'Dato: un rayo es más caliente que la superficie del Sol.', 'Dormir bien también es hacer algo bien.',
-    'Hacerlo imperfecto supera no hacerlo.', 'Dato: los koalas duermen hasta 20 horas al día.', 'Sonríe: es gratis y contagia.',
-    'Dato: Chile tiene más de 2.000 volcanes, unos 90 activos.', 'Cada día es una hoja nueva.', 'Dato: un rayo de luz puede dar siete vueltas a la Tierra en un segundo.', 'Poco a poco se hace mucho.'];
+  var FRASES = [
+    ['Lo que no es útil para el enjambre, tampoco es útil para la abeja.', 'Marco Aurelio'],
+    ['Si algo te resulta difícil, no pienses que es imposible para el ser humano.', 'Marco Aurelio'],
+    ['La mejor venganza es no parecerse a quien causó el daño.', 'Marco Aurelio'],
+    ['Muy poco se necesita para vivir una vida feliz.', 'Marco Aurelio'],
+    ['Deja de discutir cómo debe ser un buen hombre. Sé uno.', 'Marco Aurelio'],
+    ['Si no es correcto, no lo hagas; si no es verdad, no lo digas.', 'Marco Aurelio'],
+    ['Ama a las personas con las que el destino te une, pero hazlo con todo tu corazón.', 'Marco Aurelio'],
+    ['No actúes como si fueras a vivir diez mil años. Mientras puedas, sé bueno.', 'Marco Aurelio'],
+    ['El alma se tiñe con el color de sus pensamientos.', 'Marco Aurelio'],
+    ['Mira hacia dentro: ahí está la fuente del bien, siempre lista para brotar si sigues cavando.', 'Marco Aurelio'],
+    ['Al amanecer, cuando te cueste levantarte, piensa: me despierto para hacer el trabajo de un ser humano.', 'Marco Aurelio'],
+    ['Elimina la opinión «me han hecho daño» y habrás eliminado el daño.', 'Marco Aurelio'],
+    ['A nadie le sucede nada que no esté en su naturaleza soportar.', 'Marco Aurelio'],
+    ['Lo que se interpone en el camino se convierte en el camino.', 'Marco Aurelio'],
+    ['No es que tengamos poco tiempo, sino que perdemos mucho.', 'Séneca'],
+    ['Sufrimos más a menudo en la imaginación que en la realidad.', 'Séneca'],
+    ['Mientras aplazamos la vida, ella pasa.', 'Séneca'],
+    ['No hay viento favorable para quien no sabe a qué puerto se dirige.', 'Séneca'],
+    ['Los hombres aprenden mientras enseñan.', 'Séneca'],
+    ['Hay más cosas que nos asustan que las que nos oprimen.', 'Séneca'],
+    ['La vida, si sabes usarla, es larga.', 'Séneca'],
+    ['No es pobre quien tiene poco, sino quien desea más.', 'Séneca'],
+    ['Sufre más de lo necesario quien sufre antes de lo necesario.', 'Séneca'],
+    ['Si quieres ser amado, ama.', 'Séneca'],
+    ['Nada me parece más desdichado que quien nunca ha conocido la adversidad.', 'Séneca'],
+    ['La vida es como una obra de teatro: no importa cuánto dura, sino cuán bien se representa.', 'Séneca'],
+    ['Al que quiere, el destino lo guía; al que no quiere, lo arrastra.', 'Séneca'],
+    ['Donde hay un ser humano, hay lugar para hacer el bien.', 'Séneca'],
+    ['No nos perturban las cosas, sino las opiniones que tenemos de ellas.', 'Epicteto'],
+    ['Hay cosas que dependen de nosotros y cosas que no dependen de nosotros.', 'Epicteto'],
+    ['No pidas que las cosas ocurran como quieres: quiere que ocurran como ocurren y serás feliz.', 'Epicteto'],
+    ['Primero dite qué quieres ser; después haz lo que tengas que hacer.', 'Epicteto'],
+    ['Es imposible que alguien aprenda lo que cree que ya sabe.', 'Epicteto'],
+    ['Solo el que se educa es libre.', 'Epicteto'],
+    ['Si quieres progresar, acepta que te tomen por necio en lo que no importa.', 'Epicteto'],
+    ['Tenemos dos oídos y una boca para escuchar el doble de lo que hablamos.', 'Zenón de Citio'],
+    ['Si haces algo bueno con esfuerzo, el esfuerzo pasa y lo bueno permanece.', 'Musonio Rufo'],
+    ['Una vida sin examen no merece ser vivida.', 'Sócrates'],
+    ['Nadie se baña dos veces en el mismo río.', 'Heráclito'],
+    ['Un viaje de mil millas comienza con un solo paso.', 'Lao Tse'],
+    ['Quien comete un error y no lo corrige, comete otro error.', 'Confucio'],
+    ['Mientras hay vida, hay esperanza.', 'Cicerón'],
+    ['La fortuna ayuda a los audaces.', 'Virgilio'],
+    ['Aprovecha el día y confía lo menos posible en el mañana.', 'Horacio'],
+    ['Nada es suficiente para quien lo suficiente es poco.', 'Epicuro'],
+    ['No arruines lo que tienes deseando lo que no tienes.', 'Epicuro'],
+    ['La mente no es un vaso que llenar, sino un fuego que encender.', 'Plutarco'],
+    ['La vida es breve, el arte largo.', 'Hipócrates'],
+    ['Soy humano; nada humano me es ajeno.', 'Terencio'],
+    ['Conócete a ti mismo.', 'Oráculo de Delfos'],
+    ['Una golondrina no hace verano.', 'Aristóteles'],
+    ['Solo sé que no sé nada.', 'Sócrates']];
   function fraseDia() {
     var d = new Date(), n = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(d.getFullYear(), 0, 0)) / 86400000);
-    $('frase').innerHTML = FRASES[n % FRASES.length];
+    var f = FRASES[n % FRASES.length];
+    $('frase').innerHTML = '«' + f[0] + '» <small>' + f[1] + '</small>';
   }
   fraseDia();
   // modo noche: baja el brillo de lo accesorio; nunca si hay urgencia o datos viejos
