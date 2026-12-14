@@ -502,3 +502,15 @@ body.noche #luna{opacity:.9}
   .tema-estudio .st .l,.tema-redondo .st .l{font-size:4.1vmin!important;letter-spacing:.02em!important;margin-top:.2vmin}
   .st .esc{width:76%;-webkit-align-self:center;align-self:center;margin:.8vmin 0 0}
 }
+/* espaciado uniforme: 1.6vmin entre todos los bloques */
+@media (orientation:landscape){
+  #cabecera{padding-bottom:1.6vmin}
+  #arriba{margin:0 1.6vmin 0 0}
+  #grafico{margin-bottom:0}
+  #pie{margin-top:1.6vmin}
+  #pie #stats{margin-top:0}
+  .st{margin-left:1.6vmin;padding:1.2vmin .8vmin}
+  .st:first-child{margin-left:0}
+  #agenda{margin:0 0 0 1.6vmin}
+  #agenda.lleno{padding:1.2vmin 1.8vmin}
+}
