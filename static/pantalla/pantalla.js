@@ -226,10 +226,22 @@
           '<div class="wm" style="color:' + col + '">' + icono + '</div>' +
           '<div class="cab"><span class="ins" style="background:' + rgba(col, 0.2) + ';color:' + col + '">' + icono + '</span><span class="l">' + nombre + '</span></div>' + cuerpo + '</div>';
       };
-      h = rico(I_DIANA, 'Rango 24 h', ctir, anillo(tir, ctir)) +
-        rico(I_PROM, 'Promedio', cavg, '<div class="v" style="color:' + cavg + '">' + avg + '</div>' + escala(avg, cavg)) +
-        rico(I_MIN, 'Mínimo', cmn, '<div class="v" style="color:' + cmn + '">' + mn + '</div>' + escala(mn, cmn)) +
-        rico(I_MAX, 'Máximo', cmx, '<div class="v" style="color:' + cmx + '">' + mx + '</div>' + escala(mx, cmx));
+      var primero = datos.length ? datos[0].t : ahora, horas = Math.min(24, Math.max(0.05, (ahora - Math.max(primero, lim)) / 3600000));
+      var txtTiempo = function (p) {
+        var mins = Math.round(p / 100 * horas * 60), hh = Math.floor(mins / 60), mm = mins % 60;
+        return (hh ? hh + ' h ' : '') + mm + ' min';
+      };
+      var pBajo = (z[0] + z[1]) * 100 / c, pAlto = (z[3] + z[4]) * 100 / c, pOk = tir;
+      var cBajo = z[0] ? C_ROJO : C_AMBAR, cAlto = z[4] ? C_ROJO : C_AMBAR;
+      var pct = function (p) { return p > 0 && p < 1 ? '<1' : Math.round(p); };
+      var zona = function (p, col) {
+        return '<div class="v" style="color:' + col + '">' + pct(p) + '<small>%</small></div><div class="tz">' + txtTiempo(p) + '</div>' +
+          '<div class="esc"><i class="rel" style="width:' + Math.max(1, Math.round(p)) + '%;background:' + col + '"></i></div>';
+      };
+      h = rico(I_MIN, 'Bajo', cBajo, zona(pBajo, cBajo)) +
+        rico(I_DIANA, 'En rango', C_OK, '<div class="anz">' + anillo(pOk, C_OK) + '</div><div class="tz">' + txtTiempo(pOk) + '</div>') +
+        rico(I_MAX, 'Alto', cAlto, zona(pAlto, cAlto)) +
+        rico(I_PROM, 'Promedio', cavg, '<div class="v" style="color:' + cavg + '">' + avg + '</div><div class="tz">24 h</div>' + escala(avg, cavg));
     } else if (estilo === 'anillo') {
       h = tile('t-ani', anillo(tir, ctir) + '<div class="l">EN RANGO<br>24 H</div>') +
         tile('', '<div class="v">' + avg + '</div><div class="l">PROMEDIO</div>' + escala(avg, cavg)) +

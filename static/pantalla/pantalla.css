@@ -571,3 +571,11 @@ body.noche #luna{opacity:.9}
   #delta{font-size:6.8vmin;font-weight:600;margin-top:.4vmin}
   #edad{font-size:5.2vmin;margin-top:1vmin}
 }
+
+/* tiempo en cada zona */
+@media (orientation:landscape){
+  .tema-estudio .rico .v,.tema-redondo .rico .v{font-size:7.2vmin!important}
+  .rico .tz{font-size:3.5vmin;color:#f2f2f7;line-height:1.1;margin-top:.1vmin}
+  .rico .anz .ani{width:8vmin;height:8vmin;margin:.2vmin auto 0}
+  .rico .anz .ani b{font-size:2.8vmin}
+}
