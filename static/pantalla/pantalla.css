@@ -599,3 +599,14 @@ body.noche #luna{opacity:.9}
 @media (orientation:landscape){
   .rico .per{position:absolute;top:.8vmin;right:1.2vmin;font-size:2.8vmin;color:#f2f2f7;opacity:.75;letter-spacing:.04em}
 }
+
+#sensor{margin-top:.8vmin;font-size:3.6vmin;color:#f2f2f7;white-space:nowrap}
+#sensor span{font-variant:small-caps;letter-spacing:.06em;opacity:.8}
+#sensor b{font-weight:600}
+@media (orientation:landscape){#sensor{font-size:4.2vmin;margin-top:1.2vmin}}
+@media (orientation:landscape){
+  #flecha{width:17vmin;height:17vmin}
+  #delta{font-size:6.2vmin}
+  #edad{font-size:4.8vmin;margin-top:.6vmin}
+  #sensor{margin-top:.8vmin;font-size:4vmin}
+}

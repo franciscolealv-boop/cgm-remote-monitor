@@ -746,6 +746,17 @@
     if (!n) h += '<span>sin eventos hoy ni mañana</span>';
     el.className = 'tarjeta lleno' + (n > 3 ? ' mas' : ''); el.innerHTML = h;
   }
+  var sensorInfo = null;
+  function ponerSensor() {
+    var el = $('sensor');
+    if (!sensorInfo || !sensorInfo.ok) { el.innerHTML = ''; return; }
+    var r = sensorInfo.vence - new Date().getTime(), dias = r / 86400000, txt, col = '#f2f2f7';
+    if (r <= 0) { txt = 'vencido'; col = C_ROJO; }
+    else if (dias < 1) { txt = Math.max(1, Math.floor(r / 3600000)) + ' h'; col = C_ROJO; }
+    else { txt = Math.floor(dias) + ' d' + (Math.floor(dias) === 1 ? '' : ''); if (dias < 3) col = C_AMBAR; }
+    el.innerHTML = '<span>Sensor</span> <b style="color:' + col + '">' + txt + '</b>';
+  }
+  function cargarSensor() { pedir('/pantalla-sensor', function (o) { sensorInfo = o; ponerSensor(); }, function () {}); }
   var historico = null;
   function cargarHistorico() {
     pedir('/pantalla-historico', function (o) { if (o && o.ok && o.h) { historico = o.h; pintar(); } }, function () {});
@@ -770,6 +781,7 @@
     if (arrancado) return; arrancado = true;
     cargarAgenda(); setInterval(cargarAgenda, 300000);
     cargarHistorico(); setInterval(cargarHistorico, 600000);
+    cargarSensor(); setInterval(cargarSensor, 1800000); setInterval(ponerSensor, 600000);
     cargarBd(); setInterval(cargarBd, 1800000);
     cargar(); setInterval(cargar, REFRESCO_MS);
   }
@@ -791,7 +803,7 @@
         token = r.token || null;
         if ($('accrec').checked && token) guardar('pantalla.token', token); else guardar('pantalla.token', '');
         $('acccl').value = ''; $('acceso').style.display = 'none';
-        if (arrancado) { cargar(); cargarBd(); cargarAgenda(); cargarHistorico(); } else arrancar();
+        if (arrancado) { cargar(); cargarBd(); cargarAgenda(); cargarHistorico(); cargarSensor(); } else arrancar();
       } else if (x.status === 429) { $('accmsg').innerHTML = 'Demasiados intentos. Espera unos minutos.'; }
       else if (x.status === 401) { $('accmsg').innerHTML = 'Clave incorrecta'; $('acccl').value = ''; }
       else { $('accmsg').innerHTML = 'Sin conexión'; }
