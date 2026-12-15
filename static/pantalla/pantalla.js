@@ -226,19 +226,22 @@
           '<div class="wm" style="color:' + col + '">' + icono + '</div>' +
           '<div class="cab"><span class="ins" style="background:' + rgba(col, 0.2) + ';color:' + col + '">' + icono + '</span><span class="l">' + nombre + '</span></div>' + cuerpo + '</div>';
       };
+      var usaH = !!(historico && historico.n > 0 && !qs('rango24'));
       var primero = datos.length ? datos[0].t : ahora, horas = Math.min(24, Math.max(0.05, (ahora - Math.max(primero, lim)) / 3600000));
+      if (usaH) { z = historico.z; c = historico.n; tir = z[2] * 100 / c; avg = Math.round(historico.suma / c); cavg = colorDe(avg); horas = Math.max(0.05, ((historico.hasta || ahora) - historico.desde) / 3600000); }
       var txtTiempo = function (p) {
-        var mins = Math.round(p / 100 * horas * 60), hh = Math.floor(mins / 60), mm = mins % 60;
+        var mins = Math.round(p / 100 * horas * 60), hh = Math.floor(mins / 60), mm = mins % 60, dd = Math.floor(hh / 24);
+        if (dd >= 2) return dd + ' d ' + (hh % 24) + ' h';
         return (hh ? hh + ' h ' : '') + mm + ' min';
       };
       var pBajo = (z[0] + z[1]) * 100 / c, pAlto = (z[3] + z[4]) * 100 / c, pOk = tir;
-      var cBajo = z[0] ? C_ROJO : C_AMBAR, cAlto = z[4] ? C_ROJO : C_AMBAR;
+      var cBajo = z[0] * 4 >= (z[0] + z[1]) && z[0] ? C_ROJO : C_AMBAR, cAlto = z[4] * 4 >= (z[3] + z[4]) && z[4] ? C_ROJO : C_AMBAR;
       var pct = function (p) { return p > 0 && p < 1 ? '<1' : Math.round(p); };
       var zona = function (p, col) {
         return '<div class="v" style="color:' + col + '">' + pct(p) + '<small>%</small></div><div class="tz">' + txtTiempo(p) + '</div>' +
           '<div class="esc"><i class="rel" style="width:' + Math.max(1, Math.round(p)) + '%;background:' + col + '"></i></div>';
       };
-      var variante = qs('rango') || 'a';
+      var variante = qs('rango') || 'd';
       var cuerpoRango = function () {
         var v = '<div class="v" style="color:' + C_OK + '">' + pct(pOk) + '<small>%</small></div><div class="tz">' + txtTiempo(pOk) + '</div>';
         if (variante === 'b') return '<div class="anz anz-g"><div class="ani">' + anillo(pOk, C_OK).replace(/^<div class="ani">/, '').replace(/<b>.*<\/b><\/div>$/, '') + '<b>' + pct(pOk) + '<small>%</small></b></div></div><div class="tz">' + txtTiempo(pOk) + '</div>';
@@ -256,7 +259,7 @@
       h = rico(I_MIN, 'Bajo', cBajo, zona(pBajo, cBajo)) +
         rico(I_DIANA, 'En rango', C_OK, cuerpoRango()) +
         rico(I_MAX, 'Alto', cAlto, zona(pAlto, cAlto)) +
-        rico(I_PROM, 'Promedio', cavg, '<div class="v" style="color:' + cavg + '">' + avg + '</div><div class="tz">24 h</div>' + escala(avg, cavg));
+        rico(I_PROM, 'Promedio', cavg, '<div class="v" style="color:' + cavg + '">' + avg + '</div><div class="tz">' + (usaH ? 'desde ' + new Date(historico.desde).getDate() + ' ' + MESES[new Date(historico.desde).getMonth()] : '24 h') + '</div>' + escala(avg, cavg));
     } else if (estilo === 'anillo') {
       h = tile('t-ani', anillo(tir, ctir) + '<div class="l">EN RANGO<br>24 H</div>') +
         tile('', '<div class="v">' + avg + '</div><div class="l">PROMEDIO</div>' + escala(avg, cavg)) +
@@ -736,6 +739,10 @@
     if (!n) h += '<span>sin eventos hoy ni mañana</span>';
     el.className = 'tarjeta lleno' + (n > 3 ? ' mas' : ''); el.innerHTML = h;
   }
+  var historico = null;
+  function cargarHistorico() {
+    pedir('/pantalla-historico', function (o) { if (o && o.ok && o.h) { historico = o.h; pintar(); } }, function () {});
+  }
   function cargarAgenda() {
     var x = new XMLHttpRequest(), url = '/pantalla-agenda' + (token ? '?token=' + encodeURIComponent(token) : '');
     function falla(m) { $('agenda').className = 'tarjeta lleno'; $('agenda').innerHTML = '<i>AGENDA</i><span>' + m + '</span>'; }
@@ -755,6 +762,7 @@
   function arrancar() {
     if (arrancado) return; arrancado = true;
     cargarAgenda(); setInterval(cargarAgenda, 300000);
+    cargarHistorico(); setInterval(cargarHistorico, 600000);
     cargarBd(); setInterval(cargarBd, 1800000);
     cargar(); setInterval(cargar, REFRESCO_MS);
   }
@@ -776,7 +784,7 @@
         token = r.token || null;
         if ($('accrec').checked && token) guardar('pantalla.token', token); else guardar('pantalla.token', '');
         $('acccl').value = ''; $('acceso').style.display = 'none';
-        if (arrancado) { cargar(); cargarBd(); cargarAgenda(); } else arrancar();
+        if (arrancado) { cargar(); cargarBd(); cargarAgenda(); cargarHistorico(); } else arrancar();
       } else if (x.status === 429) { $('accmsg').innerHTML = 'Demasiados intentos. Espera unos minutos.'; }
       else if (x.status === 401) { $('accmsg').innerHTML = 'Clave incorrecta'; $('acccl').value = ''; }
       else { $('accmsg').innerHTML = 'Sin conexión'; }
