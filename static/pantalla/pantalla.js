@@ -238,8 +238,23 @@
         return '<div class="v" style="color:' + col + '">' + pct(p) + '<small>%</small></div><div class="tz">' + txtTiempo(p) + '</div>' +
           '<div class="esc"><i class="rel" style="width:' + Math.max(1, Math.round(p)) + '%;background:' + col + '"></i></div>';
       };
+      var variante = qs('rango') || 'a';
+      var cuerpoRango = function () {
+        var v = '<div class="v" style="color:' + C_OK + '">' + pct(pOk) + '<small>%</small></div><div class="tz">' + txtTiempo(pOk) + '</div>';
+        if (variante === 'b') return '<div class="anz anz-g"><div class="ani">' + anillo(pOk, C_OK).replace(/^<div class="ani">/, '').replace(/<b>.*<\/b><\/div>$/, '') + '<b>' + pct(pOk) + '<small>%</small></b></div></div><div class="tz">' + txtTiempo(pOk) + '</div>';
+        if (variante === 'c') {
+          var C2 = 125.7, off = C2 * (1 - pOk / 100);
+          return '<div class="gau"><svg viewBox="0 0 100 54"><path d="M8 50A42 42 0 0 1 92 50" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9" stroke-linecap="round"/><path class="arco" d="M8 50A42 42 0 0 1 92 50" fill="none" stroke="' + C_OK + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + C2 + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg><div class="v" style="color:' + C_OK + '">' + pct(pOk) + '<small>%</small></div></div><div class="tz">' + txtTiempo(pOk) + '</div>';
+        }
+        if (variante === 'd') {
+          var cols = [C_ROJO, C_AMBAR, C_OK, C_AMBAR, C_ROJO], seg = '', q;
+          for (q = 0; q < 5; q++) if (z[q]) seg += '<i style="width:' + (z[q] * 100 / c).toFixed(1) + '%;background:' + cols[q] + '"></i>';
+          return v + '<div class="apil2">' + seg + '</div>';
+        }
+        return v + '<div class="esc"><i class="rel" style="width:' + Math.max(1, Math.round(pOk)) + '%;background:' + C_OK + '"></i></div>';
+      };
       h = rico(I_MIN, 'Bajo', cBajo, zona(pBajo, cBajo)) +
-        rico(I_DIANA, 'En rango', C_OK, '<div class="anz">' + anillo(pOk, C_OK) + '</div><div class="tz">' + txtTiempo(pOk) + '</div>') +
+        rico(I_DIANA, 'En rango', C_OK, cuerpoRango()) +
         rico(I_MAX, 'Alto', cAlto, zona(pAlto, cAlto)) +
         rico(I_PROM, 'Promedio', cavg, '<div class="v" style="color:' + cavg + '">' + avg + '</div><div class="tz">24 h</div>' + escala(avg, cavg));
     } else if (estilo === 'anillo') {

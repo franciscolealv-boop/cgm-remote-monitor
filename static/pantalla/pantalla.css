@@ -579,3 +579,19 @@ body.noche #luna{opacity:.9}
   .rico .anz .ani{width:8vmin;height:8vmin;margin:.2vmin auto 0}
   .rico .anz .ani b{font-size:2.8vmin}
 }
+
+@media (orientation:landscape){
+  .rico .anz-g .ani{width:12.4vmin;height:12.4vmin}
+  .rico .anz-g .ani b{font-size:5.2vmin}
+  .rico .gau{position:relative;width:78%;margin:.4vmin auto 0}
+  .rico .gau svg{display:block;width:100%}
+  .rico .gau .v{position:absolute;left:0;right:0;bottom:-.8vmin;font-size:6.6vmin!important}
+  .rico .apil2{display:-webkit-box;display:-webkit-flex;display:flex;position:relative;height:1.2vmin;width:76%;margin:.8vmin auto 0;border-radius:1vmin;overflow:hidden;background:rgba(255,255,255,.1)}
+  .rico .apil2 i{display:block;height:100%}
+}
+@media (orientation:landscape){
+  .rico .anz-g .ani{width:9.8vmin;height:9.8vmin;margin:.3vmin auto 0}
+  .rico .anz-g .ani b{font-size:4.2vmin}
+  .rico .gau{width:54%;margin:.4vmin auto 0}
+  .rico .gau .v{bottom:-.2vmin;font-size:5.8vmin!important}
+}
