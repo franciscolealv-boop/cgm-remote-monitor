@@ -595,3 +595,7 @@ body.noche #luna{opacity:.9}
   .rico .gau{width:54%;margin:.4vmin auto 0}
   .rico .gau .v{bottom:-.2vmin;font-size:5.8vmin!important}
 }
+
+@media (orientation:landscape){
+  .rico .per{position:absolute;top:.8vmin;right:1.2vmin;font-size:2.8vmin;color:#f2f2f7;opacity:.75;letter-spacing:.04em}
+}

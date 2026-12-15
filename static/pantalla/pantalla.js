@@ -223,12 +223,19 @@
       var I_MAX = sv('<path d="M5 16l7-7 7 7"/><path d="M5 4h14"/>');
       var rico = function (icono, nombre, col, cuerpo) {
         return '<div class="st tarjeta rico" style="border-top-color:' + col + ';background-image:-webkit-linear-gradient(top,' + rgba(col, 0.16) + ',rgba(0,0,0,0) 62%);background-image:linear-gradient(to bottom,' + rgba(col, 0.16) + ',rgba(0,0,0,0) 62%)">' +
-          '<div class="wm" style="color:' + col + '">' + icono + '</div>' +
+          '<div class="wm" style="color:' + col + '">' + icono + '</div>' + (etiqSem && nombre !== 'Promedio' ? '<span class="per">7 d</span>' : '') +
           '<div class="cab"><span class="ins" style="background:' + rgba(col, 0.2) + ';color:' + col + '">' + icono + '</span><span class="l">' + nombre + '</span></div>' + cuerpo + '</div>';
       };
       var usaH = !!(historico && historico.n > 0 && !qs('rango24'));
       var primero = datos.length ? datos[0].t : ahora, horas = Math.min(24, Math.max(0.05, (ahora - Math.max(primero, lim)) / 3600000));
-      if (usaH) { z = historico.z; c = historico.n; tir = z[2] * 100 / c; avg = Math.round(historico.suma / c); cavg = colorDe(avg); horas = Math.max(0.05, ((historico.hasta || ahora) - historico.desde) / 3600000); }
+      var etiqSem = '';
+      if (usaH) {
+        avg = Math.round(historico.suma / historico.n); cavg = colorDe(avg);
+        var sem = historico.sem && historico.sem.n > 0 ? historico.sem : historico;
+        z = sem.z; c = sem.n; tir = z[2] * 100 / c;
+        horas = Math.max(0.05, Math.min(168, ((sem.hasta || ahora) - Math.max(sem.desde, ahora - 7 * 86400000)) / 3600000));
+        etiqSem = historico.sem && historico.sem.n > 0 ? '7 días' : '';
+      }
       var txtTiempo = function (p) {
         var mins = Math.round(p / 100 * horas * 60), hh = Math.floor(mins / 60), mm = mins % 60, dd = Math.floor(hh / 24);
         if (dd >= 2) return dd + ' d ' + (hh % 24) + ' h';
