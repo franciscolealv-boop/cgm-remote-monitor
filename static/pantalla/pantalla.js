@@ -755,7 +755,7 @@
     var r = sensorInfo.vence - new Date().getTime(), dias = r / 86400000, txt, col = '#f2f2f7';
     if (r <= 0) { txt = 'vencido'; col = C_ROJO; }
     else if (dias < 1) { txt = Math.max(1, Math.floor(r / 3600000)) + ' h'; col = C_ROJO; }
-    else { txt = Math.floor(dias) + ' d' + (Math.floor(dias) === 1 ? '' : ''); if (dias < 3) col = C_AMBAR; }
+    else { txt = Math.ceil(dias) + ' d'; /* igual que la app Libre: cuenta el dia en curso */ if (dias < 3) col = C_AMBAR; }
     el.innerHTML = '<span>Sensor</span> <b style="color:' + col + '">' + txt + '</b>';
   }
   function cargarSensor() { pedir('/pantalla-sensor', function (o) { sensorInfo = o; ponerSensor(); }, function (m) { sensorInfo = { activa: true, ok: false, error: m }; ponerSensor(); }); }
