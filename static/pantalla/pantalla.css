@@ -610,3 +610,4 @@ body.noche #luna{opacity:.9}
   #edad{font-size:4.8vmin;margin-top:.6vmin}
   #sensor{margin-top:.8vmin;font-size:4vmin}
 }
+#sensor b.sm{font-size:.62em;font-weight:500;color:#ffb300;white-space:normal}

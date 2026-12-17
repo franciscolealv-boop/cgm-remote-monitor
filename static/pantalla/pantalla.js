@@ -749,14 +749,16 @@
   var sensorInfo = null;
   function ponerSensor() {
     var el = $('sensor');
-    if (!sensorInfo || !sensorInfo.ok) { el.innerHTML = ''; return; }
+    if (!sensorInfo) { el.innerHTML = ''; return; }
+    if (!sensorInfo.activa) { el.innerHTML = '<span>Sensor</span> <b class="sm">sin configurar</b>'; return; }
+    if (!sensorInfo.ok) { el.innerHTML = '<span>Sensor</span> <b class="sm">' + String(sensorInfo.error || 'sin dato').replace(/</g, '&lt;') + '</b>'; return; }
     var r = sensorInfo.vence - new Date().getTime(), dias = r / 86400000, txt, col = '#f2f2f7';
     if (r <= 0) { txt = 'vencido'; col = C_ROJO; }
     else if (dias < 1) { txt = Math.max(1, Math.floor(r / 3600000)) + ' h'; col = C_ROJO; }
     else { txt = Math.floor(dias) + ' d' + (Math.floor(dias) === 1 ? '' : ''); if (dias < 3) col = C_AMBAR; }
     el.innerHTML = '<span>Sensor</span> <b style="color:' + col + '">' + txt + '</b>';
   }
-  function cargarSensor() { pedir('/pantalla-sensor', function (o) { sensorInfo = o; ponerSensor(); }, function () {}); }
+  function cargarSensor() { pedir('/pantalla-sensor', function (o) { sensorInfo = o; ponerSensor(); }, function (m) { sensorInfo = { activa: true, ok: false, error: m }; ponerSensor(); }); }
   var historico = null;
   function cargarHistorico() {
     pedir('/pantalla-historico', function (o) { if (o && o.ok && o.h) { historico = o.h; pintar(); } }, function () {});
