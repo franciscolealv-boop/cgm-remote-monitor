@@ -803,3 +803,13 @@ body.noche #luna{opacity:.9}
   .d-f #agenda .ev,.d-f #agenda.mas .ev{font-size:3.6vmin;line-height:1.12}
   .d-f #luna{top:auto;bottom:.4vmin;right:.4vmin;opacity:.35;width:4vmin;height:4vmin}
 }
+@media (orientation:landscape){
+  .d-f #stats{display:-webkit-box!important;display:-webkit-flex!important;display:flex!important;-webkit-flex-wrap:nowrap!important;flex-wrap:nowrap!important;-webkit-align-items:stretch!important;align-items:stretch!important;top:78.5%!important;height:19.5%!important;width:58%!important}
+  .d-f #stats .tarjeta{-webkit-flex:0 0 23.5%!important;flex:0 0 23.5%!important;width:23.5%!important;height:100%!important;margin:0 2% 0 0!important;overflow:hidden;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
+  .d-f #stats .tarjeta:last-child{margin-right:0!important}
+  .d-f #agenda{top:78.5%!important;height:19.5%!important;left:60%!important}
+  .d-f #frase{top:70.5%;height:7%}
+}
+.d-f #arriba,.d-f #grafico,.d-f #stats,.d-f #agenda,.d-f #stats .tarjeta{-webkit-box-sizing:border-box!important;box-sizing:border-box!important}
+.d-f .rico .gau,.d-f .rico .esc,.d-f .rico .gaus{display:none!important}
+.d-f .rico .apil2,.d-f .rico .escala{display:none!important}
