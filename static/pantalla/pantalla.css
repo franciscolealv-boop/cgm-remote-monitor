@@ -656,3 +656,108 @@ body.noche #luna{opacity:.9}
   .d-b #pronostico i{display:inline}
   .d-b #pronostico{margin-top:0;padding-top:0;border-top:0}
 }
+
+/* ===== disenos libres (?diseno=c|e): bloques posicionados en % ===== */
+.d-c #cabecera,.d-c #medio,.d-c #pie,.d-e #cabecera,.d-e #medio,.d-e #pie{position:static!important;padding:0!important;margin:0!important}
+.d-c #app>*,.d-e #app>*{position:absolute}
+.d-c #semana,.d-c #sol,.d-c #ciudad,.d-c #bd,.d-c #mecha,.d-c #mechag,.d-c #barra,.d-e #semana,.d-e #sol,.d-e #ciudad,.d-e #bd,.d-e #mecha,.d-e #mechag,.d-e #barra{display:none!important}
+.d-c #pronostico .p:nth-child(n+2),.d-e #pronostico .p:nth-child(n+2){display:none}
+.d-c #pronostico .pi,.d-e #pronostico .pi{display:none}
+.d-c #pronostico,.d-e #pronostico{border:0!important;margin:0!important;padding:0!important;display:block!important}
+.d-c #pronostico i,.d-e #pronostico i,.d-c #pronostico b,.d-e #pronostico b,.d-c #pronostico em,.d-e #pronostico em,.d-c #pronostico s,.d-e #pronostico s{display:inline!important}
+.d-c #pronostico s,.d-e #pronostico s{text-decoration:none;color:#7fd0ff;margin-left:1.4vmin}
+.d-c #pronostico .rg,.d-e #pronostico .rg{display:none}
+.d-c #cielo,.d-e #cielo{display:none}
+@media (orientation:landscape){
+  /* C: numero gigante, grafico a sangre de fondo */
+  .d-c #grafico{left:0!important;top:0!important;right:0!important;height:62%!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;z-index:0}
+  .d-c #cv{opacity:.5}
+  .d-c #rango{top:auto!important;bottom:1vmin;right:2vmin}
+  .d-c #arriba{left:1.5%!important;top:2%!important;width:57%!important;height:59%!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;display:block!important;z-index:2;text-align:left}
+  .d-c #numcaja{position:absolute;left:0;top:0;right:0;height:74%!important}
+  .d-c #numero{text-align:left}
+  .d-c #info{position:absolute;left:0;right:0;bottom:0;height:24%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;white-space:nowrap}
+  .d-c #lado{margin:0 3vmin 0 0}
+  .d-c #flecha{width:9vmin;height:9vmin}
+  .d-c #delta{font-size:5.4vmin}
+  .d-c #edad,.d-c #sensor{display:inline-block;margin:0 0 0 3vmin;font-size:4.4vmin}
+  .d-c #reloj{right:2%;top:2%;text-align:right;z-index:3;text-shadow:0 0 12px #000}
+  .d-c #hora{font-size:17vmin}
+  .d-c #fecha{font-size:4.2vmin;margin-top:0}
+  .d-c #fecha b{display:inline;font-size:5.4vmin;margin-right:1.4vmin}
+  .d-c #clima{right:2%;top:30%;z-index:3;text-shadow:0 0 12px #000}
+  .d-c #icono{width:9vmin;height:9vmin}
+  .d-c #temp{font-size:9vmin}
+  .d-c #pronostico{right:2%;top:46%;z-index:3;text-align:right;width:auto!important;text-shadow:0 0 12px #000}
+  .d-c #pronostico i{font-size:3vmin}
+  .d-c #pronostico b{font-size:6vmin}
+  .d-c #pronostico em{font-size:5.4vmin;margin-left:1vmin}
+  .d-c #frase{left:1.5%;right:1.5%;top:63%;height:11%;padding:0;font-size:5vmin;line-height:1.15;white-space:normal;text-align:center;color:#f5f5f7;z-index:2;overflow:hidden}
+  .d-c #stats{left:1.5%;top:75%;width:60%;height:23%;margin:0!important}
+  .d-c #agenda{left:62.5%;right:1.5%;top:75%;height:23%;margin:0!important;padding:.6vmin 1.4vmin}
+  .d-c #luna{bottom:auto;top:1vmin;left:1vmin;right:auto;opacity:.5}
+}
+.d-c #arriba,.d-c #grafico,.d-c #stats,.d-c #agenda,.d-c #reloj,.d-c #clima,.d-c #pronostico,.d-e #arriba,.d-e #grafico,.d-e #stats,.d-e #agenda,.d-e #reloj,.d-e #clima,.d-e #pronostico{position:absolute!important}
+.d-c #arriba,.d-c #grafico{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (orientation:landscape){
+  .d-c #stats{width:60%!important;-webkit-flex:none!important;flex:none!important}
+  .d-c #agenda{width:auto!important;-webkit-flex:none!important;flex:none!important}
+  .d-c #stats .tarjeta{margin-top:0}
+}
+@media (orientation:landscape){
+  .d-c #clima{top:19%!important;right:38%!important}
+  .d-c #pronostico{top:20.5%!important;right:2%!important}
+  .d-c #icono{width:8vmin;height:8vmin}
+  .d-c #temp{font-size:7.6vmin}
+  .d-c #info{background:rgba(0,0,0,.55);border-radius:2vmin;padding:0 2vmin;right:auto;height:20%;bottom:1%}
+  .d-c #frase{top:64%}
+}
+@media (orientation:landscape){
+  .d-c #info{-webkit-flex-direction:row!important;flex-direction:row!important;-webkit-box-orient:horizontal!important;width:auto!important;height:17%!important;bottom:0!important}
+  .d-c #lado,.d-c #edad,.d-c #sensor{display:inline-block!important;white-space:nowrap}
+  .d-c #edad,.d-c #sensor{margin-left:2.4vmin!important}
+}
+@media (orientation:landscape){
+  .d-c #flecha,.d-c #delta{display:inline-block!important;vertical-align:middle}
+  .d-c #info{-webkit-align-items:center!important;align-items:center!important;line-height:1.1}
+  .d-c #info #lado{display:-webkit-box!important;display:-webkit-flex!important;display:flex!important;-webkit-align-items:center;align-items:center}
+}
+
+/* E: tres zonas — columna del numero, franja de hora/clima, grafico y agenda/frase */
+@media (orientation:landscape){
+  .d-e #arriba{left:1%!important;top:2%!important;width:35%!important;height:60%!important;margin:0!important;padding:1vmin!important;display:block!important}
+  .d-e #numcaja{position:absolute;left:1vmin;right:1vmin;top:1vmin;height:68%!important}
+  .d-e #info{position:absolute;left:1vmin;right:1vmin;bottom:1vmin;height:26%;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;line-height:1.1}
+  .d-e #lado{margin:0 2vmin 0 0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+  .d-e #flecha{width:7vmin;height:7vmin;margin-right:1vmin}
+  .d-e #delta{font-size:4.6vmin}
+  .d-e #edad,.d-e #sensor{display:inline-block;margin:0 1.6vmin;font-size:3.8vmin}
+  .d-e #stats{left:1%!important;top:64%!important;width:35%!important;height:34%!important;margin:0!important;display:-webkit-box!important;display:-webkit-flex!important;display:flex!important;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-flex:none!important;flex:none!important}
+  .d-e #stats .tarjeta{-webkit-flex:0 0 49%!important;flex:0 0 49%!important;width:49%!important;height:48%;margin:0 .5% .8vmin!important;padding:.4vmin!important;overflow:hidden}
+  .d-e .st .l{font-size:2.5vmin!important}
+  .d-e .st .v{font-size:5.6vmin!important}
+  .d-e .st .wm,.d-e .st .tz,.d-e .st .bar,.d-e .st .ani{display:none!important}
+  .d-e #reloj{left:38%;top:1%;z-index:3}
+  .d-e #hora{font-size:16vmin}
+  .d-e #fecha{display:inline-block;font-size:4vmin;margin:0 0 0 1.6vmin;vertical-align:bottom}
+  .d-e #fecha b{display:block;font-size:6vmin}
+  .d-e #clima{right:1.5%;top:2%}
+  .d-e #icono{width:10vmin;height:10vmin}
+  .d-e #temp{font-size:9vmin}
+  .d-e #pronostico{right:1.5%;top:22%;width:auto!important;text-align:right;z-index:3}
+  .d-e #pronostico i{font-size:3vmin}
+  .d-e #pronostico b{font-size:5.4vmin}
+  .d-e #pronostico em{font-size:4.8vmin;margin-left:1vmin}
+  .d-e #grafico{left:38%!important;top:30%!important;right:1%!important;height:40%!important;margin:0!important}
+  .d-e #agenda{left:38%!important;top:72%!important;width:33%!important;height:26%!important;margin:0!important;padding:.6vmin 1.4vmin;-webkit-flex:none!important;flex:none!important}
+  .d-e #agenda .ev{font-size:3.6vmin}
+  .d-e #frase{left:72.5%;right:1%;top:72%;height:26%;padding:0 1vmin;font-size:4.4vmin;line-height:1.2;white-space:normal;text-align:left;color:#f5f5f7;overflow:hidden;z-index:2;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+  .d-e #luna{bottom:auto;top:1vmin;left:auto;right:1vmin;opacity:.4}
+}
+@media (orientation:landscape){
+  .d-e #stats .tarjeta{-webkit-flex:0 0 48.4%!important;flex:0 0 48.4%!important;width:48.4%!important}
+  .d-e .st .l{font-size:3vmin!important}
+  .d-e .st .v{font-size:6.4vmin!important}
+  .d-e #luna{top:auto;bottom:.6vmin;right:.6vmin}
+}
+.d-e #stats .tarjeta{-webkit-box-sizing:border-box;box-sizing:border-box}
