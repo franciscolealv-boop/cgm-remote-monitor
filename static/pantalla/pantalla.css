@@ -813,3 +813,47 @@ body.noche #luna{opacity:.9}
 .d-f #arriba,.d-f #grafico,.d-f #stats,.d-f #agenda,.d-f #stats .tarjeta{-webkit-box-sizing:border-box!important;box-sizing:border-box!important}
 .d-f .rico .gau,.d-f .rico .esc,.d-f .rico .gaus{display:none!important}
 .d-f .rico .apil2,.d-f .rico .escala{display:none!important}
+
+/* ===== variantes del bloque del valor (?diseno=f1|f2|f3) ===== */
+@media (orientation:landscape){
+  /* f1: tarjeta mas ancha, numero a toda la altura, flecha/variacion en columna a la derecha */
+  .d-f1 #arriba{width:51%!important}
+  .d-f1 #grafico{left:53%!important}
+  .d-f1 #numcaja{left:1vmin;right:auto;width:62%;top:.8vmin;height:calc(100% - 1.6vmin)!important}
+  .d-f1 #info{left:auto;right:.8vmin;top:.8vmin;bottom:.8vmin;width:35%;height:auto;-webkit-flex-direction:column!important;flex-direction:column!important;-webkit-box-orient:vertical;-webkit-justify-content:center;justify-content:center;text-align:center;white-space:nowrap}
+  .d-f1 #lado{display:block!important;margin:0}
+  .d-f1 #flecha{display:block;width:15vmin;height:15vmin;margin:0 auto}
+  .d-f1 #delta{display:block;font-size:6.4vmin;margin-top:.4vmin}
+  .d-f1 #edad,.d-f1 #sensor{display:block;margin:.6vmin 0 0;font-size:4vmin}
+  /* f2: tarjeta mas alta, flecha y variacion en una linea grande bajo el numero */
+  .d-f2 #arriba{top:24%!important;height:47%!important}
+  .d-f2 #grafico{top:24%!important;height:47%!important}
+  .d-f2 #numcaja{height:68%!important}
+  .d-f2 #info{height:30%}
+  .d-f2 #flecha{width:11vmin;height:11vmin}
+  .d-f2 #delta{font-size:7vmin}
+  .d-f2 #edad,.d-f2 #sensor{font-size:4.2vmin}
+  .d-f2 #frase{top:71.5%}
+  /* f3: flecha gigante junto al numero */
+  .d-f3 #arriba{width:50%!important}
+  .d-f3 #grafico{left:52%!important}
+  .d-f3 #numcaja{left:1vmin;right:auto;width:60%;top:.8vmin;height:70%!important}
+  .d-f3 #lado{position:absolute;right:1.4vmin;top:.8vmin;width:36%;margin:0;text-align:center;display:block!important}
+  .d-f3 #flecha{display:block;width:21vmin;height:21vmin;margin:0 auto}
+  .d-f3 #delta{display:block;font-size:6.4vmin;margin-top:.2vmin;white-space:nowrap}
+  .d-f3 #info{height:26%;left:.6vmin;right:.6vmin}
+  .d-f3 #edad,.d-f3 #sensor{font-size:4.6vmin}
+}
+@media (orientation:landscape){
+  .d-f1 #flecha{width:19vmin;height:19vmin}
+  .d-f1 #delta{font-size:6.6vmin}
+  .d-f2 #numcaja{height:63%!important}
+  .d-f2 #info{height:35%;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .d-f2 #edad,.d-f2 #sensor{font-size:3.8vmin;margin:0 1.2vmin}
+  .d-f3 #info{left:auto!important;right:.8vmin!important;top:.8vmin!important;bottom:.8vmin!important;width:36%!important;height:auto!important;-webkit-flex-direction:column!important;flex-direction:column!important;-webkit-justify-content:center;justify-content:center;text-align:center;white-space:nowrap}
+  .d-f3 #lado{position:static;width:auto;display:block!important}
+  .d-f3 #flecha{width:26vmin;height:26vmin;margin:-2vmin auto -1vmin}
+  .d-f3 #delta{font-size:6.8vmin}
+  .d-f3 #edad,.d-f3 #sensor{display:block;margin:.4vmin 0 0;font-size:4.2vmin}
+  .d-f3 #numcaja{height:calc(100% - 1.6vmin)!important}
+}
