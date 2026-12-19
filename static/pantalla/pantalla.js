@@ -225,8 +225,8 @@
       var I_MAX = sv('<path d="M5 16l7-7 7 7"/><path d="M5 4h14"/>');
       var rico = function (icono, nombre, col, cuerpo) {
         return '<div class="st tarjeta rico" style="border-top-color:' + col + ';background-image:-webkit-linear-gradient(top,' + rgba(col, 0.16) + ',rgba(0,0,0,0) 62%);background-image:linear-gradient(to bottom,' + rgba(col, 0.16) + ',rgba(0,0,0,0) 62%)">' +
-          '<div class="wm" style="color:' + col + '">' + icono + '</div>' + (etiqSem && nombre !== 'Promedio' ? '<span class="per">7 d</span>' : '') +
-          '<div class="cab"><span class="ins" style="background:' + rgba(col, 0.2) + ';color:' + col + '">' + icono + '</span><span class="l">' + nombre + '</span></div>' + cuerpo + '</div>';
+          '<div class="wm" style="color:' + col + '">' + icono + '</div>' +
+          '<div class="cab"><span class="ins" style="background:' + rgba(col, 0.2) + ';color:' + col + '">' + icono + '</span><span class="l">' + nombre + (etiqSem && nombre !== 'Promedio' ? ' <small class="p7">7d</small>' : '') + '</span></div>' + cuerpo + '</div>';
       };
       var usaH = !!(historico && historico.n > 0 && !qs('rango24'));
       var primero = datos.length ? datos[0].t : ahora, horas = Math.min(24, Math.max(0.05, (ahora - Math.max(primero, lim)) / 3600000));

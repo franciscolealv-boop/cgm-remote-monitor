@@ -932,3 +932,38 @@ body.noche #luna{opacity:.9}
   .d-i1 #agenda i{display:none}
   .d-i1 #agenda .ev,.d-i1 #agenda.mas .ev{font-size:3vmin;line-height:1.1}
 }
+
+/* ===== i1 compacto: menos relleno entre textos, textos mas grandes ===== */
+.p7{font-size:.82em;opacity:.8;font-weight:500}
+@media (orientation:landscape){
+  .d-i1 #arriba{padding:.4vmin .6vmin!important}
+  .d-i1 #numcaja{top:.4vmin;left:.6vmin;right:.6vmin;height:56%!important}
+  .d-i1 #info{left:.4vmin;right:.4vmin;bottom:.4vmin;height:42%}
+  .d-i1 #flecha{width:19vmin;height:19vmin;margin-right:1vmin}
+  .d-i1 #delta{font-size:9vmin;line-height:1}
+  .d-i1 #edad,.d-i1 #sensor{font-size:5.8vmin;margin:0;line-height:1.1}
+  .d-i1 #lado{margin:0}
+  .d-i1 #hora{font-size:20vmin}
+  .d-i1 #fecha{font-size:4.8vmin}
+  .d-i1 #fecha b{font-size:7.6vmin}
+  .d-i1 #pronostico i{font-size:3.4vmin}
+  .d-i1 #pronostico .pi{width:9vmin;height:9vmin;margin:0 auto}
+  .d-i1 #pronostico b{font-size:5.2vmin}
+  .d-i1 #pronostico em{font-size:4.6vmin}
+  .d-i1 #pronostico s{font-size:3.2vmin;min-height:3.4vmin}
+  .d-i1 #frase{font-size:4.8vmin;line-height:1.08}
+  .d-i1 #stats .tarjeta{padding:0!important;-webkit-justify-content:center;justify-content:center}
+  .d-i1 .st .cab{display:block!important;margin:0;line-height:1}
+  .d-i1 .st .l{font-size:3vmin!important;line-height:1;margin:0!important;letter-spacing:.02em!important}
+  .d-i1 .st .v{font-size:10.5vmin!important;line-height:.95;margin:.3vmin 0 0!important}
+  .d-i1 .st .v small{font-size:.5em}
+  .d-i1 #agenda{padding:.2vmin .8vmin!important}
+  .d-i1 #agenda .ev,.d-i1 #agenda.mas .ev{font-size:3.6vmin;line-height:1.08}
+}
+@media (orientation:landscape){
+  .d-i1 #numcaja{height:54%!important}
+  .d-i1 #info{height:44%;bottom:.8vmin}
+  .d-i1 #edad,.d-i1 #sensor{font-size:5.2vmin}
+  .d-i1 .st .v{font-size:9.2vmin!important}
+  .d-i1 .st .v small{font-size:.45em}
+}
