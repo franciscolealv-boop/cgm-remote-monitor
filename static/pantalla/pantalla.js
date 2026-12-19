@@ -48,7 +48,7 @@
     var el = e.target || e.srcElement, h = el && el.getAttribute ? el.getAttribute('data-h') : null;
     if (!h) return;
     rango = parseInt(h, 10); guardar('pantalla.horas', rango);
-    pintarRango(); dibujar();
+    pintarRango(); dibujar(); cargar();
   };
   pintarRango();
 
@@ -96,8 +96,9 @@
     x.send();
   }
   function cargar() {
-    var desde = new Date().getTime() - 24 * 3600 * 1000;
-    pedir('/api/v1/entries/sgv.json?count=400&find[date][$gte]=' + desde, function (arr) {
+    // antes pedia 400 lecturas fijas: con una lectura por minuto las vistas de 12 h y 24 h quedaban cortas
+    var h = Math.max(6, rango), desde = new Date().getTime() - (h + 0.5) * 3600 * 1000, cant = Math.min(1900, Math.ceil(h * 62) + 40);
+    pedir('/api/v1/entries/sgv.json?count=' + cant + '&find[date][$gte]=' + desde, function (arr) {
       var out = [], i;
       for (i = 0; i < arr.length; i++) {
         if (arr[i] && typeof arr[i].sgv === 'number' && arr[i].date) {
