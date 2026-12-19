@@ -967,3 +967,42 @@ body.noche #luna{opacity:.9}
   .d-i1 .st .v{font-size:9.2vmin!important}
   .d-i1 .st .v small{font-size:.45em}
 }
+
+/* i1 ajustado: contenido pegado a los bordes, interlineado minimo */
+@media (orientation:landscape){
+  .d-i1 #arriba{padding:0!important}
+  .d-i1 #numcaja{top:.2vmin;left:.3vmin;right:.3vmin;height:60%!important}
+  .d-i1 #info{left:.3vmin;right:.3vmin;bottom:.4vmin;height:38%;-webkit-flex-direction:row!important;flex-direction:row!important;-webkit-box-orient:horizontal;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-content:center;align-content:center;-webkit-justify-content:center;justify-content:center;line-height:1}
+  .d-i1 #lado{-webkit-flex:0 0 100%;flex:0 0 100%;display:-webkit-box!important;display:-webkit-flex!important;display:flex!important;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center;margin:0}
+  .d-i1 #flecha{width:19vmin;height:19vmin;margin-right:.6vmin}
+  .d-i1 #delta{font-size:9.6vmin;line-height:1}
+  .d-i1 #edad,.d-i1 #sensor{display:inline-block;margin:0 1.4vmin;font-size:5.4vmin;line-height:1}
+  .d-i1 #stats .tarjeta{padding:0 .2vmin!important;-webkit-justify-content:space-between;justify-content:space-between;border-top-width:.4vmin}
+  .d-i1 .st .cab{padding-top:.5vmin}
+  .d-i1 .st .l{font-size:3.2vmin!important}
+  .d-i1 .st .v{font-size:11vmin!important;line-height:.8!important;margin:0!important;padding-bottom:.4vmin}
+  .d-i1 .st .v small{font-size:.42em}
+  .d-i1 #agenda{padding:.1vmin .6vmin!important}
+  .d-i1 #agenda .ev,.d-i1 #agenda.mas .ev{font-size:3.7vmin;line-height:1.02}
+  .d-i1 #frase{line-height:1.02}
+}
+@media (orientation:landscape){
+  .d-i1 #flecha{width:17vmin;height:17vmin}
+  .d-i1 #delta{font-size:8.4vmin}
+  .d-i1 .st .v{font-size:10vmin!important;line-height:.9!important;padding-bottom:.9vmin}
+}
+@media (orientation:landscape){
+  .d-i1 #flecha{width:15vmin;height:15vmin}
+  .d-i1 #delta{font-size:7.4vmin}
+}
+@media (orientation:landscape){
+  .d-i1 #flecha{margin:0 .8vmin 0 0!important;display:block;width:16vmin;height:16vmin}
+  .d-i1 #delta{font-size:8.2vmin}
+}
+@media (orientation:landscape){
+  .d-i1 #flecha{width:18vmin;height:18vmin}
+  .d-i1 #delta{font-size:10vmin}
+  .d-i1 #edad,.d-i1 #sensor{font-size:6.4vmin;margin:0 1.2vmin}
+  .d-i1 #info{height:40%}
+  .d-i1 #numcaja{height:58%!important}
+}
