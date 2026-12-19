@@ -857,3 +857,55 @@ body.noche #luna{opacity:.9}
   .d-f3 #edad,.d-f3 #sensor{display:block;margin:.4vmin 0 0;font-size:4.2vmin}
   .d-f3 #numcaja{height:calc(100% - 1.6vmin)!important}
 }
+
+/* ===== variantes g: el grafico NO cambia de tamano (tarjeta del valor 36% x 44% como en F) ===== */
+@media (orientation:landscape){
+  /* g1: numero algo menor, flecha y variacion grandes en una linea; hace/sensor en otra */
+  .d-g1 #numcaja{height:57%!important}
+  .d-g1 #info{height:41%;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .d-g1 #flecha{width:11vmin;height:11vmin;margin-right:1vmin}
+  .d-g1 #delta{font-size:7.4vmin}
+  .d-g1 #edad,.d-g1 #sensor{font-size:3.8vmin;margin:0 1.2vmin}
+  /* g2: flecha gigante a la derecha del numero; variacion y tiempos debajo */
+  .d-g2 #numcaja{left:1vmin;right:auto;width:62%;height:62%!important}
+  .d-g2 #lado{position:absolute;right:1.2vmin;top:1.6vmin;width:33%;margin:0;display:block!important;text-align:center}
+  .d-g2 #flecha{display:block;width:19vmin;height:19vmin;margin:0 auto}
+  .d-g2 #delta{display:none}
+  .d-g2 #info{height:34%;-webkit-justify-content:center;justify-content:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .d-g2 #info:before{content:attr(data-delta);font-size:6.6vmin;font-weight:500;width:100%;text-align:center;display:block;line-height:1.15}
+  /* g3: flecha y variacion enormes en una linea; hace/sensor arriba en pequeno */
+  .d-g3 #numcaja{top:5.2vmin;height:54%!important}
+  .d-g3 #info{height:38%;-webkit-flex-wrap:nowrap;flex-wrap:nowrap}
+  .d-g3 #flecha{width:13vmin;height:13vmin;margin-right:1.2vmin}
+  .d-g3 #delta{font-size:8.2vmin}
+  .d-g3 #edad,.d-g3 #sensor{position:absolute;top:1vmin;margin:0;font-size:3.6vmin}
+  .d-g3 #edad{left:2vmin}
+  .d-g3 #sensor{right:2vmin}
+}
+@media (orientation:landscape){
+  .d-g2 #lado{top:-25vmin!important;right:1vmin!important}
+  .d-g2 #numcaja{height:66%!important}
+  .d-g2 #info{height:31%!important}
+  .d-g2 #info:before{font-size:6.2vmin}
+  .d-g2 #edad,.d-g2 #sensor{font-size:3.6vmin;margin:0 1vmin}
+  .d-g3 #edad{left:2vmin;top:1.4vmin}
+  .d-g3 #sensor{right:2vmin;top:1.4vmin}
+  .d-g3 #numcaja{top:6vmin;height:52%!important}
+}
+
+/* ===== h1: tiles y agenda mas bajos para ganar altura en valor y grafico (ancho del grafico igual) ===== */
+@media (orientation:landscape){
+  .d-h1 #arriba,.d-h1 #grafico{height:50%!important}
+  .d-h1 #frase{top:77%;height:6.5%}
+  .d-h1 #stats,.d-h1 #agenda{top:84.5%!important;height:13.5%!important}
+  .d-h1 .st .tz{display:none!important}
+  .d-h1 .st .l{font-size:3.2vmin!important}
+  .d-h1 .st .v{font-size:7vmin!important}
+  .d-h1 #agenda i{display:none}
+  .d-h1 #agenda .ev,.d-h1 #agenda.mas .ev{font-size:3.4vmin;line-height:1.1}
+  .d-h1 #numcaja{height:60%!important}
+  .d-h1 #info{height:36%;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .d-h1 #flecha{width:12vmin;height:12vmin;margin-right:1vmin}
+  .d-h1 #delta{font-size:7.8vmin}
+  .d-h1 #edad,.d-h1 #sensor{font-size:4vmin;margin:0 1.2vmin}
+}

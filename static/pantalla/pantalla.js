@@ -33,7 +33,7 @@
   var fuente = qs('fuente') || guardado('pantalla.fuente') || 'barlow';
   fuente = 'barlow';
   if (qs('fuente')) guardar('pantalla.fuente', fuente);
-  document.body.className = (tema === 'hibrido' ? 'tema-eva tema-hibrido' : (tema === 'redondo' ? 'tema-estudio tema-redondo' : 'tema-' + tema)) + ' f-' + fuente + (qs('diseno') === 'viejo' ? '' : ' d-' + String(qs('diseno') || 'f').replace(/[^a-z0-9]/g, '') + (/^f[0-9]/.test(String(qs('diseno'))) ? ' d-f' : ''));
+  document.body.className = (tema === 'hibrido' ? 'tema-eva tema-hibrido' : (tema === 'redondo' ? 'tema-estudio tema-redondo' : 'tema-' + tema)) + ' f-' + fuente + (qs('diseno') === 'viejo' ? '' : ' d-' + String(qs('diseno') || 'f').replace(/[^a-z0-9]/g, '') + (/^[fgh][0-9]/.test(String(qs('diseno'))) ? ' d-f' : ''));
   var rango = parseInt(qs('horas') || guardado('pantalla.horas') || '3', 10);
   if (RANGOS.indexOf(rango) < 0) rango = 3;
 
@@ -133,6 +133,7 @@
     num.innerHTML = ult.v; num.style.color = col;
     $('flecha').innerHTML = flechaSvg(tendencia(ult.dir, delta), col);
     $('delta').innerHTML = delta === null ? '' : (delta > 0 ? '+' : (delta < 0 ? '−' : '')) + Math.abs(delta) + ' en 5 min';
+    $('info').setAttribute('data-delta', $('delta').innerHTML);
     var viejo = min >= VIEJO_MIN;
     var tn = tendencia(ult.dir, delta), fl = '';
     if (tn) { var a = tn[0]; fl = a === -90 ? '\u2191' : (a === -45 ? '\u2197' : (a === 0 ? '\u2192' : (a === 45 ? '\u2198' : '\u2193'))); if (tn[1]) fl += fl; }
