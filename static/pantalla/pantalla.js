@@ -33,7 +33,7 @@
   var fuente = qs('fuente') || guardado('pantalla.fuente') || 'barlow';
   fuente = 'barlow';
   if (qs('fuente')) guardar('pantalla.fuente', fuente);
-  document.body.className = (tema === 'hibrido' ? 'tema-eva tema-hibrido' : (tema === 'redondo' ? 'tema-estudio tema-redondo' : 'tema-' + tema)) + ' f-' + fuente + (qs('diseno') === 'viejo' ? '' : ' d-' + String(qs('diseno') || 'f').replace(/[^a-z0-9]/g, '') + (/^[fgh][0-9]/.test(String(qs('diseno'))) ? ' d-f' : ''));
+  document.body.className = (tema === 'hibrido' ? 'tema-eva tema-hibrido' : (tema === 'redondo' ? 'tema-estudio tema-redondo' : 'tema-' + tema)) + ' f-' + fuente + (qs('diseno') === 'viejo' ? '' : ' d-' + String(qs('diseno') || 'f').replace(/[^a-z0-9]/g, '') + (/^[fghi][0-9]/.test(String(qs('diseno'))) ? ' d-f' : ''));
   var rango = parseInt(qs('horas') || guardado('pantalla.horas') || '3', 10);
   if (RANGOS.indexOf(rango) < 0) rango = 3;
 

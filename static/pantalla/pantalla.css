@@ -909,3 +909,26 @@ body.noche #luna{opacity:.9}
   .d-h1 #delta{font-size:7.8vmin}
   .d-h1 #edad,.d-h1 #sensor{font-size:4vmin;margin:0 1.2vmin}
 }
+
+/* ===== i1: la columna del valor llega hasta abajo; tiles y agenda angostos bajo el grafico ===== */
+@media (orientation:landscape){
+  .d-i1 #arriba{top:26%!important;height:72%!important}
+  .d-i1 #numcaja{height:50%!important}
+  .d-i1 #info{height:46%;-webkit-flex-direction:column!important;flex-direction:column!important;-webkit-box-orient:vertical;-webkit-flex-wrap:nowrap;flex-wrap:nowrap;-webkit-justify-content:center;justify-content:center;white-space:nowrap}
+  .d-i1 #lado{margin:0}
+  .d-i1 #flecha{width:17vmin;height:17vmin;margin-right:1.4vmin}
+  .d-i1 #delta{font-size:8vmin}
+  .d-i1 #edad,.d-i1 #sensor{font-size:5vmin;margin:.4vmin 0 0}
+  .d-i1 #frase{left:38%;right:1%;top:70.5%;height:9%;font-size:4.2vmin;line-height:1.15;white-space:normal;text-align:center;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;overflow:hidden}
+  .d-i1 #stats{left:38%!important;top:80.5%!important;width:37%!important;height:17.5%!important}
+  .d-i1 #stats .tarjeta{-webkit-flex:0 0 23%!important;flex:0 0 23%!important;width:23%!important;margin-right:2.67%!important}
+  .d-i1 #stats .tarjeta:last-child{margin-right:0!important}
+  .d-i1 .st .tz,.d-i1 .st .ins,.d-i1 .st .wm{display:none!important}
+  .d-i1 .st .l{font-size:2.6vmin!important;letter-spacing:0!important}
+  .d-i1 .st .v{font-size:6.6vmin!important}
+  .d-i1 .st .v small{font-size:.55em}
+  .d-i1 .st .cab{display:block}
+  .d-i1 #agenda{left:76.5%!important;right:1%!important;top:80.5%!important;height:17.5%!important;padding:.3vmin .9vmin!important}
+  .d-i1 #agenda i{display:none}
+  .d-i1 #agenda .ev,.d-i1 #agenda.mas .ev{font-size:3vmin;line-height:1.1}
+}
