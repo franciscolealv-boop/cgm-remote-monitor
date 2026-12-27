@@ -4,7 +4,7 @@
   var VIEJO_MIN = 10;        // mas de esto: aviso rojo "sin datos"
   var REFRESCO_MS = 15000;
   var C_OK = '#33ff66', C_AMBAR = '#ffb300', C_ROJO = '#ff3d33';   // se cambian en el tema eva
-  var RANGOS = [2, 3, 4, 6, 12, 24];
+  var RANGOS = [2, 3, 4, 6, 12, 24, 48, 72];
 
   var datos = [];            // [{t:ms, v:mgdl, dir:str}] orden ascendente
   var errorRed = false;
@@ -97,7 +97,7 @@
   }
   function cargar() {
     // antes pedia 400 lecturas fijas: con una lectura por minuto las vistas de 12 h y 24 h quedaban cortas
-    var h = Math.max(6, rango), desde = new Date().getTime() - (h + 0.5) * 3600 * 1000, cant = Math.min(1900, Math.ceil(h * 62) + 40);
+    var h = Math.max(6, rango), desde = new Date().getTime() - (h + 0.5) * 3600 * 1000, cant = Math.min(4700, Math.ceil(h * 62) + 40);
     pedir('/api/v1/entries/sgv.json?count=' + cant + '&find[date][$gte]=' + desde, function (arr) {
       var out = [], i;
       for (i = 0; i < arr.length; i++) {
@@ -385,7 +385,7 @@
     }
     if (g.setLineDash) g.setLineDash([]);
     // eje X segun el rango
-    var pasos = [0.5, 1, 2, 3, 4, 6], paso = 6, pi2;
+    var pasos = [0.5, 1, 2, 3, 4, 6, 12], paso = 12, pi2;
     for (pi2 = 0; pi2 < pasos.length; pi2++) { if (pw * pasos[pi2] * 3600000 / vt >= fs * 4.4) { paso = pasos[pi2]; break; } }
     var pm = paso * 3600 * 1000, d0 = new Date(t0);
     var primera = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate(), d0.getHours(), 0, 0, 0).getTime();
