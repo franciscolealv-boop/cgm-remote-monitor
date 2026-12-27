@@ -48,7 +48,7 @@
     var el = e.target || e.srcElement, h = el && el.getAttribute ? el.getAttribute('data-h') : null;
     if (!h) return;
     rango = parseInt(h, 10); guardar('pantalla.horas', rango);
-    pintarRango(); dibujar(); cargar();
+    pintarRango(); pintar(); cargar();
   };
   pintarRango();
 
@@ -200,7 +200,7 @@
     return '<svg class="fl" viewBox="0 0 20 20"><path d="' + (sube ? 'M4 13l6-7 6 7' : 'M4 7l6 7 6-7') + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   }
   function estadisticas(ahora) {
-    var i, s = 0, c = 0, ok = 0, mn = 9999, mx = 0, lim = ahora - 24 * 3600 * 1000, z = [0, 0, 0, 0, 0];
+    var i, s = 0, c = 0, ok = 0, mn = 9999, mx = 0, lim = ahora - rango * 3600 * 1000, z = [0, 0, 0, 0, 0];
     for (i = 0; i < datos.length; i++) {
       var v = datos[i].v;
       if (datos[i].t < lim) continue;
@@ -226,11 +226,11 @@
       var rico = function (icono, nombre, col, cuerpo) {
         return '<div class="st tarjeta rico" style="border-top-color:' + col + ';background-image:-webkit-linear-gradient(top,' + rgba(col, 0.16) + ',rgba(0,0,0,0) 62%);background-image:linear-gradient(to bottom,' + rgba(col, 0.16) + ',rgba(0,0,0,0) 62%)">' +
           '<div class="wm" style="color:' + col + '">' + icono + '</div>' +
-          '<div class="cab"><span class="ins" style="background:' + rgba(col, 0.2) + ';color:' + col + '">' + icono + '</span><span class="l">' + nombre + (etiqSem && nombre !== 'Promedio' ? ' <small class="p7">7d</small>' : '') + '</span></div>' + cuerpo + '</div>';
+          '<div class="cab"><span class="ins" style="background:' + rgba(col, 0.2) + ';color:' + col + '">' + icono + '</span><span class="l">' + nombre + ' <small class="p7">' + etiqSem + '</small>' + '</span></div>' + cuerpo + '</div>';
       };
-      var usaH = !!(historico && historico.n > 0 && !qs('rango24'));
-      var primero = datos.length ? datos[0].t : ahora, horas = Math.min(24, Math.max(0.05, (ahora - Math.max(primero, lim)) / 3600000));
-      var etiqSem = '';
+      var usaH = false;   // los tiles siguen el filtro de horas del grafico
+      var primero = datos.length ? datos[0].t : ahora, horas = Math.min(rango, Math.max(0.05, (ahora - Math.max(primero, lim)) / 3600000));
+      var etiqSem = rango + ' h';
       if (usaH) {
         avg = Math.round(historico.suma / historico.n); cavg = colorDe(avg);
         var sem = historico.sem && historico.sem.n > 0 ? historico.sem : historico;
@@ -268,7 +268,7 @@
       h = rico(I_MIN, 'Bajo', cBajo, zona(pBajo, cBajo)) +
         rico(I_DIANA, 'En rango', C_OK, cuerpoRango()) +
         rico(I_MAX, 'Alto', cAlto, zona(pAlto, cAlto)) +
-        rico(I_PROM, 'Promedio', cavg, '<div class="v" style="color:' + cavg + '">' + avg + '</div><div class="tz">' + (usaH ? 'desde ' + new Date(historico.desde).getDate() + ' ' + MESES[new Date(historico.desde).getMonth()] : '24 h') + '</div>' + escala(avg, cavg));
+        rico(I_PROM, 'Promedio', cavg, '<div class="v" style="color:' + cavg + '">' + avg + '</div><div class="tz">' + (usaH ? 'desde ' + new Date(historico.desde).getDate() + ' ' + MESES[new Date(historico.desde).getMonth()] : rango + ' h') + '</div>' + escala(avg, cavg));
     } else if (estilo === 'anillo') {
       h = tile('t-ani', anillo(tir, ctir) + '<div class="l">EN RANGO<br>24 H</div>') +
         tile('', '<div class="v">' + avg + '</div><div class="l">PROMEDIO</div>' + escala(avg, cavg)) +
